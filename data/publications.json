@@ -861,5 +861,219 @@
         ]
       }
     ]
+  },
+  {
+    "id": "google-play-books",
+    "category": "publication",
+    "name": "Google Play Books Partner Center",
+    "nameBn": "গুগল প্লে বুকস পার্টনার সেন্টার",
+    "aliases": [
+      "Google Play Books",
+      "Play Books",
+      "গুগল প্লে বুকস"
+    ],
+    "domain": "play.google.com",
+    "handles": {
+      "x": "GooglePlay"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "publish",
+          "getpaid"
+        ],
+        "summary": "Bangladesh is not on Google's list of supported countries for selling books on Google Play, so Bangladeshi authors and publishers cannot open a direct Partner Center seller account.",
+        "summaryBn": "গুগল প্লেতে বই বিক্রির সমর্থিত দেশের তালিকায় বাংলাদেশ নেই, তাই বাংলাদেশের লেখক ও প্রকাশকেরা সরাসরি পার্টনার সেন্টার অ্যাকাউন্ট খুলতে পারেন না।",
+        "sources": [
+          {
+            "url": "https://support.google.com/books/partner/table/6052428",
+            "publisher": "Google Play Books Partner Help",
+            "title": "Supported countries for selling books on Google Play",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Draft2Digital",
+        "note": "Distributor that publishes ebooks onto Google Play and Apple Books"
+      }
+    ]
+  },
+  {
+    "id": "apple-books",
+    "category": "publication",
+    "name": "Apple Books",
+    "nameBn": "অ্যাপল বুকস",
+    "aliases": [
+      "iBooks",
+      "Apple Books for Authors",
+      "অ্যাপল বুকস"
+    ],
+    "domain": "apple.com",
+    "handles": {
+      "x": "AppleBooks"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "publish",
+          "getpaid"
+        ],
+        "summary": "Apple does not list Bangladesh on its Apple Media Services availability page, leaving Apple Books unavailable in Bangladesh.",
+        "summaryBn": "অ্যাপল মিডিয়া সার্ভিসেসের সমর্থিত দেশের তালিকায় বাংলাদেশ নেই, ফলে বাংলাদেশে অ্যাপল বুকস চালু নয়।",
+        "sources": [
+          {
+            "url": "https://support.apple.com/en-us/118205",
+            "publisher": "Apple Support",
+            "title": "Availability of Apple Media Services",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apple-podcasts",
+    "category": "publication",
+    "name": "Apple Podcasts Subscriptions",
+    "nameBn": "অ্যাপল পডকাস্টস সাবস্ক্রিপশন",
+    "aliases": [
+      "Apple Podcasts",
+      "অ্যাপল পডকাস্ট"
+    ],
+    "domain": "apple.com",
+    "handles": {
+      "x": "ApplePodcasts"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "getpaid"
+        ],
+        "summary": "Bangladesh is not listed on Apple's Media Services availability page, so Apple Podcasts paid subscriptions are unavailable in Bangladesh.",
+        "summaryBn": "অ্যাপল মিডিয়া সার্ভিসেসের সমর্থিত দেশের তালিকায় বাংলাদেশ নেই, তাই বাংলাদেশে অ্যাপল পডকাস্টসের পেইড সাবস্ক্রিপশন চালু নয়।",
+        "sources": [
+          {
+            "url": "https://support.apple.com/en-us/118205",
+            "publisher": "Apple Support",
+            "title": "Availability of Apple Media Services",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "discord-subscriptions",
+    "category": "publication",
+    "name": "Discord Server Subscriptions",
+    "nameBn": "ডিসকর্ড সার্ভার সাবস্ক্রিপশন",
+    "aliases": [
+      "Discord Monetization",
+      "Discord",
+      "ডিসকর্ড"
+    ],
+    "domain": "discord.com",
+    "handles": {
+      "x": "discord"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "getpaid"
+        ],
+        "summary": "Discord's Creator Revenue FAQ states that Server Subscriptions are not available outside the United States and require US banking and identification, shutting out creators in Bangladesh.",
+        "summaryBn": "ডিসকর্ডের ক্রিয়েটর রেভিনিউ নীতিমালা অনুযায়ী সার্ভার সাবস্ক্রিপশন যুক্তরাষ্ট্রের বাইরে চালু নয় এবং এর জন্য যুক্তরাষ্ট্রের ব্যাংক ও পরিচয়পত্র লাগে; ফলে বাংলাদেশি ক্রিয়েটররা এতে আয় করতে পারেন না।",
+        "sources": [
+          {
+            "url": "https://creator-support.discord.com/hc/en-us/articles/10424143128343-Creator-Revenue-FAQ",
+            "publisher": "Discord",
+            "title": "Creator Revenue FAQ",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiktok-creator-rewards",
+    "category": "publication",
+    "name": "TikTok Creator Rewards",
+    "nameBn": "টিকটক ক্রিয়েটর রিওয়ার্ডস",
+    "aliases": [
+      "TikTok Monetization",
+      "TikTok Creator Fund",
+      "টিকটক"
+    ],
+    "domain": "tiktok.com",
+    "handles": {
+      "x": "TikTokSupport"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "getpaid"
+        ],
+        "summary": "TikTok's Creator Rewards Program is restricted to eight countries (US, UK, Germany, Japan, South Korea, France, Mexico and Brazil), excluding Bangladeshi creators from view-based payouts.",
+        "summaryBn": "টিকটকের ক্রিয়েটর রিওয়ার্ডস প্রোগ্রাম মাত্র আটটি দেশে সীমাবদ্ধ, ফলে বাংলাদেশি ক্রিয়েটররা ভিউ-ভিত্তিক পেআউট পান না।",
+        "sources": [
+          {
+            "url": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+            "publisher": "TikTok Support",
+            "title": "Creator Rewards Program",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elsevier-apc-waiver",
+    "category": "publication",
+    "name": "Elsevier APC waivers",
+    "nameBn": "এলসেভিয়ার এপিসি মওকুফ",
+    "aliases": [
+      "Elsevier",
+      "ScienceDirect",
+      "এলসেভিয়ার"
+    ],
+    "domain": "elsevier.com",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "wiley-apc-waiver",
+    "category": "publication",
+    "name": "Wiley APC waivers",
+    "nameBn": "উইলি এপিসি মওকুফ",
+    "aliases": [
+      "Wiley",
+      "উইলি"
+    ],
+    "domain": "wiley.com",
+    "checked": "2026-12-23",
+    "events": []
   }
 ]

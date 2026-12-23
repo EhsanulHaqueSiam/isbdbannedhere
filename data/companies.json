@@ -14,7 +14,7 @@
       "facebook": "StripeHQ",
       "instagram": "stripehq"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -67,7 +67,7 @@
       "facebook": "PayPalUSA",
       "instagram": "paypal"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -267,7 +267,7 @@
       "x": "Apple",
       "facebook": "Apple"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-09-30",
@@ -713,7 +713,7 @@
       "আমাজন"
     ],
     "domain": "amazon.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -899,7 +899,7 @@
       "facebook": "appstore",
       "instagram": "appstore"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-09-30",
@@ -937,7 +937,7 @@
       "facebook": "applemusic",
       "instagram": "applemusic"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-09-30",
@@ -981,7 +981,7 @@
       "প্লে স্টোর ডেভেলপার"
     ],
     "domain": "play.google.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -1138,7 +1138,7 @@
       "অ্যাপল টিভি প্লাস"
     ],
     "domain": "tv.apple.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -1160,5 +1160,471 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mercury",
+    "category": "company",
+    "name": "Mercury",
+    "nameBn": "মার্কারি",
+    "aliases": [
+      "Mercury Bank",
+      "মার্কারি ব্যাংক"
+    ],
+    "domain": "mercury.com",
+    "handles": {
+      "x": "mercury"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay",
+          "getpaid"
+        ],
+        "summary": "Mercury explicitly lists Bangladesh among its prohibited countries: founders residing in Bangladesh and businesses operating from Bangladesh cannot open a Mercury account or receive Mercury cards.",
+        "summaryBn": "মার্কারির নিষিদ্ধ দেশের তালিকায় বাংলাদেশ সরাসরি রয়েছে: বাংলাদেশে বসবাসকারী উদ্যোক্তা বা বাংলাদেশ থেকে পরিচালিত ব্যবসা মার্কারি অ্যাকাউন্ট খুলতে বা কার্ড পেতে পারে না।",
+        "sources": [
+          {
+            "url": "https://support.mercury.com/hc/en-us/articles/28771710754580-Prohibited-countries",
+            "publisher": "Mercury",
+            "title": "Prohibited countries",
+            "date": "2026-12-23",
+            "tier": "official"
+          },
+          {
+            "url": "https://support.mercury.com/hc/en-us/articles/34087163095572-Restricted-countries-for-card-issuance",
+            "publisher": "Mercury",
+            "title": "Restricted countries for card issuance",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Payoneer",
+        "note": "USD/EUR/GBP receiving accounts for Bangladeshi freelancers and businesses"
+      }
+    ]
+  },
+  {
+    "id": "square",
+    "category": "company",
+    "name": "Square",
+    "nameBn": "স্কয়ার",
+    "aliases": [
+      "Square Payments",
+      "Block",
+      "স্কয়ার"
+    ],
+    "domain": "squareup.com",
+    "handles": {
+      "x": "Square"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "getpaid"
+        ],
+        "summary": "Square payment processing is available only in eight countries (US, Canada, Australia, Japan, UK, Ireland, France and Spain); Bangladesh is not supported.",
+        "summaryBn": "স্কয়ারের পেমেন্ট প্রক্রিয়াকরণ মাত্র আটটি দেশে চালু আছে; বাংলাদেশ সমর্থিত নয়।",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/international-development",
+            "publisher": "Square",
+            "title": "International Development",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Paddle",
+        "note": "Merchant of record supporting payouts to Bangladesh"
+      },
+      {
+        "name": "SSLCommerz",
+        "note": "Bangladeshi card and mobile-banking payment gateway"
+      }
+    ]
+  },
+  {
+    "id": "coinbase",
+    "category": "company",
+    "name": "Coinbase",
+    "nameBn": "কয়েনবেস",
+    "aliases": [
+      "কয়েনবেস"
+    ],
+    "domain": "coinbase.com",
+    "handles": {
+      "x": "coinbase"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay",
+          "getpaid"
+        ],
+        "summary": "Coinbase does not support buying, selling or exchanging cryptocurrency in Bangladesh.",
+        "summaryBn": "বাংলাদেশে কয়েনবেসে ক্রিপ্টোকারেন্সি কেনাবেচা বা বিনিময় সমর্থিত নয়।",
+        "sources": [
+          {
+            "url": "https://help.coinbase.com/coinbase/managing-my-account/other/coinbase-support",
+            "publisher": "Coinbase",
+            "title": "Coinbase supported countries",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meta-quest",
+    "category": "company",
+    "name": "Meta Quest",
+    "nameBn": "মেটা কোয়েস্ট",
+    "aliases": [
+      "Oculus",
+      "Quest Store",
+      "মেটা কোয়েস্ট"
+    ],
+    "domain": "meta.com",
+    "handles": {
+      "x": "MetaQuestVR"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "pay"
+        ],
+        "summary": "Bangladesh is not on Meta's list of supported countries for Meta Quest store purchases, hardware shipping and official support.",
+        "summaryBn": "মেটা কোয়েস্ট স্টোর, হার্ডওয়্যার ডেলিভারি ও অফিশিয়াল সেবার সমর্থিত দেশের তালিকায় বাংলাদেশ নেই।",
+        "sources": [
+          {
+            "url": "https://www.meta.com/help/orders-and-returns/914401682626684/",
+            "publisher": "Meta",
+            "title": "Supported countries for Meta Quest",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "venmo",
+    "category": "company",
+    "name": "Venmo",
+    "nameBn": "ভেনমো",
+    "aliases": [
+      "ভেনমো"
+    ],
+    "domain": "venmo.com",
+    "handles": {
+      "x": "Venmo"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay",
+          "getpaid"
+        ],
+        "summary": "Venmo requires a US phone number, US bank account and physical presence in the United States; it is unavailable in Bangladesh.",
+        "summaryBn": "ভেনমো শুধু যুক্তরাষ্ট্রে বসবাসকারী ও যুক্তরাষ্ট্রের ব্যাংক অ্যাকাউন্টধারীদের জন্য; বাংলাদেশে এটি চালু নেই।",
+        "sources": [
+          {
+            "url": "https://help.venmo.com/cs/articles/requirements-vhel241",
+            "publisher": "Venmo",
+            "title": "Venmo requirements",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "bKash",
+        "note": "Domestic mobile wallet and remittance payouts in Bangladesh"
+      },
+      {
+        "name": "Payoneer",
+        "note": "Receive international payments to a Bangladeshi bank or bKash"
+      }
+    ]
+  },
+  {
+    "id": "robinhood",
+    "category": "company",
+    "name": "Robinhood",
+    "nameBn": "রবিনহুড",
+    "aliases": [
+      "রবিনহুড"
+    ],
+    "domain": "robinhood.com",
+    "handles": {
+      "x": "RobinhoodApp"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Robinhood brokerage accounts are restricted to US, UK and select EU residents; residents of Bangladesh cannot open an account.",
+        "summaryBn": "রবিনহুড ব্রোকারেজ অ্যাকাউন্ট শুধু যুক্তরাষ্ট্র, যুক্তরাজ্য ও নির্দিষ্ট ইউরোপীয় দেশের বাসিন্দাদের জন্য; বাংলাদেশ থেকে অ্যাকাউন্ট খোলা যায় না।",
+        "sources": [
+          {
+            "url": "https://robinhood.com/us/en/support/articles/what-you-need-to-get-started/",
+            "publisher": "Robinhood",
+            "title": "What you need to get started",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Interactive Brokers",
+        "note": "Lists Bangladesh among supported countries for account opening"
+      }
+    ]
+  },
+  {
+    "id": "apple-arcade",
+    "category": "company",
+    "name": "Apple Arcade",
+    "nameBn": "অ্যাপল আর্কেড",
+    "aliases": [
+      "অ্যাপল আর্কেড"
+    ],
+    "domain": "apple.com",
+    "handles": {
+      "x": "AppleArcade"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Apple does not list Bangladesh on its Apple Media Services availability page, so Apple Arcade is unavailable on Bangladeshi Apple accounts.",
+        "summaryBn": "অ্যাপল মিডিয়া সার্ভিসেসের সমর্থিত দেশের তালিকায় বাংলাদেশ নেই, তাই বাংলাদেশে অ্যাপল আর্কেড চালু নয়।",
+        "sources": [
+          {
+            "url": "https://support.apple.com/en-us/118205",
+            "publisher": "Apple Support",
+            "title": "Availability of Apple Media Services",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nintendo-eshop",
+    "category": "company",
+    "name": "Nintendo eShop",
+    "nameBn": "নিনটেন্ডো ইশপ",
+    "aliases": [
+      "Nintendo",
+      "Nintendo Switch",
+      "নিনটেন্ডো"
+    ],
+    "domain": "nintendo.com",
+    "handles": {
+      "x": "NintendoAmerica"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Nintendo does not operate a Nintendo eShop region for Bangladesh; accounts set to Bangladesh cannot purchase or download games from the official eShop.",
+        "summaryBn": "নিনটেন্ডোর বাংলাদেশের জন্য কোনো অফিশিয়াল ইশপ অঞ্চল নেই; বাংলাদেশ অঞ্চল নির্বাচন করলে ইশপ থেকে গেম কেনা বা ডাউনলোড করা যায় না।",
+        "sources": [
+          {
+            "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/15987",
+            "publisher": "Nintendo Support",
+            "title": "How to Adjust Nintendo Account Profile Settings",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Steam",
+        "note": "Available in Bangladesh with USD pricing"
+      }
+    ]
+  },
+  {
+    "id": "tiktok-shop",
+    "category": "company",
+    "name": "TikTok Shop",
+    "nameBn": "টিকটক শপ",
+    "aliases": [
+      "TikTok",
+      "টিকটক শপ"
+    ],
+    "domain": "tiktok.com",
+    "handles": {
+      "x": "TikTokSupport"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "getpaid"
+        ],
+        "summary": "TikTok Shop seller registration and in-app commerce are unavailable in Bangladesh.",
+        "summaryBn": "বাংলাদেশে টিকটক শপ বিক্রেতা নিবন্ধন ও ইন-অ্যাপ কমার্স চালু নয়।",
+        "sources": [
+          {
+            "url": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+            "publisher": "TikTok Support",
+            "title": "TikTok Creator & Commerce availability",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adyen",
+    "category": "company",
+    "name": "Adyen",
+    "nameBn": "অ্যাডিয়েন",
+    "aliases": [
+      "Adyen Payments",
+      "অ্যাডিয়েন"
+    ],
+    "domain": "adyen.com",
+    "handles": {
+      "x": "Adyen"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "getpaid"
+        ],
+        "summary": "Adyen does not list Bangladesh among supported jurisdictions for merchant or platform onboarding.",
+        "summaryBn": "অ্যাডিয়েনের মার্চেন্ট ও প্ল্যাটফর্ম অনবোর্ডিং সমর্থিত দেশের তালিকায় বাংলাদেশ নেই।",
+        "sources": [
+          {
+            "url": "https://docs.adyen.com/platforms",
+            "publisher": "Adyen",
+            "title": "Adyen for Platforms",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "klarna",
+    "category": "company",
+    "name": "Klarna",
+    "nameBn": "ক্লারনা",
+    "aliases": [
+      "ক্লারনা"
+    ],
+    "domain": "klarna.com",
+    "handles": {
+      "x": "Klarna"
+    },
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Klarna's buy-now-pay-later and checkout services are not available to merchants or shoppers in Bangladesh.",
+        "summaryBn": "ক্লারনার পেমেন্ট ও বাই-নাউ-পে-লেটার সেবা বাংলাদেশের ক্রেতা বা ব্যবসায়ীদের জন্য চালু নেই।",
+        "sources": [
+          {
+            "url": "https://www.klarna.com/international/business/",
+            "publisher": "Klarna",
+            "title": "Klarna for business",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interactive-brokers",
+    "category": "company",
+    "name": "Interactive Brokers",
+    "nameBn": "ইন্টারঅ্যাক্টিভ ব্রোকার্স",
+    "aliases": [
+      "IBKR",
+      "ইন্টারঅ্যাক্টিভ ব্রোকার্স"
+    ],
+    "domain": "interactivebrokers.com",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "ebay",
+    "category": "company",
+    "name": "eBay",
+    "nameBn": "ইবে",
+    "aliases": [
+      "ইবে"
+    ],
+    "domain": "ebay.com",
+    "checked": "2026-12-23",
+    "events": []
   }
 ]

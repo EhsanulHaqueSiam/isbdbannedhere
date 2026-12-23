@@ -13,7 +13,7 @@
       "ইউএই"
     ],
     "country": "AE",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Embassy of the UAE in Dhaka",
@@ -238,7 +238,7 @@
       "ইন্ডিয়ান ভিসা"
     ],
     "country": "IN",
-    "checked": "2026-11-12",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "High Commission of India in Dhaka",
@@ -351,7 +351,7 @@
       "মার্কিন যুক্তরাষ্ট্র"
     ],
     "country": "US",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "U.S. Embassy Dhaka",
@@ -448,7 +448,7 @@
       "উমরাহ ভিসা"
     ],
     "country": "SA",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Saudi Ministry of Foreign Affairs",
@@ -568,7 +568,7 @@
       "মাস্কাট"
     ],
     "country": "OM",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Oman Ministry of Foreign Affairs",
@@ -636,7 +636,7 @@
       "বাহরাইন ভিসা"
     ],
     "country": "BH",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Ministry of Foreign Affairs, Bangladesh",
@@ -682,7 +682,7 @@
       "ভিয়েতনামের ভিসা"
     ],
     "country": "VN",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Ministry of Foreign Affairs, Bangladesh",
@@ -1390,5 +1390,53 @@
     ],
     "country": "ES",
     "events": []
+  },
+  {
+    "id": "libya",
+    "category": "tourism",
+    "name": "Libya",
+    "nameBn": "লিবিয়া",
+    "aliases": [
+      "লিবিয়া",
+      "Eastern Libya",
+      "Benghazi"
+    ],
+    "country": "LY",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-03",
+        "action": "paused",
+        "rows": [
+          "entry",
+          "transit"
+        ],
+        "summary": "Libya's eastern, Benghazi-based government issued Decree No. 183 of 2026 barring Bangladeshi nationals from entering territory under its control through all air, sea and land ports, exempting only diplomats and authorised medical or educational workers.",
+        "summaryBn": "লিবিয়ার পূর্বাঞ্চলীয় বেনগাজি-ভিত্তিক সরকার ২০২৬ সালের ১৮৩ নম্বর ডিক্রি জারি করে আকাশ, নৌ ও স্থলপথে তাদের নিয়ন্ত্রিত এলাকায় বাংলাদেশিদের প্রবেশ নিষিদ্ধ করেছে; শুধু কূটনীতিক ও বিশেষ অনুমতিপ্রাপ্ত চিকিৎসা ও শিক্ষাকর্মীরা এর বাইরে।",
+        "sources": [
+          {
+            "url": "https://www.thedailystar.net/news/world/news/libyas-eastern-based-government-bans-entry-bangladeshi-nationals-thursday-3rd-december-2026-2100-4339586",
+            "publisher": "The Daily Star",
+            "title": "Libya's eastern-based government bans entry of Bangladeshi nationals",
+            "date": "2026-12-03",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.tbsnews.net/bangladesh/libyas-eastern-based-govt-bans-entry-bangladeshi-nationals-1622731",
+            "publisher": "The Business Standard",
+            "title": "Libya's eastern-based govt bans entry of Bangladeshi nationals",
+            "date": "2026-12-03",
+            "tier": "press"
+          },
+          {
+            "url": "https://libyaupdate.com/libyan-government-decides-to-ban-entry-of-bangladeshi-nationals-into-the-country/",
+            "publisher": "Libya Update News",
+            "title": "Libyan government decides to ban entry of Bangladeshi nationals into the country",
+            "date": "2026-12-04",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
   }
 ]

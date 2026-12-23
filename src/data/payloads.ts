@@ -1,8 +1,9 @@
+import { pageSize } from './explorer.ts'
 import { categories, rowsByCategory, type Category, type Row } from './rows.ts'
-import { categoryOf, counts, countriesNow, countryNames, feed, get, inCategory, items, slugOf, stillOpen, totals, trendFor, visaFreeList, type Item } from './index.ts'
+import { categoryOf, counts, countriesNow, countryNames, feed, get, inCategory, items, slugOf, stillOpen, totals, visaFreeList, type Item } from './index.ts'
 import { hubBySlug, hubs, type Hub } from './hubs.ts'
 import { purposes, stories as toolStories, verdict, week, type Purpose, type Story as ToolStory, type Verdict } from './tools.ts'
-import { after, severity, type Status } from './derive.ts'
+import { monthStrip, severity, type Status } from './derive.ts'
 import { leadRow } from '../lib/i18n.ts'
 import { TODAY } from './today.ts'
 import press from './press.json' with { type: 'json' }
@@ -65,11 +66,6 @@ function buildStories() {
   }))
 }
 
-const isActive = (s: Status) => s === 'shut' || s === 'restricted' || s === 'unclear' || s === 'disputed'
-const studyLevels = ['bachelors', 'masters', 'phd', 'research'] as const
-const travelRows = ['entry', 'transit'] as const
-const companyRows = ['signup', 'pay', 'getpaid', 'jobs'] as const
-
 export type RegionKey = 'gulf' | 'europe' | 'asia' | 'americas_africa'
 const regionOf = (code: string): RegionKey => {
   if (['AE', 'SA', 'OM', 'BH', 'KW', 'QA', 'IQ', 'JO', 'LB', 'EG', 'LY', 'MA'].includes(code)) return 'gulf'
@@ -78,198 +74,75 @@ const regionOf = (code: string): RegionKey => {
   return 'americas_africa'
 }
 
-function countByRow<R extends Row>(list: Item[], rows: readonly R[]) {
-  return rows.map((row) => {
-    const c: Partial<Record<Status, number>> = {}
-    for (const item of list) {
-      const st = item.state.rows[row]?.status ?? 'none'
-      c[st] = (c[st] ?? 0) + 1
-    }
-    return { row, counts: c }
-  })
+function categoryItem(i: Item) {
+  const access: Partial<Record<Row, Status>> = {}
+  for (const row of rowsByCategory[i.category]) access[row] = i.state.rows[row]?.status ?? 'none'
+  return { ...lite(i), access, countryName: i.country ? countryNames(i.country) : undefined }
 }
 
-function buildAbroadSummary(codes: string[]) {
-  const unis = inCategory('university')
-  const tour = inCategory('tourism')
-  const comps = inCategory('company')
-  const byPurpose: Record<Purpose, string[]> = { study: [], work: [], visit: [] }
-  const matrix: {
-    code: string
-    region: RegionKey
-    name: { en: string; bn: string }
-    study: Status
-    studyUnis: number
-    studyUnisTotal: number
-    visit: Status
-    work: Status
-    affected: boolean
-  }[] = []
-
-  for (const code of codes) {
-    const s = verdict(items, code, 'study')
-    const v = verdict(items, code, 'visit')
-    const w = verdict(items, code, 'work')
-    if (isActive(s.worst)) byPurpose.study.push(code)
-    if (isActive(v.worst)) byPurpose.visit.push(code)
-    if (isActive(w.worst)) byPurpose.work.push(code)
-    const cUnis = unis.filter((u) => u.country === code)
-    const affected = s.worst !== 'none' || v.worst !== 'none' || w.worst !== 'none'
-    matrix.push({
-      code,
-      region: regionOf(code),
-      name: countryNames(code),
-      study: s.worst,
-      studyUnis: cUnis.filter((u) => isActive(u.state.status)).length,
-      studyUnisTotal: cUnis.length,
-      visit: v.worst,
-      work: w.worst,
-      affected,
-    })
+// Per-field history is requested only when a reader starts exploring. Empty fields never had a report.
+export function exploreItem(i: Item) {
+  const history: Partial<Record<Row, Status[]>> = {}
+  for (const row of rowsByCategory[i.category]) {
+    if (i.events.some(e => !e.rows.length || e.rows.includes(row))) history[row] = monthStrip(i, TODAY, i.strip.length, row)
   }
-  matrix.sort(
-    (a, b) =>
-      Math.max(severity[b.study], severity[b.visit], severity[b.work]) - Math.max(severity[a.study], severity[a.visit], severity[a.work]) ||
-      severity[b.study] + severity[b.visit] + severity[b.work] - (severity[a.study] + severity[a.visit] + severity[a.work]) ||
-      b.studyUnis - a.studyUnis ||
-      a.name.en.localeCompare(b.name.en),
-  )
-
-  const vf = visaFreeList?.destinations ?? []
-  const uniCounts = counts('university')
-  const tourCounts = counts('tourism')
-  const compCounts = counts('company')
-
-  return {
-    byPurpose,
-    study: {
-      countries: byPurpose.study.length,
-      unis: uniCounts,
-      levels: countByRow(unis, studyLevels),
-    },
-    travel: {
-      countries: byPurpose.visit.length,
-      tourism: tourCounts,
-      rows: countByRow(tour, travelRows),
-      passport: {
-        visaFree: vf.filter((d) => d.access === 'visa-free').length,
-        voa: vf.filter((d) => d.access === 'voa').length,
-        evisa: vf.filter((d) => d.access === 'evisa').length,
-        total: vf.length,
-        retrieved: visaFreeList?.source.retrieved ?? TODAY,
-      },
-    },
-    companies: {
-      counts: compCounts,
-      rows: countByRow(comps, companyRows),
-      reopenedNames: comps.filter((c) => c.state.status === 'reopened').map((c) => ({ id: c.id, name: c.name, nameBn: c.nameBn })),
-    },
-    matrix,
-  }
+  const changes = i.events.filter(e => e.action !== 'unavailable').map(({ date, action, rows }) => ({ date, action, rows }))
+  return { ...lite(i), aliases: i.aliases, strip: i.strip, history, changes }
 }
-export type AbroadSummary = ReturnType<typeof buildAbroadSummary>
+export type ExploreItem = ReturnType<typeof exploreItem>
+let exploreCache: ExploreItem[] | undefined
+export const explorePayload = () => (exploreCache ??= items.map(exploreItem))
 
-let homeCache: ReturnType<typeof computeHome> | null = null
+let homeCache: HomePayload | undefined
 function computeHome() {
-  const silent = items
-    .filter((i) => i.state.status === 'unclear')
-    .map((i) => {
-      const until = Object.values(i.state.rows).find((r) => r?.status === 'unclear')?.until
-      return { id: i.id, name: i.name, nameBn: i.nameBn, href: i.href, days: until ? Math.round((Date.parse(TODAY) - Date.parse(after(until))) / 86_400_000) : null }
-    })
-    .filter((i) => i.days !== null && i.days >= 0)
-  const tally: Partial<Record<Status, number>> = {}
-  const byCat: Partial<Record<Category, number>> = {}
-  const codeSet = new Set<string>()
-  for (const i of items) {
-    tally[i.state.status] = (tally[i.state.status] ?? 0) + 1
-    byCat[i.category] = (byCat[i.category] ?? 0) + 1
-    if (i.country) codeSet.add(i.country)
-  }
-  const countryCodes = [...codeSet].sort()
+  const codes = new Set(items.flatMap(i => i.country ? [i.country] : []))
   return {
     totals,
+    passport: visaFreeList,
     tracked: items.length,
-    tally,
-    byCat,
-    countryCodes,
-    tiles: categories.map((c) => ({ category: c, ...counts(c) })),
-    countries: countriesNow,
-    trend: trendFor(items),
+    hubs: hubs.map(({ code, slug, places }) => ({ code, slug, places })),
+    names: Object.fromEntries([...codes].map(code => [code, countryNames(code)])),
+    tiles: categories.map(category => ({ category, ...counts(category) })),
     stories: buildStories(),
-    silent,
-    abroad: buildAbroadSummary(countryCodes),
-    // Only the first 25 rows are serialized into index.html; filtering or page 2+ loads the cached static search.json.
-    top25: items.slice(0, 25).map(lite),
+    first: items.slice(0, pageSize).map(lite),
   }
 }
 export type HomePayload = ReturnType<typeof computeHome>
 export const homePayload = () => (homeCache ??= computeHome())
 
+function byCountry(category: Category) {
+  const codes = new Set(inCategory(category).flatMap(i => i.country ? [i.country] : []))
+  return [...codes].map(code => ({ code, name: countryNames(code) }))
+}
+
 export type StudyBreakdownData = {
-  byCountry: { code: string; name: { en: string; bn: string }; total: number; active: number; counts: Partial<Record<Status, number>> }[]
-  byLevel: { row: (typeof studyLevels)[number]; counts: Partial<Record<Status, number>> }[]
+  byCountry: ReturnType<typeof byCountry>
   studentVisas: { id: string; code: string; name: { en: string; bn: string }; status: Status; since?: string; href: string }[]
 }
 
 export type TravelBreakdownData = {
-  byRow: { row: (typeof travelRows)[number]; counts: Partial<Record<Status, number>> }[]
   passport: {
     retrieved: string
     url: string
     groups: {
       access: 'visa-free' | 'voa' | 'evisa'
-      items: { country: string; name: string; nameBn: string; days: number | null; restricted?: Status }[]
+      items: { country: string; name: string; nameBn: string; days: number | null }[]
     }[]
   } | null
 }
 
 function buildStudyBreakdown(): StudyBreakdownData {
-  const unis = inCategory('university')
-  const map = new Map<string, { total: number; active: number; counts: Partial<Record<Status, number>> }>()
-  for (const u of unis) {
-    if (!u.country) continue
-    const g = map.get(u.country) ?? { total: 0, active: 0, counts: {} }
-    g.total++
-    if (isActive(u.state.status)) g.active++
-    g.counts[u.state.status] = (g.counts[u.state.status] ?? 0) + 1
-    map.set(u.country, g)
-  }
-  const byCountry = [...map.entries()]
-    .map(([code, g]) => ({ code, name: countryNames(code), ...g }))
-    .sort((a, b) => b.active - a.active || b.total - a.total || a.name.en.localeCompare(b.name.en))
-  const byLevel = studyLevels.map((row) => {
-    const c: Partial<Record<Status, number>> = {}
-    for (const u of unis) {
-      const st = u.state.rows[row]?.status ?? 'none'
-      c[st] = (c[st] ?? 0) + 1
-    }
-    return { row, counts: c }
-  })
   const studentVisas = inCategory('country')
     .flatMap((c) => {
       const r = c.state.rows.student
-      if (!r || !isActive(r.status) || !c.country) return []
+      if (!r || r.status === 'none' || !c.country) return []
       return [{ id: c.id, code: c.country, name: countryNames(c.country), status: r.status, since: r.since, href: c.href }]
     })
     .sort((a, b) => severity[b.status] - severity[a.status] || a.name.en.localeCompare(b.name.en))
-  return { byCountry, byLevel, studentVisas }
+  return { byCountry: byCountry('university'), studentVisas }
 }
 
 function buildTravelBreakdown(): TravelBreakdownData {
-  const tour = inCategory('tourism')
-  const byRow = travelRows.map((row) => {
-    const c: Partial<Record<Status, number>> = {}
-    for (const t of tour) {
-      const st = t.state.rows[row]?.status ?? 'none'
-      c[st] = (c[st] ?? 0) + 1
-    }
-    return { row, counts: c }
-  })
-  const tourStatus = new Map<string, Status>()
-  for (const t of tour) {
-    if (t.country && isActive(t.state.status)) tourStatus.set(t.country, t.state.status)
-  }
   const passport = visaFreeList
     ? {
         retrieved: visaFreeList.source.retrieved,
@@ -283,70 +156,36 @@ function buildTravelBreakdown(): TravelBreakdownData {
               name: d.name,
               nameBn: d.nameBn ?? d.name,
               days: d.days ?? null,
-              ...(tourStatus.has(d.country) ? { restricted: tourStatus.get(d.country) } : {}),
             })),
         })),
       }
     : null
-  return { byRow, passport }
+  return { passport }
 }
 
 export type RowBreakdownData = {
-  byRow: { row: Row; counts: Partial<Record<Status, number>>; affectedIds: string[] }[]
-  byRegion?: { region: RegionKey; total: number; active: number; counts: Partial<Record<Status, number>>; codes: string[] }[]
-  byCountry?: { code: string; name: { en: string; bn: string }; total: number; active: number; counts: Partial<Record<Status, number>> }[]
+  byRegion?: { region: RegionKey; codes: string[] }[]
+  byCountry?: ReturnType<typeof byCountry>
 }
 
 function buildRowBreakdown(cat: Category): RowBreakdownData {
-  const list = inCategory(cat)
-  const rows = rowsByCategory[cat]
-  const byRow = rows.map((row) => {
-    const c: Partial<Record<Status, number>> = {}
-    const affectedIds: string[] = []
-    for (const item of list) {
-      const st = item.state.rows[row]?.status ?? 'none'
-      c[st] = (c[st] ?? 0) + 1
-      if (isActive(st)) affectedIds.push(item.id)
-    }
-    return { row, counts: c, affectedIds }
-  })
-  if (cat === 'country') {
-    const rMap = new Map<RegionKey, { total: number; active: number; counts: Partial<Record<Status, number>>; codes: string[] }>()
-    for (const r of ['gulf', 'europe', 'asia', 'americas_africa'] as const) rMap.set(r, { total: 0, active: 0, counts: {}, codes: [] })
-    for (const item of list) {
-      if (!item.country) continue
-      const g = rMap.get(regionOf(item.country))!
-      g.total++
-      g.codes.push(item.country)
-      if (isActive(item.state.status)) g.active++
-      g.counts[item.state.status] = (g.counts[item.state.status] ?? 0) + 1
-    }
-    return { byRow, byRegion: [...rMap.entries()].map(([region, g]) => ({ region, ...g })) }
+  if (cat === 'city') return { byCountry: byCountry(cat) }
+  if (cat !== 'country') return {}
+  const regions = new Map<RegionKey, string[]>()
+  for (const { code } of byCountry(cat)) {
+    const region = regionOf(code)
+    const codes = regions.get(region) ?? []
+    codes.push(code)
+    regions.set(region, codes)
   }
-  if (cat === 'city') {
-    const cMap = new Map<string, { total: number; active: number; counts: Partial<Record<Status, number>> }>()
-    for (const item of list) {
-      if (!item.country) continue
-      const g = cMap.get(item.country) ?? { total: 0, active: 0, counts: {} }
-      g.total++
-      if (isActive(item.state.status)) g.active++
-      g.counts[item.state.status] = (g.counts[item.state.status] ?? 0) + 1
-      cMap.set(item.country, g)
-    }
-    const byCountry = [...cMap.entries()]
-      .map(([code, g]) => ({ code, name: countryNames(code), ...g }))
-      .sort((a, b) => b.active - a.active || b.total - a.total || a.name.en.localeCompare(b.name.en))
-    return { byRow, byCountry }
-  }
-  return { byRow }
+  return { byRegion: [...regions].map(([region, codes]) => ({ region, codes })) }
 }
 
 const catCache = new Map<string, CategoryPayload | null>()
 export type CategoryPayload = {
   category: Category
   counts: ReturnType<typeof counts>
-  list: Lite[]
-  trend: ReturnType<typeof trendFor>
+  list: ReturnType<typeof categoryItem>[]
   study?: StudyBreakdownData
   travel?: TravelBreakdownData
   rows?: RowBreakdownData
@@ -358,8 +197,7 @@ export function categoryPayload(slug: string): CategoryPayload | null {
     ? {
         category: c,
         counts: counts(c),
-        list: inCategory(c).map(lite),
-        trend: trendFor(inCategory(c)),
+        list: inCategory(c).map(categoryItem),
         ...(c === 'university' ? { study: buildStudyBreakdown() } : {}),
         ...(c === 'tourism' ? { travel: buildTravelBreakdown() } : {}),
         ...(c === 'company' || c === 'country' || c === 'city' || c === 'publication' ? { rows: buildRowBreakdown(c) } : {}),
@@ -377,12 +215,12 @@ export function itemPayload(slug: string, id: string): ItemPayload | null {
   return { item, stillOpen: stillOpen(item), press: pressFor(item) }
 }
 
-export type HubPayload = { hub: Hub; others: { code: string; slug: string; name: { en: string; bn: string }; places: number }[] }
+export type HubPayload = { hub: Hub; verdicts?: CountryVerdicts['verdicts']; others: { code: string; slug: string; name: { en: string; bn: string }; places: number }[] }
 const hubOthers = hubs.map((h) => ({ code: h.code, slug: h.slug, name: h.name, places: h.places }))
 export function hubPayload(slug: string): HubPayload | null {
   const hub = hubBySlug.get(slug)
   if (!hub) return null
-  return { hub, others: hubOthers.filter((h) => h.slug !== hub.slug) }
+  return { hub, verdicts: verdictsPayload().find(c => c.code === hub.code)?.verdicts, others: hubOthers.filter((h) => h.slug !== hub.slug) }
 }
 
 export type SearchEntry = Lite & { aliases: string[] }
@@ -432,6 +270,7 @@ export function weekPayload(): WeekPayload {
 
 /** Resolves any relative static data path (e.g. "home.json", "cat/universities.json", "item/universities/london-met.json"). */
 export function resolveStaticPayload(relPath: string): unknown | null {
+  if (relPath === 'explore.json') return explorePayload()
   if (relPath === 'home.json') return homePayload()
   if (relPath === 'about.json') return aboutPayload()
   if (relPath === 'search.json') return searchIndexPayload()
@@ -451,6 +290,7 @@ export function resolveStaticPayload(relPath: string): unknown | null {
 export function allStaticPayloads(): Record<string, unknown> {
   const out: Record<string, unknown> = {
     'home.json': homePayload(),
+    'explore.json': explorePayload(),
     'about.json': aboutPayload(),
     'search.json': searchIndexPayload(),
     'verdicts.json': verdictsPayload(),

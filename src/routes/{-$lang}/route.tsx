@@ -44,6 +44,7 @@ function Layout() {
   const t = dict[lang]
   const L = langParam(lang)
   const path = useRouterState({ select: (s) => s.location.pathname })
+  const query = useRouterState({ select: (s) => s.location.searchStr })
   const other = lang === 'bn' ? path.replace(/^\/bn/, '') || '/' : `/bn${path === '/' ? '' : path}`
 
   // Count visits that came from a shared card (?s=card&f=format).
@@ -54,6 +55,7 @@ function Layout() {
 
   return (
     <div className="pg" style={{ minHeight: '100vh' }}>
+      <a href="#content" className="skip-content">{lang === 'en' ? 'Skip to content' : 'মূল অংশে যান'}</a>
       {/* Phones: logo on the first line, nav on the second; one line from tablet up. */}
       <header className="wrap hdr">
         <Link to="/{-$lang}" params={{ lang: L }} aria-label="Home">
@@ -62,11 +64,11 @@ function Layout() {
         <nav className="lab hdr-nav">
           <Link to="/{-$lang}/check" params={{ lang: L }}>{toolName[lang].nav}</Link>
           <Link to="/{-$lang}/list" params={{ lang: L }}>{t.myList}</Link>
-          <a href={other} lang={lang === 'bn' ? 'en' : 'bn'} onClick={() => track('lang_switch', { to: lang === 'bn' ? 'en' : 'bn' })}>{lang === 'bn' ? 'English' : 'বাংলা'}</a>
+          <a href={other + query} lang={lang === 'bn' ? 'en' : 'bn'} onClick={() => track('lang_switch', { to: lang === 'bn' ? 'en' : 'bn' })}>{lang === 'bn' ? 'English' : 'বাংলা'}</a>
           <ThemeSwitch lang={lang} />
         </nav>
       </header>
-      <main className="wrap">
+      <main className="wrap" id="content">
         <Outlet />
       </main>
       <footer className="wrap pad" style={{ paddingBottom: 40 }}>

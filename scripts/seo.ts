@@ -235,7 +235,7 @@ function categoryCard(c: (typeof categories)[number], lang: Lang): Card {
   const rows = (['shut', 'disputed', 'restricted', 'unclear', 'reopened'] as const).filter((s) => n[s])
   // Reopened places are not bans: count and word the card from the rest, worst status first.
   const bans = rows.filter((s) => s !== 'reopened')
-  const active = n.reported - n.reopened
+  const active = n.shut + n.restricted
   const line = lang === 'bn'
     ? bans[0] ? `বাংলাদেশিদের জন্য ${bans.length > 1 ? 'বন্ধ বা সীমিত' : statusLabel.bn[bans[0]]}।` : 'কোনো নিষেধাজ্ঞার রিপোর্ট নেই।'
     : bans[0] ? `${cap(phrase(bans[0], c, true, bans.length > 1))}.` : 'No bans reported.'
@@ -260,7 +260,7 @@ function categoryCard(c: (typeof categories)[number], lang: Lang): Card {
 function homeCard(lang: Lang): Card {
   const t = dict[lang]
   const words = [...t.heroA.split(' '), t.heroB, ...t.heroC.split(' ')].filter(Boolean)
-  const line = lang === 'bn' ? `${num(countriesNow.length, 'bn')}টি দেশে ${num(totals.places, 'bn')}টি জায়গা` : `${totals.places} places in ${countriesNow.length} countries`
+  const line = lang === 'bn' ? `${num(totals.places, 'bn')}টি জায়গা · ${num(countriesNow.length, 'bn')}টি দেশ` : `${totals.places} places · ${countriesNow.length} countries`
   return (k) =>
     frame(
       lang,

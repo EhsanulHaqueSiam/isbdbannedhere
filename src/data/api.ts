@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from '@tanstack/react-start'
-import type { AboutPayload, CategoryPayload, HomePayload, HubPayload, ItemPayload, Lite, SearchEntry } from './payloads.ts'
+import type { AboutPayload, ExploreItem, CategoryPayload, HomePayload, HubPayload, ItemPayload, Lite, SearchEntry } from './payloads.ts'
 
 export type { Lite, SearchEntry }
 
@@ -16,7 +16,7 @@ function fetchStatic<T>(path: string): Promise<T> {
   if (!p) {
     p = fetch(url).then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${url}`))))
     mem.set(url, p)
-    p.catch(() => mem.delete(url))
+    void p.then(value => { if (value === null) mem.delete(url) }, () => mem.delete(url))
   }
   return p as Promise<T>
 }
@@ -45,3 +45,7 @@ export const getSearchIndex = createIsomorphicFn()
 export const getAbout = createIsomorphicFn()
   .server(async (): Promise<AboutPayload> => (await import('./payloads.ts')).aboutPayload())
   .client((): Promise<AboutPayload> => fetchStatic<AboutPayload>('about.json'))
+
+export const getExplorer = createIsomorphicFn()
+  .server(async (): Promise<ExploreItem[]> => (await import('./payloads.ts')).explorePayload())
+  .client((): Promise<ExploreItem[]> => fetchStatic<ExploreItem[]>('explore.json'))

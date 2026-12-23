@@ -1,5 +1,5 @@
 import type { Category, Entity, VisaFree } from './types.ts'
-import { confidence, entityState, monthStrip, months, severity, type Confidence, type EntityState, type Status } from './derive.ts'
+import { isLimited, confidence, entityState, monthStrip, severity, type Confidence, type EntityState, type Status } from './derive.ts'
 
 import { TODAY } from './today.ts'
 export { TODAY }
@@ -89,7 +89,7 @@ export function counts(c: Category): CategoryCounts {
 }
 
 export const totals = {
-  places: items.filter((i) => i.state.status !== 'none' && i.state.status !== 'reopened').length,
+  places: items.filter((i) => isLimited(i.state.status)).length,
   reopened: items.filter((i) => i.state.status === 'reopened').length,
   sources: new Set(items.flatMap((i) => i.events.flatMap((e) => e.sources.map((s) => s.url)))).size,
 }
@@ -107,38 +107,9 @@ export const countryNames = (code: string) => ({ en: countryName(code), bn: coun
 /** Every country with a place that bans or restricts Bangladeshis now, most places first. Global companies have no country. */
 export const countriesNow = (() => {
   const n = new Map<string, number>()
-  for (const i of items) if (i.country && ['shut', 'restricted', 'disputed', 'unclear'].includes(i.state.status)) n.set(i.country, (n.get(i.country) ?? 0) + 1)
+  for (const i of items) if (i.country && isLimited(i.state.status)) n.set(i.country, (n.get(i.country) ?? 0) + 1)
   return [...n].map(([code, count]) => ({ code, count, name: countryNames(code) })).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code))
 })()
-
-export type TrendPoint = { month: string; closed: number; bans: number; reopened: number }
-
-/**
- * Per month: places closed at month end (line), new bans and reopenings reported that month (bars).
- * Standing "unavailable" facts are not news, so they never count as a new ban.
- */
-export function trendFor(list: Item[]): TrendPoint[] {
-  const ms = months(TODAY)
-  const byMonth = new Map<string, { bans: number; reopened: number }>()
-  for (const m of ms) byMonth.set(m, { bans: 0, reopened: 0 })
-  for (const it of list) {
-    for (const e of it.events) {
-      const bucket = byMonth.get(e.date.slice(0, 7))
-      if (!bucket) continue
-      if (e.action === 'paused' || e.action === 'restricted' || e.action === 'extended') bucket.bans++
-      else if (e.action === 'reopened') bucket.reopened++
-    }
-  }
-  return ms.map((m, i) => {
-    let closed = 0
-    for (const it of list) {
-      const s = it.strip[i]
-      if (s === 'shut' || s === 'restricted' || s === 'disputed') closed++
-    }
-    const bucket = byMonth.get(m)!
-    return { month: m, closed, bans: bucket.bans, reopened: bucket.reopened }
-  })
-}
 
 export type FeedEntry = { item: Item; event: Item['events'][number] }
 // News only: 'unavailable' entries are standing facts, not events that happened.

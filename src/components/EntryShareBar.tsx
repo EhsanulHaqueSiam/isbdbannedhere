@@ -14,8 +14,8 @@ const LazyShareCard = lazy(() => import('./Card.tsx').then((m) => ({ default: m.
 const entryUrl = (item: Item, lang: Lang) => `${ORIGIN}${lang === 'bn' ? '/bn' : ''}${item.href}`
 
 const entryWords = {
-  en: { prompt: 'Know someone applying here? Send it now.', pick: 'Pick a card: story, post, video →' },
-  bn: { prompt: 'কেউ এখানে আবেদন করছে? এখনই পাঠান।', pick: 'কার্ড বেছে নিন: স্টোরি, পোস্ট, ভিডিও →' },
+  en: { pick: 'Pick a card: story, post, video →' },
+  bn: { pick: 'কার্ড বেছে নিন: স্টোরি, পোস্ট, ভিডিও →' },
 } satisfies Record<Lang, unknown>
 
 export function EntryShare({ item, lang, onMore }: { item: Item; lang: Lang; onMore: () => void }) {
@@ -40,7 +40,6 @@ export function EntryShare({ item, lang, onMore }: { item: Item; lang: Lang; onM
   }
   return (
     <div className="qs-top">
-      <p className="sen" style={{ margin: '18px 0 8px' }}>{w.prompt}</p>
       <Channels lang={lang} send={send} media={media} group={group} card={card} format="story" nativeText={`${text}\n${tracked(url, card, 'copy')}`} />
       <button type="button" className="btn out" onClick={onMore}>{w.pick}</button>
       {armed && (

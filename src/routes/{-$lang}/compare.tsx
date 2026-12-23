@@ -1,18 +1,24 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
+import { CountryMap, Dots, State } from '../../components/Atlas.tsx'
+import { useShapes } from '../../components/shapes.ts'
+import { statuses } from '../../data/explorer.ts'
+import { getShape, getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
 import { goalFor, purposes } from '../../data/tools.ts'
 import { TODAY } from '../../data/today.ts'
 import { CardFrame, CardIcon, FRAME_INNER, mono, ORIGIN, sans } from '../../components/Card.tsx'
 import { ToolShare } from '../../components/ShareKit.tsx'
-import { Flag, StatusTag } from '../../components/ui.tsx'
-import { fitSize, purposeLabel, toolName, verdictWords } from '../../lib/captions.ts'
+import { Flag } from '../../components/ui.tsx'
+import { fitSize, num, purposeLabel, toolName, verdictWords } from '../../lib/captions.ts'
 import { fmtDate, type Lang } from '../../lib/i18n.ts'
 import { langOf, langParam, useLang } from '../../lib/lang.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 
+// UK, Australia, Canada: the three most asked about for study.
+const first = ['GB', 'AU', 'CA']
+
 export const Route = createFileRoute('/{-$lang}/compare')({
-  loader: () => getVerdicts(),
+  loader: async () => ({ countries: await getVerdicts(), shapes: (await Promise.all(first.map((c) => getShape(c)))).filter((s) => s !== null) }),
   head: ({ params }) => {
     const lang = langOf(params)
     return seo({
@@ -27,18 +33,17 @@ export const Route = createFileRoute('/{-$lang}/compare')({
 })
 
 const words = {
-  en: { intro: 'For choosing where to apply: pick two or three countries.', pick: (n: number) => `Country ${n}`, none: 'None', vs: 'vs' },
-  bn: { intro: 'কোথায় আবেদন করবেন ঠিক করতে: দুই বা তিনটি দেশ বেছে নিন।', pick: (n: number) => `দেশ ${n}`, none: 'কোনোটি না', vs: 'বনাম' },
+  en: { limited: (n: string, of: string) => `${n} of ${of} limited`, nothing: 'Nothing tracked', add: 'Add a country', pick: (n: number) => `Country ${n}`, none: 'None', vs: 'vs' },
+  bn: { limited: (n: string, of: string) => `${of}টির মধ্যে ${n}টিতে বাধা`, nothing: 'এখনও দেখা হয়নি', add: 'দেশ যোগ করুন', pick: (n: number) => `দেশ ${n}`, none: 'কোনোটি না', vs: 'বনাম' },
 }
 const prefix = (lang: Lang) => (lang === 'bn' ? '/bn' : '')
 
 function Compare() {
-  const countries = Route.useLoaderData()
+  const { countries, shapes: loaded } = Route.useLoaderData()
   const lang = useLang()
   const w = words[lang]
   const has = (c: string) => countries.some((x) => x.code === c)
-  // UK, Australia, Canada: the three most asked about for study.
-  const [picks, setPicks] = useState<string[]>(['GB', 'AU', 'CA'].filter(has))
+  const [picks, setPicks] = useState<string[]>(first.filter(has))
   useEffect(() => {
     const q = new URLSearchParams(location.search).get('c')?.toUpperCase().split(',').filter(has).slice(0, 3)
     if (q && q.length >= 2) setPicks(q)
@@ -52,41 +57,43 @@ function Compare() {
     history.replaceState(history.state, '', `?c=${clean.join(',')}`)
   }
   const chosen = picks.map((c) => countries.find((x) => x.code === c)).filter((x): x is CountryVerdicts => !!x)
+  const shapes = useShapes(picks, loaded)
   const path = `/compare?c=${picks.join(',')}`
   const summary = (l: Lang) => chosen.map((c) => `${c.name[l]}: ${purposes.map((p) => `${purposeLabel[l][p]} ${verdictWords(c.verdicts[p], l).cell}`).join(', ')}`).join('\n')
 
   return (
-    <section className="pad split">
-      <div>
-        <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{toolName[lang].compare}</h1>
-        <p className="body" style={{ marginTop: 8 }}>{w.intro}</p>
-        {[0, 1, 2].map((i) => (
-          <div key={i}>
-            <label className="lab" htmlFor={`c${i}`} style={{ display: 'block', margin: '14px 0 6px' }}>{w.pick(i + 1)}</label>
-            <select id={`c${i}`} className="input" value={picks[i] ?? ''} onChange={(e) => set(i, e.target.value)} disabled={i > picks.length}>
-              {i >= 2 && <option value="">{w.none}</option>}
-              {countries.map((x) => <option key={x.code} value={x.code} disabled={picks.includes(x.code) && picks[i] !== x.code}>{x.name[lang]}</option>)}
-            </select>
-          </div>
-        ))}
-        <div className="panel pn" style={{ margin: '18px 0 0' }}>
-          {chosen.map((c) => (
-            <div key={c.code} className="blk">
-              <p className="an" style={{ fontSize: 22 }}><Flag code={c.code} /> {c.name[lang]}</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, marginTop: 6 }}>
-                {purposes.map((p) => (
-                  <Link key={p} to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:c.code,goal:goalFor(p)}} className="compare-cell">
-                    <p className="lab">{purposeLabel[lang][p]}</p>
-                    <StatusTag status={c.verdicts[p].worst} lang={lang} text={verdictWords(c.verdicts[p], lang).cell} />
+    <section className="atlas compare">
+      <h1 className="an page-title">{toolName[lang].compare}</h1>
+      <div className="versus">
+        {[0, 1, 2].map((i) => {
+          const c = chosen[i], map = shapes.find((s) => s.code === c?.code)?.map
+          return (
+            <section key={i} className={c ? undefined : 'empty'}>
+              <div className="versus-map">{c && map && <CountryMap map={map} title={c.name[lang]} lang={lang} bare />}</div>
+              <label>
+                <span className="sr-only">{w.pick(i + 1)}</span>
+                {c && <Flag code={c.code} height={24} />}
+                <select value={c?.code ?? ''} onChange={(e) => set(i, e.target.value)} disabled={i > picks.length}>
+                  {(i >= 2 || !c) && <option value="">{c ? w.none : w.add}</option>}
+                  {countries.map((x) => <option key={x.code} value={x.code} disabled={picks.includes(x.code) && picks[i] !== x.code}>{x.name[lang]}</option>)}
+                </select>
+              </label>
+              {c && purposes.map((p) => {
+                const v = c.verdicts[p]
+                return (
+                  <Link key={p} to="/{-$lang}" params={{ lang: langParam(lang) }} search={{ country: c.code, goal: goalFor(p) }} className="compare-cell">
+                    <span><b className="an">{purposeLabel[lang][p]}</b><State status={v.worst} lang={lang} /></span>
+                    <Dots list={statuses.flatMap((s) => Array.from({ length: v.counts[s] }, () => s))} size={14} lang={lang} />
+                    <small>{v.total ? w.limited(num(v.counts.shut + v.counts.restricted, lang), num(v.total, lang)) : w.nothing}</small>
                   </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+                )
+              })}
+            </section>
+          )
+        })}
       </div>
-      <div style={{ marginTop: 20 }}>
-        {chosen.length >= 2 && (
+      {chosen.length >= 2 && (
+        <section className="sect">
           <ToolShare
             key={picks.join()}
             lang={lang}
@@ -96,8 +103,8 @@ function Compare() {
             text={{ bn: `${chosen.map((c) => c.name.bn).join(` ${words.bn.vs} `)}\n${summary('bn')}`, en: `${chosen.map((c) => c.name.en).join(` ${words.en.vs} `)}\n${summary('en')}` }}
             card={<CompareCard chosen={chosen} lang={lang} url={`${ORIGIN}${prefix(lang)}${path}`} />}
           />
-        )}
-      </div>
+        </section>
+      )}
     </section>
   )
 }

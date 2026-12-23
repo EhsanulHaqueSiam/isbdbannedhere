@@ -2,9 +2,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { getSearchIndex, type SearchEntry } from '../../data/api.ts'
 import { SearchBox } from '../../components/Search.tsx'
-import { Flag, StatusTag } from '../../components/ui.tsx'
+import { Dots, State, entryParams, nameIn } from '../../components/Atlas.tsx'
+import { Mark } from '../../components/ui.tsx'
 import { dict } from '../../lib/i18n.ts'
-import { langOf, langParam, useLang } from '../../lib/lang.ts'
+import { langOf, useLang } from '../../lib/lang.ts'
 import { seo } from '../../lib/site.ts'
 import { track } from '../../lib/track.ts'
 
@@ -62,33 +63,30 @@ function MyList() {
   }
 
   return (
-    <section className="pad split">
+    <section className="atlas">
+      <h1 className="an page-title">{t.myListTitle}</h1>
+      {list.length > 0 && (
+        <div style={{ marginBottom: 26 }}>
+          <p className="an fig-line" style={{ margin: '0 0 14px' }}>{t.notSafe(n, list.length)}</p>
+          <Dots list={list.map((i) => i.status)} size={24} lang={lang} />
+        </div>
+      )}
       <div>
-        <h1 className="an" style={{ fontSize: 'clamp(44px, 13vw, 84px)', lineHeight: 0.95 }}>{t.myListTitle}</h1>
-        <p className="body" style={{ marginTop: 8 }}>{t.myListHint}</p>
-      </div>
+      <p className="quietly" style={{ marginBottom: 10 }}>{t.myListHint}</p>
       <div>
-      <div style={{ marginTop: 14 }}>
         <SearchBox lang={lang} onPick={(e) => { const k = `${e.category}/${e.id}`; if (!keys.includes(k)) { setKeys([...keys, k]); track('shortlist_add', { item: k }) } }} />
       </div>
       <div style={{ marginTop: 14 }}>
         {list.map((i) => (
-          <div key={i.href} className="row tap">
-            <Link to="/{-$lang}/$category/$id" params={{ lang: langParam(lang), category: i.href.split('/')[1]!, id: i.id }} className="an" style={{ fontSize: 24 }}>
-              <span className={i.status === 'shut' ? 'strike' : ''}><Flag code={i.country} /> {lang === 'bn' && i.nameBn ? i.nameBn : i.name}</span>
-            </Link>
-            <span style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-              <StatusTag status={i.status} lang={lang} />
-              <button className="lab" style={{ background: 'none', border: 0, cursor: 'pointer' }} aria-label={`${t.remove} ${i.name}`} onClick={() => setKeys(keys.filter((k) => k !== `${i.category}/${i.id}`))}>✕</button>
-            </span>
+          <div key={i.href} className="listed">
+            <Link to="/{-$lang}/$category/$id" params={entryParams(i.href, lang)}><Mark domain={i.domain} country={i.country} size={32} title={nameIn(i, lang)} />{nameIn(i, lang)}</Link>
+            <State status={i.status} lang={lang} />
+            <button type="button" aria-label={`${t.remove} ${i.name}`} onClick={() => setKeys(keys.filter((k) => k !== `${i.category}/${i.id}`))}>✕</button>
           </div>
         ))}
       </div>
       {list.length > 0 && (
-        <>
-          <p className="mk hot" style={{ fontSize: 26, margin: '16px 0 0', transform: 'rotate(-2deg)' }}>{t.notSafe(n, list.length)}</p>
-          <button className="btn" onClick={() => setCard(true)}>{t.makeCard}</button>
-        </>
+        <button className="btn" onClick={() => setCard(true)}>{t.makeCard}</button>
       )}
       {card && (
         <Suspense fallback={null}>

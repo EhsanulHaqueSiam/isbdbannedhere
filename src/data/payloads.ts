@@ -1,4 +1,4 @@
-import { pageSize } from './explorer.ts'
+import { distribution, pageSize } from './explorer.ts'
 import { categories, rowsByCategory, type Category, type Row } from './rows.ts'
 import { categoryOf, counts, countriesNow, countryNames, feed, get, inCategory, items, slugOf, stillOpen, totals, visaFreeList, type Item } from './index.ts'
 import { hubBySlug, hubs, type Hub } from './hubs.ts'
@@ -6,6 +6,9 @@ import { purposes, stories as toolStories, verdict, week, type Purpose, type Sto
 import { monthStrip, severity, type Status } from './derive.ts'
 import { leadRow } from '../lib/i18n.ts'
 import { TODAY } from './today.ts'
+import { cityMap, countryMap, type PlaceMap } from './atlas.ts'
+import { dating, encode, trackOf, wave, type Track } from './track.ts'
+import { months } from './derive.ts'
 import press from './press.json' with { type: 'json' }
 
 // Server- and build-only payload builders for all static routes.
@@ -77,7 +80,7 @@ const regionOf = (code: string): RegionKey => {
 function categoryItem(i: Item) {
   const access: Partial<Record<Row, Status>> = {}
   for (const row of rowsByCategory[i.category]) access[row] = i.state.rows[row]?.status ?? 'none'
-  return { ...lite(i), access, countryName: i.country ? countryNames(i.country) : undefined }
+  return { ...lite(i), access, track: trackOf(i, TODAY), countryName: i.country ? countryNames(i.country) : undefined }
 }
 
 // Per-field history is requested only when a reader starts exploring. Empty fields never had a report.
@@ -87,7 +90,7 @@ export function exploreItem(i: Item) {
     if (i.events.some(e => !e.rows.length || e.rows.includes(row))) history[row] = monthStrip(i, TODAY, i.strip.length, row)
   }
   const changes = i.events.filter(e => e.action !== 'unavailable').map(({ date, action, rows }) => ({ date, action, rows }))
-  return { ...lite(i), aliases: i.aliases, strip: i.strip, history, changes }
+  return { ...lite(i), aliases: i.aliases, strip: i.strip, dating: dating(i.events, months(TODAY)[0] ?? TODAY), history, changes }
 }
 export type ExploreItem = ReturnType<typeof exploreItem>
 let exploreCache: ExploreItem[] | undefined
@@ -165,12 +168,11 @@ function buildTravelBreakdown(): TravelBreakdownData {
 
 export type RowBreakdownData = {
   byRegion?: { region: RegionKey; codes: string[] }[]
-  byCountry?: ReturnType<typeof byCountry>
 }
 
 function buildRowBreakdown(cat: Category): RowBreakdownData {
-  if (cat === 'city') return { byCountry: byCountry(cat) }
-  if (cat !== 'country') return {}
+  // One city or visa entry per country, so countries would be a list of full bars. Regions say more.
+  if (cat !== 'country' && cat !== 'city' && cat !== 'tourism') return {}
   const regions = new Map<RegionKey, string[]>()
   for (const { code } of byCountry(cat)) {
     const region = regionOf(code)
@@ -189,7 +191,19 @@ export type CategoryPayload = {
   study?: StudyBreakdownData
   travel?: TravelBreakdownData
   rows?: RowBreakdownData
+  map?: { code?: string; name?: { en: string; bn: string }; place: PlaceMap }
 }
+
+/** Universities crowd into one country, so that country is the map. Cities sit on the world. */
+function categoryMap(c: Category): CategoryPayload['map'] {
+  const list = inCategory(c)
+  if (c === 'city') return { place: cityMap(list) }
+  if (c !== 'university') return undefined
+  const code = countriesNow.find(({ code }) => list.some((i) => i.country === code))?.code
+  const place = code && countryMap(code, list)
+  return place ? { code, name: countryNames(code), place } : undefined
+}
+
 export function categoryPayload(slug: string): CategoryPayload | null {
   if (catCache.has(slug)) return catCache.get(slug)!
   const c = categoryOf[slug] as Category | undefined
@@ -198,46 +212,90 @@ export function categoryPayload(slug: string): CategoryPayload | null {
         category: c,
         counts: counts(c),
         list: inCategory(c).map(categoryItem),
+        map: categoryMap(c),
         ...(c === 'university' ? { study: buildStudyBreakdown() } : {}),
         ...(c === 'tourism' ? { travel: buildTravelBreakdown() } : {}),
-        ...(c === 'company' || c === 'country' || c === 'city' || c === 'publication' ? { rows: buildRowBreakdown(c) } : {}),
+        rows: buildRowBreakdown(c),
       }
     : null
   catCache.set(slug, out)
   return out
 }
 
-export type ItemPayload = { item: Item; stillOpen: ReturnType<typeof stillOpen>; press: Record<string, string> }
+/** The entry among the places it is fairly compared with: its category in its country, or the whole category when that is too few. */
+function peersOf(item: Item) {
+  const all = inCategory(item.category), local = all.filter((i) => i.country === item.country)
+  const here = Boolean(item.country) && local.length >= 5
+  const list = here ? local : all
+  return { country: here && item.country ? countryNames(item.country) : undefined, all: encode(list.map((i) => i.state.status)), index: list.indexOf(item) }
+}
+
+export type ItemPayload = { item: Item; stillOpen: ReturnType<typeof stillOpen>; press: Record<string, string>; peers: ReturnType<typeof peersOf>; countryName?: { en: string; bn: string }; hub?: string }
 export function itemPayload(slug: string, id: string): ItemPayload | null {
   const c = categoryOf[slug] as Category | undefined
   const item = c && get(c, id)
   if (!item) return null
-  return { item, stillOpen: stillOpen(item), press: pressFor(item) }
+  const hub = hubs.find((h) => h.code === item.country)
+  return { item, stillOpen: stillOpen(item), press: pressFor(item), peers: peersOf(item), countryName: item.country ? countryNames(item.country) : undefined, hub: hub?.slug }
 }
 
-export type HubPayload = { hub: Hub; verdicts?: CountryVerdicts['verdicts']; others: { code: string; slug: string; name: { en: string; bn: string }; places: number }[] }
+export type HubPayload = { hub: Hub; map: PlaceMap | null; tracks: Record<string, Track>; verdicts?: CountryVerdicts['verdicts']; others: { code: string; slug: string; name: { en: string; bn: string }; places: number }[] }
 const hubOthers = hubs.map((h) => ({ code: h.code, slug: h.slug, name: h.name, places: h.places }))
 export function hubPayload(slug: string): HubPayload | null {
   const hub = hubBySlug.get(slug)
   if (!hub) return null
-  return { hub, verdicts: verdictsPayload().find(c => c.code === hub.code)?.verdicts, others: hubOthers.filter((h) => h.slug !== hub.slug) }
+  const entries = items.filter((i) => i.country === hub.code)
+  return { hub, map: countryMap(hub.code, entries.filter((i) => i.events.length)), tracks: Object.fromEntries(entries.map((i) => [i.href, trackOf(i, TODAY)])), verdicts: verdictsPayload().find(c => c.code === hub.code)?.verdicts, others: hubOthers.filter((h) => h.slug !== hub.slug) }
 }
 
 export type SearchEntry = Lite & { aliases: string[] }
 let searchCache: SearchEntry[] | null = null
 export const searchIndexPayload = (): SearchEntry[] => (searchCache ??= items.map((i) => ({ ...lite(i), aliases: i.aliases })))
 
+const statusTotals = () => distribution(items.map((i) => ({ status: i.state.status })))
+
+/** Every distinct link behind the data, by how official it is and by who published it. */
+function sourceTotals() {
+  const sources = [...new Map(items.flatMap((i) => i.events.flatMap((e) => e.sources)).map((s) => [s.url, s])).values()]
+  const by = new Map<string, { name: string; url: string; count: number }>()
+  for (const s of sources) {
+    const p = by.get(s.publisher) ?? { name: s.publisher, url: s.url, count: 0 }
+    by.set(s.publisher, { ...p, count: p.count + 1 })
+  }
+  return {
+    tiers: (['official', 'press', 'community'] as const).map((tier) => ({ tier, count: sources.filter((s) => s.tier === tier).length })),
+    publishers: [...by.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 12),
+  }
+}
+
+/** Reopenings and denials, newest first. One report about a country and its cities is one correction. */
+function corrections() {
+  const by = new Map<string, AboutPayload['corrections'][number]>()
+  for (const { item, event } of feed) {
+    if (event.action !== 'denied' && event.action !== 'reopened') continue
+    const seen = by.get(event.date + event.summary)
+    if (seen) seen.items.push(lite(item))
+    else by.set(event.date + event.summary, { items: [lite(item)], date: event.date, summary: event.summary, summaryBn: event.summaryBn })
+  }
+  return [...by.values()].slice(0, 20)
+}
+
 let aboutCache: AboutPayload | null = null
 export type AboutPayload = {
   totals: typeof totals
   visaFree: NonNullable<typeof visaFreeList>['source'] | null
-  corrections: { item: Lite; date: string; summary: string }[]
+  tiers: { tier: 'official' | 'press' | 'community'; count: number }[]
+  publishers: { name: string; url: string; count: number }[]
+  statuses: ReturnType<typeof statusTotals>
+  corrections: { items: Lite[]; date: string; summary: string; summaryBn?: string }[]
 }
 export const aboutPayload = (): AboutPayload =>
   (aboutCache ??= {
     totals,
     visaFree: visaFreeList?.source ?? null,
-    corrections: feed.filter(({ event }) => event.action === 'denied' || event.action === 'reopened').slice(0, 20).map(({ item, event }) => ({ item: lite(item), date: event.date, summary: event.summary })),
+    ...sourceTotals(),
+    statuses: statusTotals(),
+    corrections: corrections(),
   })
 
 export type CountryVerdicts = { code: string; name: { en: string; bn: string }; verdicts: Record<Purpose, Verdict> }
@@ -259,12 +317,18 @@ const placed = (s: ToolStory): PlacedStory => {
   return { ...s, place: c && s.items.every((i) => i.country === c) ? countryNames(c) : undefined }
 }
 
-export type WeekPayload = { from: string; to: string; counts: ReturnType<typeof week>['counts']; stories: PlacedStory[]; latest: PlacedStory[] }
+/** What a country page, /check and /compare draw: the outline and every place there we track. */
+export type ShapePayload = { code: string; map: PlaceMap | null }
+export const shapePayload = (code: string): ShapePayload | null =>
+  verdictsPayload().some((c) => c.code === code) ? { code, map: countryMap(code, items.filter((i) => i.country === code)) } : null
+
+export type WeekPayload = { year: ReturnType<typeof wave>['series']; undated: number; from: string; to: string; counts: ReturnType<typeof week>['counts']; stories: PlacedStory[]; latest: PlacedStory[] }
 let weekCache: WeekPayload | null = null
 export function weekPayload(): WeekPayload {
   if (weekCache) return weekCache
   const w = week(feed, TODAY)
-  weekCache = { from: w.from, to: w.to, counts: w.counts, stories: w.stories.map(placed), latest: toolStories(feed).slice(0, 6).map(placed) }
+  const { series, undated } = wave(items.map((i) => trackOf(i, TODAY)).filter((t) => t.dating !== 'standing'), TODAY)
+  weekCache = { year: series, undated, from: w.from, to: w.to, counts: w.counts, stories: w.stories.map(placed), latest: toolStories(feed).slice(0, 6).map(placed) }
   return weekCache
 }
 
@@ -276,6 +340,7 @@ export function resolveStaticPayload(relPath: string): unknown | null {
   if (relPath === 'search.json') return searchIndexPayload()
   if (relPath === 'verdicts.json') return verdictsPayload()
   if (relPath === 'week.json') return weekPayload()
+  if (relPath.startsWith('shape/') && relPath.endsWith('.json')) return shapePayload(relPath.slice(6, -5))
   if (relPath.startsWith('cat/') && relPath.endsWith('.json')) return categoryPayload(relPath.slice(4, -5))
   if (relPath.startsWith('hub/') && relPath.endsWith('.json')) return hubPayload(relPath.slice(4, -5))
   if (relPath.startsWith('item/') && relPath.endsWith('.json')) {
@@ -300,6 +365,7 @@ export function allStaticPayloads(): Record<string, unknown> {
     const slug = slugOf[c]
     out[`cat/${slug}.json`] = categoryPayload(slug)
   }
+  for (const { code } of verdictsPayload()) out[`shape/${code}.json`] = shapePayload(code)
   for (const h of hubs) out[`hub/${h.slug}.json`] = hubPayload(h.slug)
   for (const i of items) {
     const slug = slugOf[i.category]

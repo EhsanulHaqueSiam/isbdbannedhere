@@ -5,6 +5,7 @@ import { ReceiptPost } from './receipt/$id.tsx'
 import { num } from '../../lib/captions.ts'
 import type { Lang } from '../../lib/i18n.ts'
 import { langParam, useLang } from '../../lib/lang.ts'
+import '../../atlas.css'
 
 // The public queue: every link readers and the watcher sent, as posts, newest first. Pending, added, not added.
 // Links that never mention Bangladesh are refused at send (submit.ts) and never appear here. Rendered on request
@@ -27,8 +28,8 @@ function Receipts() {
   const lang = useLang()
   const w = words[lang]
   return (
-    <section className="pad narrow">
-      <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{w.title}</h1>
+    <section className="atlas">
+      <h1 className="an page-title">{w.title}</h1>
       <p className="body" style={{ marginTop: 8 }}>{w.intro}</p>
       <div className="chips" style={{ marginTop: 14 }} role="tablist">
         {(['pending', 'verified', 'rejected'] as const).map((v) => (

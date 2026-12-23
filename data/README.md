@@ -43,6 +43,10 @@ added to the imports in `src/data/index.ts`; `pnpm test` fails if one is missed.
 }
 ```
 
+A new `city` needs its longitude and latitude in `src/data/coords.ts`, and a new `country` needs `pnpm shapes`. `pnpm test`
+names what is missing. Date an event to the month whenever the source allows it: an event dated only by a recent year is
+shown as "month not reported" and left out of the monthly charts.
+
 **Actions**: `unavailable` (never offered to Bangladesh), `paused` (stopped), `restricted` (extra conditions, caps,
 some intakes only), `reopened`, `extended` (a pause got longer), `denied` (the institution or a government says the
 report is wrong; makes the row Disputed).

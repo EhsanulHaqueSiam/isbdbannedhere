@@ -32,7 +32,9 @@ test('initial counts, full list, map and current month use only shut and restric
   assert.equal(list.length, items.length)
   assert.equal(totals.places, limited.length)
   assert.equal(countriesNow.length, new Set(limited.flatMap(i => i.country ? [i.country] : [])).size)
-  assert.equal(timeline(list, months(TODAY)).at(-1)?.limited, limited.length)
+  // Places reported only as "2026" have no month, so the chart leaves them out and says how many.
+  const now = timeline(list, months(TODAY)).at(-1)
+  assert.equal((now?.shut ?? 0) + (now?.restricted ?? 0) + list.filter(i => i.dating === 'year' && isLimited(i.status)).length, limited.length)
 })
 
 test('a new service updates payouts independently of hiring and standing unavailability is not a new ban', () => {

@@ -13,11 +13,11 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10)
 
 // Content hash of all static data + build date, used to fingerprint /d/<hash>/*.json for immutable CDN caching.
 function computeDataHash(): string {
-  const h = createHash('sha256').update(BUILD_DATE).update(readFileSync('src/data/payloads.ts'))
+  const h = createHash('sha256').update(BUILD_DATE)
+  for (const f of readdirSync('src/data').filter((n) => /\.(ts|json)$/.test(n) && !n.endsWith('.test.ts')).sort()) h.update(f).update(readFileSync(join('src/data', f)))
   for (const f of readdirSync('data').filter((n) => n.endsWith('.json')).sort()) {
     h.update(f).update(readFileSync(join('data', f)))
   }
-  if (existsSync('src/data/press.json')) h.update(readFileSync('src/data/press.json'))
   return h.digest('hex').slice(0, 10)
 }
 const DATA_HASH = computeDataHash()

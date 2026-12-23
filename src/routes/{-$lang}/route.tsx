@@ -1,7 +1,9 @@
 import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Logo } from '../../components/ui.tsx'
-import { dict, type Lang } from '../../lib/i18n.ts'
+import { categoryLabel, dict, type Lang } from '../../lib/i18n.ts'
+import { categories } from '../../data/rows.ts'
+import { slugOf } from '../../data/rows-slug.ts'
 import { langParam, useLang } from '../../lib/lang.ts'
 import { toolName, tools } from '../../lib/captions.ts'
 import { track } from '../../lib/track.ts'
@@ -47,6 +49,12 @@ function Layout() {
   const query = useRouterState({ select: (s) => s.location.searchStr })
   const other = lang === 'bn' ? path.replace(/^\/bn/, '') || '/' : `/bn${path === '/' ? '' : path}`
 
+  const sections = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = sections.current, current = nav?.querySelector<HTMLElement>('.active')
+    if (nav && current) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 24
+  }, [path])
+
   // Count visits that came from a shared card (?s=card&f=format).
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -68,6 +76,11 @@ function Layout() {
           <ThemeSwitch lang={lang} />
         </nav>
       </header>
+      {path !== '/' && path !== '/bn' && (
+        <nav ref={sections} className="wrap cats" aria-label={lang === 'en' ? 'Sections' : 'বিভাগ'}>
+          {categories.map((c) => <Link key={c} to="/{-$lang}/$category" params={{ lang: L, category: slugOf[c] }} activeOptions={{ includeSearch: false }} activeProps={{ className: 'active' }}>{categoryLabel[lang][c]}</Link>)}
+        </nav>
+      )}
       <main className="wrap" id="content">
         <Outlet />
       </main>

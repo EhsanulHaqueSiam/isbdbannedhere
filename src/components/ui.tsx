@@ -3,14 +3,16 @@ import { statusLabel, type Lang } from '../lib/i18n.ts'
 import logoList from '../data/logos.json'
 
 const logos = new Set<string>(logoList)
+// White artwork that would vanish on the white tile.
+const paleLogos = new Set(['leedstrinity.ac.uk'])
 
 /** Recognisable mark for an entity: its site icon when we have one, else its flag. */
 export function Mark({ domain, country, size = 40, title }: { domain?: string; country?: string; size?: number; title?: string }) {
   if (domain && logos.has(domain))
-    return <img src={`/logos/${domain}.png`} alt={title ?? ''} title={title} width={size} height={size} loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: 8, background: '#fff', padding: size * 0.12, boxSizing: 'border-box', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', flex: 'none' }} />
+    return <img className="mark" src={`/logos/${domain}.png`} alt={title ?? ''} title={title} width={size} height={size} loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: 8, background: paleLogos.has(domain) ? '#4d4d4d' : '#fff', padding: size * 0.12, boxSizing: 'border-box', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', flex: 'none' }} />
   // Same-size tile so rows line up: the flag, or the name's first letter.
   return (
-    <span title={title} style={{ width: size, height: size, borderRadius: 8, background: '#fff', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+    <span className="mark" title={title} style={{ width: size, height: size, borderRadius: 8, background: '#fff', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
       {country ? <Flag code={country} className="fl" title={title} /> : <span className="an" style={{ fontSize: size * 0.5, color: '#0a0a0a' }}>{title?.[0] ?? '?'}</span>}
     </span>
   )
@@ -56,6 +58,19 @@ export function Flag({ code, className = 'fl', title, height }: { code?: string;
   return code && /^[A-Z]{2}$/.test(code) ? (
     <img className={className} src={`/flags/${code}.svg`} alt={title ?? ''} width={21} height={14} loading="lazy" decoding="async" style={height ? { height, flex: 'none' } : undefined} />
   ) : null
+}
+
+/** One status mark inside an SVG. Shape carries the meaning, colour backs it up (DESIGN.md, Status). */
+export function Shape({ status, x, y, r }: { status: Status; x: number; y: number; r: number }) {
+  const cls = `g-${status}`
+  if (status === 'shut') return <rect className={cls} x={x - r * 0.88} y={y - r * 0.88} width={r * 1.76} height={r * 1.76} rx={r * 0.12} />
+  if (status === 'restricted') return <path className={cls} d={`M${x} ${y - r}L${x + r} ${y + r * 0.86}H${x - r}z`} />
+  if (status === 'disputed') return <path className={cls} d={`M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}z`} />
+  return <circle className={cls} cx={x} cy={y} r={r * 0.86} />
+}
+
+export function Glyph({ status, size = 14 }: { status: Status; size?: number }) {
+  return <svg className="glyph" width={size} height={size} viewBox="0 0 16 16" aria-hidden="true"><Shape status={status} x={8} y={8} r={7} /></svg>
 }
 
 export function MonthBlocks({ strip, from, to }: { strip: Status[]; from?: string; to?: string }) {

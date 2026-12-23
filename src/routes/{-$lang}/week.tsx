@@ -1,11 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { useRef } from 'react'
 import { getWeek } from '../../data/tools-api.ts'
+import { State, Wave, entryParams } from '../../components/Atlas.tsx'
 import { ORIGIN, formatSize } from '../../components/Card.tsx'
+import { Glyph } from '../../components/ui.tsx'
 import { CaptionBox, Channels, Icon, nodeBlob, saveBlob, useCaption, useSend, useToast } from '../../components/ShareKit.tsx'
 import { StorySlide, WeekSummary } from '../../components/WeekCards.tsx'
-import { dateRange, shareText, toolCaption, toolName, weekLines, weekText } from '../../lib/captions.ts'
-import { langOf, useLang } from '../../lib/lang.ts'
+import { dateRange, num, shareText, storyTitle, toolCaption, toolName, weekLines, weekText } from '../../lib/captions.ts'
+import { categoryLabel, fmtDate } from '../../lib/i18n.ts'
+import { slugOf } from '../../data/rows-slug.ts'
+import { langOf, langParam, useLang } from '../../lib/lang.ts'
 import { tracked } from '../../lib/share.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 import { track } from '../../lib/track.ts'
@@ -28,8 +32,8 @@ export const Route = createFileRoute('/{-$lang}/week')({
 })
 
 const words = {
-  en: { intro: 'The last 7 days of changes, as slides for your group. Swipe, download one, or share them all.', all: (n: number) => `Share all ${n} slides`, slide: (n: number) => `Slide ${n}` },
-  bn: { intro: 'গত ৭ দিনের পরিবর্তন, গ্রুপে দেওয়ার মতো স্লাইডে। সোয়াইপ করুন, একটি ডাউনলোড করুন, অথবা সবগুলো শেয়ার করুন।', all: (n: number) => `${n}টি স্লাইড শেয়ার করুন`, slide: (n: number) => `স্লাইড ${n}` },
+  en: { banned: 'New bans', extended: 'Extended', restricted: 'New restrictions', reopened: 'Reopened', quiet: 'No new changes this week', latest: 'Latest changes', year: 'The last 18 months', slides: 'Slides to share', all: (n: number) => n === 1 ? 'Share this slide' : `Share all ${n} slides`, slide: (n: number) => `Slide ${n}` },
+  bn: { banned: 'নতুন নিষেধাজ্ঞা', extended: 'মেয়াদ বেড়েছে', restricted: 'নতুন বিধিনিষেধ', reopened: 'আবার খোলা', quiet: 'এই সপ্তাহে নতুন কিছু নেই', latest: 'সর্বশেষ পরিবর্তন', year: 'গত ১৮ মাস', slides: 'শেয়ার করার স্লাইড', all: (n: number) => `${num(n, 'bn')}টি স্লাইড শেয়ার করুন`, slide: (n: number) => `স্লাইড ${n}` },
 }
 const W = 280
 
@@ -79,10 +83,28 @@ function Week() {
   ]
 
   return (
-    <section className="pad">
-      <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{toolName[lang].week}</h1>
-      <p className="lab" style={{ marginTop: 6 }}>{dateRange(d.from, d.to, lang)}</p>
-      <p className="body" style={{ marginTop: 8 }}>{w.intro}</p>
+    <section className="atlas">
+      <div className="sect-top">
+        <h1 className="an page-title">{toolName[lang].week}</h1>
+        <span className="lab">{dateRange(d.from, d.to, lang)}</span>
+      </div>
+      {Object.values(d.counts).every((n) => !n) ? <p className="an fig-line">{w.quiet}</p> : <dl className="tally">
+        {(['banned', 'extended', 'restricted', 'reopened'] as const).map((k) => (
+          <div key={k}><dt className="an">{num(d.counts[k], lang)}</dt><dd><Glyph status={k === 'restricted' || k === 'reopened' ? k : 'shut'} />{w[k]}</dd></div>
+        ))}
+      </dl>}
+      <h2 className="sect an" style={{ fontSize: 30, marginBottom: 14 }}>{w.latest}</h2>
+      {d.latest.map((s) => {
+        const one = s.items.length === 1 ? s.items[0] : undefined
+        const row = <><span>{storyTitle(s, lang)} <small className="quietly">{categoryLabel[lang][s.category]} · {fmtDate(s.date, lang)}</small></span><State status={s.status} lang={lang} /></>
+        const key = `${s.date}${s.category}${s.status}`
+        return one
+          ? <Link key={key} to="/{-$lang}/$category/$id" params={entryParams(one.href, lang)} className="linkrow">{row}</Link>
+          : <Link key={key} to="/{-$lang}/$category" params={{ lang: langParam(lang), category: slugOf[s.category] }} className="linkrow">{row}</Link>
+      })}
+      <h2 className="sect an" style={{ fontSize: 30, marginBottom: 16 }}>{w.year}</h2>
+      <Wave series={d.year} undated={d.undated} lang={lang} />
+      <h2 className="sect an" style={{ fontSize: 30 }}>{w.slides}</h2>
       <div className="carousel" aria-label={toolName[lang].week}>
         {slides.map((el, i) => (
           <figure key={i} className="card-in" style={{ width: W, margin: 0 }}>
@@ -97,7 +119,7 @@ function Week() {
           </figure>
         ))}
       </div>
-      <div className="narrow">
+      <div className="week-share">
         <button type="button" className="btn big" onClick={() => void shareAll()}><Icon name="share" size={22} />{w.all(slides.length)}</button>
         <div className="pn tool-panel">
           <p className="lab">{s.sendTo}</p>

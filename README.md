@@ -17,6 +17,7 @@ pnpm build && pnpm preview  # Cloudflare Workers build: every page prerendered, 
 BASE=http://localhost:5173 pnpm video   # 6 s vertical MP4 per reported entry into public/video (needs ffmpeg)
 pnpm logos   # publisher and entity icons into public/logos (after adding domains or sources)
 pnpm press   # each source's og:image into src/data/press.json (after adding sources)
+pnpm shapes  # country outlines into src/data/shapes.json (after adding a country; Natural Earth, public domain)
 ```
 
 Receipts and the news watcher locally (writes only to the local D1 under `.wrangler/`):
@@ -95,7 +96,9 @@ hash, `SUBQ_API_KEY` is for SubQ Snap (local: `wrangler dev --env-file <file>`).
 - **My list**: add the places you plan to apply to or visit; get "I checked my list" as a story card. Stored in the
   browser only.
 - **Silence counter** for pauses whose end date passed with no word; **Reopened** cards for good news.
-- **Pictures of the data** on the home page: tappable world map, a waffle of every place, new bans by month, a bar per category.
+- **Every page opens with the picture that fits its data** (`src/components/Atlas.tsx`, `Timeline.tsx`, `WorldAtlas.tsx`):
+  a country map with a mark per university, a wall of services grouped by what is blocked, the world by passport rule,
+  a photo and a numbered timeline per entry. Marks are placed at build (`src/data/atlas.ts`), so the browser only draws.
 - **Next steps** and **Still open** alternatives on every entry; a **confidence line** (source tier, count, date).
 - **Right of reply** and a public **corrections** list on /about.
 

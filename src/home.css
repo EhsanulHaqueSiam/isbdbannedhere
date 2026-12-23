@@ -1,7 +1,3 @@
-.pg:has(.explore) { background: var(--page); }
-.pg:has(.explore) .wrap { max-width: 1120px; }
-.pg:has(.explore) .hdr { padding-block: 16px; border-bottom: 1px solid var(--ch); }
-.pg:has(.explore) .hdr .ic { color: var(--hot); font-size: 24px; }
 .explore { padding: 26px 16px 40px; font-variant-numeric: tabular-nums; }
 .explore button, .explore select, .explore summary { cursor: pointer; touch-action: manipulation; }
 .explore button:disabled { cursor: default; }
@@ -49,7 +45,7 @@
 .ex-counts button { padding: 14px 0; display: grid; text-align: left; gap: 8px; }
 .ex-counts span, .ex-state { display: inline-flex; gap: 6px; align-items: center; font-weight: 650; font-size: 14px; }
 .ex-counts b.an { font-size: 32px; line-height: 1.12; }
-.ex-counts button[aria-pressed=true], .ex-rank[aria-pressed=true] { box-shadow: inset 0 -2px var(--hot); background: var(--ch); }
+.ex-counts button[aria-pressed=true], .ex-rank[aria-pressed=true] { box-shadow: inset 0 -2px var(--hot); background: var(--sel); }
 .ex-note, .ex-empty { color: var(--c2); font-size: 14px; line-height: 1.55; margin-top: 12px; }
 .ex-empty { padding: 24px 0; }
 .ex-empty button, .ex-note button, .ex-pass a, .ex-links a, .ex-country-link { text-decoration: underline; text-underline-offset: 4px; }
@@ -82,8 +78,10 @@
 .ex-history { margin-top: 22px; }
 .ex-hist { display: flex; gap: 4px; height: 200px; background: repeating-linear-gradient(to top,var(--ch) 0 1px,transparent 1px 25%); margin-bottom: 36px; }
 .ex-hist button { flex: 1; min-width: 0; position: relative; display: flex; align-items: end; justify-content: center; }
-.ex-hist button span { background: var(--sign); opacity: .85; width: 90%; max-width: 56px; position: relative; }
-.ex-hist button[aria-pressed=true] span { opacity: 1; background: var(--disp); color: var(--page); }
+.ex-hist button span { width: 90%; max-width: 62px; position: relative; display: flex; flex-direction: column; gap: 2px; opacity: 0.72; }
+.ex-hist button i { flex-basis: 0; }
+.ex-hist .shut { background: var(--cx); } .ex-hist .restricted { background: var(--cr); }
+.ex-hist button[aria-pressed=true] span { opacity: 1; box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--disp); }
 .ex-hist b, .ex-hist small { position: absolute; font: 650 13px/1.2 ui-monospace,monospace; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .ex-hist b { bottom: calc(100% + 5px); color: var(--disp); }
 .ex-hist small { bottom: -23px; }
@@ -94,7 +92,7 @@
 .ex-change b { margin-left: auto; }
 .ex-history summary { padding-top: 10px; }
 @media (hover:hover) and (pointer:fine) {
-  .explore :is(.ex-result,.ex-rank,.ex-counts button,.ex-goals button):not(:disabled):hover { background: var(--ch); color: var(--disp); }
+  .explore :is(.ex-result,.ex-rank,.ex-counts button,.ex-goals button):not(:disabled):hover { background: var(--sel); color: var(--disp); }
   .ex-tabs button:hover, .ex-pages button:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media(max-width: 850px) {
@@ -107,7 +105,6 @@
   .ex-title .lab { max-width: 40%; }
 }
 @media(max-width: 680px) {
-  .pg:has(.explore) .hdr { padding-block: 10px; }
   .explore { padding-top: 17px; }
   .ex-title h1 { font-size: 24px; }
   .ex-goals { grid-template-columns: repeat(2,1fr); margin: 14px 0 8px; gap: 7px; }
@@ -151,12 +148,7 @@
 .ex-detail > a { min-height: 42px; padding: 8px; font-size: 14px; border-top: 1px solid var(--ch); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .ex-detail .ex-state { font-size: 13px; }
 .ex-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--c2); margin: 12px 0; }
-.ex-key i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--cd); }
-.ex-key .shut { background: var(--cx); }
-.ex-key .restricted { background: var(--cr); }
-.ex-key .reopened { background: var(--co); }
-.ex-key .unclear { background: repeating-linear-gradient(135deg,var(--cx) 0 2px,transparent 2px 5px); }
-.ex-key .disputed { background: repeating-linear-gradient(45deg,var(--c2) 0 2px,transparent 2px 4px); }
+.ex-key span { display: inline-flex; align-items: center; gap: 6px; }
 .ex-lower.narrow:not(.single) #every { order: -1; }
 .ex-lower #every { scroll-margin-top: 16px; }
 @media(max-width:850px) {
@@ -168,10 +160,8 @@
   .ex-title h1 { text-wrap: balance; }
   .ex-title .lab { max-width: 90px; }
 }
-.ex-hubs { border-top: 1px solid var(--ch); }
+.ex-hubs { margin-top: 34px; }
 .ex-hubs summary { padding: 14px 0; font-weight: 700; }
-.ex-hubs a { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--ch); }
-.ex-hubs a b { margin-left: auto; }
 .ex-title time { white-space: nowrap; }
 @media (max-width: 680px) {
   .ex-title .lab > span { display: block; }

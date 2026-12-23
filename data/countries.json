@@ -1029,7 +1029,7 @@
       "মালে"
     ],
     "country": "MV",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "High Commission of the Maldives in Dhaka",
@@ -1167,7 +1167,7 @@
     ],
     "country": "CA",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "germany",
@@ -1181,7 +1181,8 @@
       "জার্মান ভিসা"
     ],
     "country": "DE",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "japan",
@@ -1196,7 +1197,7 @@
     ],
     "country": "JP",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "south-korea",
@@ -1211,7 +1212,7 @@
     ],
     "country": "KR",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "china",
@@ -1226,7 +1227,7 @@
     ],
     "country": "CN",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "qatar",
@@ -1241,7 +1242,7 @@
     ],
     "country": "QA",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "singapore",
@@ -1256,7 +1257,7 @@
     ],
     "country": "SG",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "jordan",
@@ -1271,7 +1272,7 @@
     ],
     "country": "JO",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "finland",
@@ -1285,7 +1286,8 @@
       "হেলসিঙ্কি"
     ],
     "country": "FI",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "sweden",
@@ -1299,7 +1301,8 @@
       "স্টকহোম"
     ],
     "country": "SE",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "denmark",
@@ -1399,7 +1402,8 @@
       "নেদারল্যান্ড"
     ],
     "country": "NL",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "france",
@@ -1413,7 +1417,8 @@
       "প্যারিস"
     ],
     "country": "FR",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "ireland",
@@ -1427,7 +1432,8 @@
       "ডাবলিন"
     ],
     "country": "IE",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "new-zealand",
@@ -1476,7 +1482,7 @@
     ],
     "country": "HU",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "poland",
@@ -1491,7 +1497,7 @@
     ],
     "country": "PL",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "romania",
@@ -1506,7 +1512,7 @@
     ],
     "country": "RO",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "turkey",
@@ -1521,7 +1527,7 @@
     ],
     "country": "TR",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "croatia",
@@ -1567,7 +1573,7 @@
         ]
       }
     ],
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Croatian Ministry of Foreign and European Affairs",
@@ -1677,7 +1683,7 @@
       "ব্রুনাই ভিসা"
     ],
     "country": "BN",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Ministry of Foreign Affairs, Brunei Darussalam"
@@ -2378,5 +2384,61 @@
     "country": "GH",
     "checked": "2026-12-23",
     "events": []
+  },
+  {
+    "id": "mauritius",
+    "category": "country",
+    "name": "Mauritius",
+    "nameBn": "মরিশাস",
+    "aliases": [
+      "মরিশাস"
+    ],
+    "country": "MU",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2022",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Mauritius's labour market remained largely closed to new recruitment of Bangladeshi workers for nearly four years.",
+        "summaryBn": "প্রায় চার বছর ধরে মরিশাসের শ্রমবাজার বাংলাদেশি কর্মীদের নতুন নিয়োগের জন্য কার্যত বন্ধ ছিল।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/economy/mauritius-set-reopen-loabour-market-bangladeshis-after-four-year-hiatus-1457466",
+            "publisher": "The Business Standard",
+            "title": "Mauritius set to reopen labour market for Bangladeshis after four-year hiatus",
+            "date": "2026-06-08",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-06-08",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "At the 114th International Labour Conference in Geneva, Bangladesh and Mauritius agreed at policy level to fast-track a bilateral MoU to reopen recruitment—starting with textile, garment and skilled sectors—pending signing of the agreement.",
+        "summaryBn": "জেনেভায় ১১৪তম আন্তর্জাতিক শ্রম সম্মেলনে বাংলাদেশ ও মরিশাস টেক্সটাইল, গার্মেন্টস ও দক্ষ খাতে নিয়োগ ফের চালু করতে দ্বিপাক্ষিক সমঝোতা স্মারক (MoU) দ্রুত সইয়ে নীতিগত একমত হয়েছে; চুক্তি সই হওয়া পর্যন্ত সাধারণ নিয়োগ সীমিত।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/economy/mauritius-set-reopen-loabour-market-bangladeshis-after-four-year-hiatus-1457466",
+            "publisher": "The Business Standard",
+            "title": "Mauritius set to reopen labour market for Bangladeshis after four-year hiatus",
+            "date": "2026-06-08",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.bssnews.net/news-flash/393674",
+            "publisher": "Bangladesh Sangbad Sangstha (BSS)",
+            "title": "Bangladesh's labour market in Mauritius set to reopen soon",
+            "date": "2026-06-08",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
   }
 ]

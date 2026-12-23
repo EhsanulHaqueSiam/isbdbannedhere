@@ -768,7 +768,7 @@
       "বালি"
     ],
     "country": "ID",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Embassy of Indonesia in Dhaka",
@@ -920,7 +920,7 @@
       "কায়রো"
     ],
     "country": "EG",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Egyptian Ministry of Foreign Affairs",
@@ -980,7 +980,7 @@
     ],
     "country": "TH",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "singapore",
@@ -995,7 +995,7 @@
     ],
     "country": "SG",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "nepal",
@@ -1009,7 +1009,8 @@
       "কাঠমান্ডু"
     ],
     "country": "NP",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "bhutan",
@@ -1023,7 +1024,8 @@
       "থিম্পু"
     ],
     "country": "BT",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "sri-lanka",
@@ -1037,7 +1039,8 @@
       "কলম্বো"
     ],
     "country": "LK",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "maldives",
@@ -1056,7 +1059,8 @@
       "credit": "Malé · Shahee Ilyas, CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9.jpg"
     },
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "turkey",
@@ -1071,7 +1075,7 @@
     ],
     "country": "TR",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "qatar",
@@ -1086,7 +1090,7 @@
     ],
     "country": "QA",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "china",
@@ -1101,7 +1105,7 @@
     ],
     "country": "CN",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "japan",
@@ -1116,7 +1120,7 @@
     ],
     "country": "JP",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "south-korea",
@@ -1131,7 +1135,7 @@
     ],
     "country": "KR",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "hong-kong",
@@ -1145,7 +1149,8 @@
       "হং কং"
     ],
     "country": "HK",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "philippines",
@@ -1159,7 +1164,8 @@
       "ম্যানিলা"
     ],
     "country": "PH",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "cambodia",
@@ -1173,7 +1179,8 @@
       "নমপেন"
     ],
     "country": "KH",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "uk",
@@ -1190,7 +1197,7 @@
     ],
     "country": "GB",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "canada",
@@ -1205,7 +1212,7 @@
     ],
     "country": "CA",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "australia",
@@ -1225,7 +1232,7 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House,_botanic_gardens_1.jpg"
     },
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "georgia",
@@ -1270,7 +1277,7 @@
         ]
       }
     ],
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Ministry of Foreign Affairs of Georgia",
@@ -1298,7 +1305,7 @@
     ],
     "country": "AZ",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "uzbekistan",
@@ -1358,7 +1365,7 @@
         ]
       }
     ],
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "officials": [
       {
         "name": "Uzbekistan Ministry of Foreign Affairs",
@@ -1386,7 +1393,7 @@
     ],
     "country": "KG",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "germany",
@@ -1400,7 +1407,8 @@
       "জার্মান ভিসা"
     ],
     "country": "DE",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "france",
@@ -1414,7 +1422,8 @@
       "প্যারিস"
     ],
     "country": "FR",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "italy",
@@ -1433,7 +1442,8 @@
       "credit": "Colosseum, Rome · AlexanderVanLoon, CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Colosseum_exterior,_inner_and_outer_wall_AvL.jpg"
     },
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "spain",
@@ -1447,7 +1457,8 @@
       "মাদ্রিদ"
     ],
     "country": "ES",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "libya",
@@ -1990,6 +2001,18 @@
       "জর্ডান"
     ],
     "country": "JO",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "mauritius",
+    "category": "tourism",
+    "name": "Mauritius",
+    "nameBn": "মরিশাস",
+    "aliases": [
+      "মরিশাস"
+    ],
+    "country": "MU",
     "checked": "2026-12-23",
     "events": []
   }

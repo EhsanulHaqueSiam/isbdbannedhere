@@ -77,8 +77,8 @@
           "pay",
           "getpaid"
         ],
-        "summary": "PayPal does not list Bangladesh among the countries where it operates, so Bangladeshis cannot open an account to send or receive money.",
-        "summaryBn": "পেপ্যাল যেসব দেশে চালু আছে তার তালিকায় বাংলাদেশ নেই, তাই বাংলাদেশিরা টাকা পাঠাতে বা নিতে অ্যাকাউন্ট খুলতে পারেন না।",
+        "summary": "PayPal still does not list Bangladesh among countries where residents can open a direct account to send or receive money. In July 2026 Bangladesh Bank issued a bank-intermediated Digital Value Account framework to let local banks partner with PayPal, but direct local sign-up remains unavailable.",
+        "summaryBn": "পেপ্যাল এখনো বাংলাদেশের বাসিন্দাদের সরাসরি অ্যাকাউন্ট খুলে টাকা পাঠানো বা নেওয়ার তালিকায় রাখেনি। ২০২৬ সালের জুলাইয়ে বাংলাদেশ ব্যাংক স্থানীয় ব্যাংকগুলোর মাধ্যমে পেপ্যালের মতো প্ল্যাটফর্মের সঙ্গে অংশীদারিত্বের নীতিমালা জারি করলেও সরাসরি সাইন-আপ এখনো বন্ধ।",
         "sources": [
           {
             "url": "https://www.paypal.com/us/webapps/mpp/country-worldwide",
@@ -86,6 +86,13 @@
             "title": "PayPal Global | List of Countries and Currencies",
             "date": "2026-10-13",
             "tier": "official"
+          },
+          {
+            "url": "https://bdnews24.com/business/b3fe8beb6c7f",
+            "publisher": "bdnews24.com",
+            "title": "Bangladesh Bank clears way for banks to partner with PayPal, Payoneer",
+            "date": "2026-07-29",
+            "tier": "press"
           }
         ]
       }
@@ -311,8 +318,35 @@
       "জিপে"
     ],
     "domain": "pay.google.com",
-    "checked": "2026-10-13",
-    "events": []
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2025-06-24",
+        "action": "reopened",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Google Wallet and Google Pay officially launched in Bangladesh on 24 June 2025 through City Bank with Visa and Mastercard, later expanding to BRAC Bank for contactless card payments.",
+        "summaryBn": "২০২৫ সালের ২৪ জুন সিটি ব্যাংক, ভিসা ও মাস্টারকার্ডের অংশীদারিত্বে বাংলাদেশে আনুষ্ঠানিকভাবে গুগল ওয়ালেট ও গুগল পে চালু হয়, যা পরে ব্র্যাক ব্যাংকেও সম্প্রসারিত হয়।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/economy/banking/google-pay-coming-bangladesh-next-week-1167736",
+            "publisher": "The Business Standard",
+            "title": "Google Pay coming to Bangladesh next week",
+            "date": "2025-06-17",
+            "tier": "press"
+          },
+          {
+            "url": "https://support.google.com/wallet/answer/12060037?hl=en&co=ADWORDS.BillingCountryCode%3DBD",
+            "publisher": "Google Wallet Help",
+            "title": "Countries or regions where you can use Google Wallet",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "amazon-pay",
@@ -1624,6 +1658,195 @@
       "ইবে"
     ],
     "domain": "ebay.com",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "disney-plus",
+    "category": "company",
+    "name": "Disney+",
+    "nameBn": "ডিজনি+",
+    "aliases": [
+      "Disney Plus",
+      "ডিজনি প্লাস"
+    ],
+    "domain": "disneyplus.com",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Disney+ does not list Bangladesh among supported countries or regions on its official availability page.",
+        "summaryBn": "ডিজনি+-এর অফিশিয়াল প্রাপ্যতার তালিকায় বাংলাদেশ নেই, তাই বাংলাদেশ থেকে সরাসরি সাবস্ক্রিপশন বা সাইন-আপ করা যায় না।",
+        "sources": [
+          {
+            "url": "https://help.disneyplus.com/article/disneyplus-where-is-it-available",
+            "publisher": "Disney+ Help Center",
+            "title": "Where is Disney+ available?",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Netflix",
+        "note": "Available in Bangladesh"
+      },
+      {
+        "name": "HBO Max",
+        "note": "Officially available in Bangladesh"
+      }
+    ]
+  },
+  {
+    "id": "samsung-wallet",
+    "category": "company",
+    "name": "Samsung Wallet",
+    "nameBn": "স্যামসাং ওয়ালেট",
+    "aliases": [
+      "Samsung Pay",
+      "স্যামসাং পে"
+    ],
+    "domain": "samsung.com",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Samsung Wallet (Samsung Pay) does not list Bangladesh among supported countries for local bank cards or contactless payments.",
+        "summaryBn": "স্যামসাং ওয়ালেট (স্যামসাং পে)-এর সমর্থিত দেশের তালিকায় বাংলাদেশ নেই, ফলে স্থানীয় কার্ড যোগ করে কন্ট্যাক্টলেস পেমেন্ট করা যায় না।",
+        "sources": [
+          {
+            "url": "https://developer.samsung.com/pay/issuer/introduction/country-and-device-availability.html",
+            "publisher": "Samsung Developer",
+            "title": "Country and device availability",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Google Pay",
+        "note": "Launched in Bangladesh in June 2025 with City Bank and BRAC Bank"
+      }
+    ]
+  },
+  {
+    "id": "cash-app",
+    "category": "company",
+    "name": "Cash App",
+    "nameBn": "ক্যাশ অ্যাপ",
+    "aliases": [
+      "CashApp",
+      "ক্যাশঅ্যাপ"
+    ],
+    "domain": "cash.app",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay",
+          "getpaid"
+        ],
+        "summary": "Cash App is limited to residents of the United States and the United Kingdom and is not available in Bangladesh.",
+        "summaryBn": "ক্যাশ অ্যাপ শুধু যুক্তরাষ্ট্র ও যুক্তরাজ্যের বাসিন্দাদের জন্য সীমাবদ্ধ; বাংলাদেশে এটি ব্যবহার করা যায় না।",
+        "sources": [
+          {
+            "url": "https://cash.app/help/6553-does-cash-app-work-internationally",
+            "publisher": "Cash App Help",
+            "title": "Does Cash App work internationally?",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Payoneer",
+        "note": "Receive international payments and withdraw to local banks or bKash"
+      }
+    ]
+  },
+  {
+    "id": "hulu",
+    "category": "company",
+    "name": "Hulu",
+    "nameBn": "হুলু",
+    "aliases": [
+      "Hulu TV"
+    ],
+    "domain": "hulu.com",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "action": "unavailable",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Hulu is restricted to the United States and select U.S. territories and is not available in Bangladesh.",
+        "summaryBn": "হুলু শুধু যুক্তরাষ্ট্র ও নির্ধারিত মার্কিন অঞ্চলের মধ্যে সীমাবদ্ধ; বাংলাদেশে এর সেবা চালু নেই।",
+        "sources": [
+          {
+            "url": "https://help.hulu.com/article/hulu-getting-started",
+            "publisher": "Hulu Help Center",
+            "title": "Getting started with Hulu",
+            "date": "2026-12-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ],
+    "stillOpen": [
+      {
+        "name": "Netflix",
+        "note": "Available in Bangladesh"
+      },
+      {
+        "name": "HBO Max",
+        "note": "Available in Bangladesh"
+      }
+    ]
+  },
+  {
+    "id": "hbo-max",
+    "category": "company",
+    "name": "HBO Max",
+    "nameBn": "এইচবিও ম্যাক্স",
+    "aliases": [
+      "Max",
+      "ম্যাক্স"
+    ],
+    "domain": "max.com",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "patreon",
+    "category": "company",
+    "name": "Patreon",
+    "nameBn": "প্যাট্রিয়ন",
+    "aliases": [
+      "প্যাট্রিয়ন"
+    ],
+    "domain": "patreon.com",
     "checked": "2026-12-23",
     "events": []
   }

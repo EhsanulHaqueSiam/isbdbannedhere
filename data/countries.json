@@ -1441,7 +1441,27 @@
       "অকল্যান্ড"
     ],
     "country": "NZ",
-    "events": []
+    "events": [
+      {
+        "date": "2026-10-15",
+        "action": "restricted",
+        "rows": [
+          "student"
+        ],
+        "summary": "Immigration New Zealand declined about 70% of full-fee student visa applications from Bangladesh in the July–September 2026 quarter—up from 38% in 2025—amid heightened fraud screening over altered or reused financial documents.",
+        "summaryBn": "জাল বা পুনর্ব্যবহৃত আর্থিক কাগজপত্র যাচাইয়ে কঠোরতার মধ্যে ২০২৬ সালের জুলাই–সেপ্টেম্বর প্রান্তিকে নিউজিল্যান্ড ইমিগ্রেশন বাংলাদেশের প্রায় ৭০% পূর্ণ-ফি স্টুডেন্ট ভিসা আবেদন প্রত্যাখ্যান করেছে, যা ২০২৫ সালে ছিল ৩৮%।",
+        "sources": [
+          {
+            "url": "https://b2bnews.co.nz/news/bangladesh-student-visa-refusals-hit-70-percent-amid-fraud-fears/",
+            "publisher": "B2B News NZ",
+            "title": "Bangladesh student visa refusals hit 70% amid fraud fears",
+            "date": "2026-10-15",
+            "tier": "press"
+          }
+        ]
+      }
+    ],
+    "checked": "2026-12-23"
   },
   {
     "id": "hungary",
@@ -1875,5 +1895,488 @@
         ]
       }
     ]
+  },
+  {
+    "id": "india",
+    "category": "country",
+    "name": "India",
+    "nameBn": "ভারত",
+    "aliases": [
+      "Bharat",
+      "ইন্ডিয়া"
+    ],
+    "country": "IN",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "pakistan",
+    "category": "country",
+    "name": "Pakistan",
+    "nameBn": "পাকিস্তান",
+    "aliases": [
+      "পাকিস্তান"
+    ],
+    "country": "PK",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "sri-lanka",
+    "category": "country",
+    "name": "Sri Lanka",
+    "nameBn": "শ্রীলঙ্কা",
+    "aliases": [
+      "শ্রীলংকা"
+    ],
+    "country": "LK",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "nepal",
+    "category": "country",
+    "name": "Nepal",
+    "nameBn": "নেপাল",
+    "aliases": [
+      "নেপাল"
+    ],
+    "country": "NP",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "bhutan",
+    "category": "country",
+    "name": "Bhutan",
+    "nameBn": "ভুটান",
+    "aliases": [
+      "ভুটান"
+    ],
+    "country": "BT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "vietnam",
+    "category": "country",
+    "name": "Vietnam",
+    "nameBn": "ভিয়েতনাম",
+    "aliases": [
+      "ভিয়েতনাম"
+    ],
+    "country": "VN",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "thailand",
+    "category": "country",
+    "name": "Thailand",
+    "nameBn": "থাইল্যান্ড",
+    "aliases": [
+      "থাইল্যান্ড"
+    ],
+    "country": "TH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "indonesia",
+    "category": "country",
+    "name": "Indonesia",
+    "nameBn": "ইন্দোনেশিয়া",
+    "aliases": [
+      "ইন্দোনেশিয়া"
+    ],
+    "country": "ID",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "philippines",
+    "category": "country",
+    "name": "Philippines",
+    "nameBn": "ফিলিপাইন",
+    "aliases": [
+      "ফিলিপাইন"
+    ],
+    "country": "PH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "cambodia",
+    "category": "country",
+    "name": "Cambodia",
+    "nameBn": "কম্বোডিয়া",
+    "aliases": [
+      "কম্বোডিয়া"
+    ],
+    "country": "KH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "myanmar",
+    "category": "country",
+    "name": "Myanmar",
+    "nameBn": "মিয়ানমার",
+    "aliases": [
+      "Burma",
+      "বার্মা"
+    ],
+    "country": "MM",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "taiwan",
+    "category": "country",
+    "name": "Taiwan",
+    "nameBn": "তাইওয়ান",
+    "aliases": [
+      "তাইওয়ান"
+    ],
+    "country": "TW",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kazakhstan",
+    "category": "country",
+    "name": "Kazakhstan",
+    "nameBn": "কাজাখস্তান",
+    "aliases": [
+      "কাজাখস্তান"
+    ],
+    "country": "KZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "uzbekistan",
+    "category": "country",
+    "name": "Uzbekistan",
+    "nameBn": "উজবেকিস্তান",
+    "aliases": [
+      "উজবেকিস্তান"
+    ],
+    "country": "UZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kyrgyzstan",
+    "category": "country",
+    "name": "Kyrgyzstan",
+    "nameBn": "কিরগিজস্তান",
+    "aliases": [
+      "কিরগিজস্তান"
+    ],
+    "country": "KG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "georgia",
+    "category": "country",
+    "name": "Georgia",
+    "nameBn": "জর্জিয়া",
+    "aliases": [
+      "জর্জিয়া"
+    ],
+    "country": "GE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "azerbaijan",
+    "category": "country",
+    "name": "Azerbaijan",
+    "nameBn": "আজারবাইজান",
+    "aliases": [
+      "আজারবাইজান"
+    ],
+    "country": "AZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "egypt",
+    "category": "country",
+    "name": "Egypt",
+    "nameBn": "মিশর",
+    "aliases": [
+      "মিসর"
+    ],
+    "country": "EG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "lebanon",
+    "category": "country",
+    "name": "Lebanon",
+    "nameBn": "লেবানন",
+    "aliases": [
+      "লেবানন"
+    ],
+    "country": "LB",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "morocco",
+    "category": "country",
+    "name": "Morocco",
+    "nameBn": "মরক্কো",
+    "aliases": [
+      "মরক্কো"
+    ],
+    "country": "MA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "spain",
+    "category": "country",
+    "name": "Spain",
+    "nameBn": "স্পেন",
+    "aliases": [
+      "স্পেন"
+    ],
+    "country": "ES",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "portugal",
+    "category": "country",
+    "name": "Portugal",
+    "nameBn": "পর্তুগাল",
+    "aliases": [
+      "পর্তুগাল"
+    ],
+    "country": "PT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "greece",
+    "category": "country",
+    "name": "Greece",
+    "nameBn": "গ্রিস",
+    "aliases": [
+      "গ্রীস"
+    ],
+    "country": "GR",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "malta",
+    "category": "country",
+    "name": "Malta",
+    "nameBn": "মাল্টা",
+    "aliases": [
+      "মাল্টা"
+    ],
+    "country": "MT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "cyprus",
+    "category": "country",
+    "name": "Cyprus",
+    "nameBn": "সাইপ্রাস",
+    "aliases": [
+      "সাইপ্রাস"
+    ],
+    "country": "CY",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "switzerland",
+    "category": "country",
+    "name": "Switzerland",
+    "nameBn": "সুইজারল্যান্ড",
+    "aliases": [
+      "সুইজারল্যান্ড"
+    ],
+    "country": "CH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "norway",
+    "category": "country",
+    "name": "Norway",
+    "nameBn": "নরওয়ে",
+    "aliases": [
+      "নরওয়ে"
+    ],
+    "country": "NO",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "austria",
+    "category": "country",
+    "name": "Austria",
+    "nameBn": "অস্ট্রিয়া",
+    "aliases": [
+      "অস্ট্রিয়া"
+    ],
+    "country": "AT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "belgium",
+    "category": "country",
+    "name": "Belgium",
+    "nameBn": "বেলজিয়াম",
+    "aliases": [
+      "বেলজিয়াম"
+    ],
+    "country": "BE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "czechia",
+    "category": "country",
+    "name": "Czechia",
+    "nameBn": "চেকিয়া",
+    "aliases": [
+      "Czech Republic",
+      "চেক প্রজাতন্ত্র"
+    ],
+    "country": "CZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "lithuania",
+    "category": "country",
+    "name": "Lithuania",
+    "nameBn": "লিথুয়ানিয়া",
+    "aliases": [
+      "লিথুয়ানিয়া"
+    ],
+    "country": "LT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "serbia",
+    "category": "country",
+    "name": "Serbia",
+    "nameBn": "সার্বিয়া",
+    "aliases": [
+      "সার্বিয়া"
+    ],
+    "country": "RS",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "bulgaria",
+    "category": "country",
+    "name": "Bulgaria",
+    "nameBn": "বুলগেরিয়া",
+    "aliases": [
+      "বুলগেরিয়া"
+    ],
+    "country": "BG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "russia",
+    "category": "country",
+    "name": "Russia",
+    "nameBn": "রাশিয়া",
+    "aliases": [
+      "রাশিয়া"
+    ],
+    "country": "RU",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "brazil",
+    "category": "country",
+    "name": "Brazil",
+    "nameBn": "ব্রাজিল",
+    "aliases": [
+      "ব্রাজিল"
+    ],
+    "country": "BR",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "mexico",
+    "category": "country",
+    "name": "Mexico",
+    "nameBn": "মেক্সিকো",
+    "aliases": [
+      "মেক্সিকো"
+    ],
+    "country": "MX",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "south-africa",
+    "category": "country",
+    "name": "South Africa",
+    "nameBn": "দক্ষিণ আফ্রিকা",
+    "aliases": [
+      "সাউথ আফ্রিকা"
+    ],
+    "country": "ZA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kenya",
+    "category": "country",
+    "name": "Kenya",
+    "nameBn": "কেনিয়া",
+    "aliases": [
+      "কেনিয়া"
+    ],
+    "country": "KE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "nigeria",
+    "category": "country",
+    "name": "Nigeria",
+    "nameBn": "নাইজেরিয়া",
+    "aliases": [
+      "নাইজেরিয়া"
+    ],
+    "country": "NG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "ghana",
+    "category": "country",
+    "name": "Ghana",
+    "nameBn": "ঘানা",
+    "aliases": [
+      "ঘানা"
+    ],
+    "country": "GH",
+    "checked": "2026-12-23",
+    "events": []
   }
 ]

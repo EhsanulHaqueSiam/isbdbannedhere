@@ -13,7 +13,7 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10)
 
 // Content hash of all static data + build date, used to fingerprint /d/<hash>/*.json for immutable CDN caching.
 function computeDataHash(): string {
-  const h = createHash('sha256').update(BUILD_DATE)
+  const h = createHash('sha256').update(BUILD_DATE).update(readFileSync('src/data/payloads.ts'))
   for (const f of readdirSync('data').filter((n) => n.endsWith('.json')).sort()) {
     h.update(f).update(readFileSync(join('data', f)))
   }
@@ -102,7 +102,7 @@ function staticDataPlugin(): Plugin {
         const dataMatch = url.match(/^\/d\/[^/]+\/(.+\.json)$/)
         if (dataMatch) {
           try {
-            const mod = (await server.ssrLoadModule('/src/data/payloads.ts')) as { resolveStaticPayload: (p: string) => unknown }
+            const mod = await import('./src/data/payloads.ts')
             const payload = mod.resolveStaticPayload(decodeURIComponent(dataMatch[1]!))
             if (payload === null) { res.statusCode = 404; res.end('Not found'); return }
             res.setHeader('Content-Type', 'application/json; charset=utf-8')
@@ -150,11 +150,11 @@ export default defineConfig(({ mode }) => ({
     cloudflare({ viteEnvironment: { name: 'ssr' }, remoteBindings: false }),
     staticDataPlugin(),
     // Every page is prerendered to plain HTML so links unfurl fast and pages load on 3G.
-    // The sitemap lists every crawled page; it needs the public origin from .env.production. Crawled anchor links
+    // The sitemap lists every crawled page; it needs the public origin from .env.production. Filtered views and anchor links
     // (/about#reply) reach the sitemap list before the filter runs, so the filter also marks them excluded.
     tanstackStart({
       // /receipts reads D1 on every request, so it is never prerendered.
-      prerender: { enabled: true, crawlLinks: true, filter: (page) => (!page.path.includes('#') && !/^(\/bn)?\/receipts?(\/|$)/.test(page.path)) || ((page.sitemap = { exclude: true }), false) },
+      prerender: { enabled: true, crawlLinks: true, filter: (page) => (!/[?#]/.test(page.path) && !/^(\/bn)?\/receipts?(\/|$)/.test(page.path)) || ((page.sitemap = { exclude: true }), false) },
       sitemap: { host: loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL },
     }),
     viteReact(),

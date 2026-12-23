@@ -57,5 +57,10 @@ export function PostCard({ url, publisher, title, date, tier, image, claim, stat
 
 /** A data source as a post. */
 export function SourcePost({ source, lang, compact, image, onPanel }: { source: Source; lang: Lang; compact?: boolean; image?: string | null; onPanel?: boolean }) {
-  return <PostCard url={source.url} publisher={source.publisher} title={source.title} date={source.date} tier={source.tier} image={image} lang={lang} compact={compact} onPanel={onPanel} />
+  return (
+    <PostCard url={source.url} publisher={source.publisher} title={source.title} date={source.date} tier={source.tier} image={image} lang={lang} compact={compact} onPanel={onPanel}>
+      {source.quote && <blockquote cite={source.url}>{source.quote}</blockquote>}
+      {source.archiveUrl && <a className="lab" href={source.archiveUrl} target="_blank" rel="noopener noreferrer">{lang === 'bn' ? 'সংরক্ষিত কপি' : 'Archived copy'} ↗</a>}
+    </PostCard>
+  )
 }

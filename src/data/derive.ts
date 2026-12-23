@@ -3,6 +3,8 @@ import type { Entity, Event, Source } from './schema.ts'
 
 export type Status = 'shut' | 'disputed' | 'restricted' | 'unclear' | 'reopened' | 'none'
 
+export const isLimited = (s: Status) => s === 'shut' || s === 'restricted'
+
 // Worst first. An entity shows its worst row.
 export const severity: Record<Status, number> = { shut: 5, disputed: 4, restricted: 3, unclear: 2, reopened: 1, none: 0 }
 
@@ -87,11 +89,11 @@ export function months(today: string, n = 13): string[] {
 }
 
 /** Entity status at the end of each month (today for the current month). */
-export function monthStrip(entity: Entity, today: string, n = 13): Status[] {
+export function monthStrip(entity: Entity, today: string, n = 13, row?: Row): Status[] {
   return months(today, n).map((mo) => {
     const end = after(mo)
     const asOf = end > today ? today : new Date(Date.parse(end) - 86_400_000).toISOString().slice(0, 10)
-    return entityState(entity, asOf).status
+    return row ? rowState(entity, row, asOf).status : entityState(entity, asOf).status
   })
 }
 

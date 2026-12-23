@@ -219,11 +219,22 @@ export function ToolShare({ lang, card, file, text, url, id, width = 320 }: { la
     track('caption_copy', { card: id })
   }
   const { w, h } = formatSize.post
-  const k = width / w
+  const preview = useRef<HTMLDivElement>(null)
+  const [available, setAvailable] = useState(width)
+  useEffect(() => {
+    const box = preview.current
+    if (!box) return
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setAvailable(entry.contentRect.width)
+    })
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [])
+  const k = Math.min(width, available) / w
   return (
     <div className="tool-share">
-      <div className="card-in" style={{ width, margin: '0 auto' }}>
-        <div style={{ width, height: h * k, overflow: 'hidden', borderRadius: 8 }}>
+      <div ref={preview} className="card-in" style={{ width: '100%', maxWidth: width, margin: '0 auto' }}>
+        <div style={{ aspectRatio: w / h, overflow: 'hidden', borderRadius: 8 }}>
           <div style={{ width: w, height: h, transform: `scale(${k})`, transformOrigin: '0 0' }}>
             <div ref={node}>{card}</div>
           </div>

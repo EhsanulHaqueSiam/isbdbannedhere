@@ -1,4 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { goalFor, purposes } from '../../../data/tools.ts'
+import { Bar } from '../../../components/Viz.tsx'
 import { getHub } from '../../../data/api.ts'
 import type { Hub, HubEntry } from '../../../data/hubs.ts'
 import { TODAY } from '../../../data/today.ts'
@@ -7,13 +9,15 @@ import { Flag, StatusIcon } from '../../../components/ui.tsx'
 import { Icon } from '../../../components/Icon.tsx'
 import { useSend, useToast } from '../../../components/ShareKit.tsx'
 import { categoryLabel, dict, fmtDate, headline, rowLabel, statusLabel, type Lang } from '../../../lib/i18n.ts'
-import { num, shareText } from '../../../lib/captions.ts'
+import { num, purposeLabel, shareText } from '../../../lib/captions.ts'
 import type { Channel } from '../../../lib/share.ts'
 import { langOf, langParam, useLang } from '../../../lib/lang.ts'
 import { SITE, breadcrumbs, ogImage, seo } from '../../../lib/site.ts'
 
 // Country hub, /in/uae (and /bn/in/uae; the short link /uae redirects here, scripts/seo.ts). One verdict for the
 // country, a row per entry linking to it, and a share row that sends the short link with a Bangla-first caption.
+
+const order: Status[] = ['shut', 'restricted', 'unclear', 'disputed', 'reopened', 'none']
 
 const words = {
   en: {
@@ -77,7 +81,7 @@ export const Route = createFileRoute('/{-$lang}/in/$country')({
 })
 
 function HubPage() {
-  const { hub, others } = Route.useLoaderData()
+  const { hub, others, verdicts } = Route.useLoaderData()
   const lang = useLang()
   const t = dict[lang]
   const w = words[lang]
@@ -89,14 +93,21 @@ function HubPage() {
       <div className="entry">
         <div className="entry-main">
           <section className="pad" style={{ order: 1 }}>
-            <Flag code={hub.code} className="fl hero-flag" title={name} />
-            <h1 className="an hb-q">{hub.text[lang].question}</h1>
-            <p className="an giant hb-stamp"><StatusIcon status={hub.status} />{headline[lang][hub.status]}</p>
-            <p className="sen big">{hub.text[lang].sentence}</p>
-            <div className="facts3">
-              {hub.groups.map((g) => <div key={g.group}><b>{num(g.entries.length, lang)}</b><span className="lab">{g.group === 'visa' ? w.visa : categoryLabel[lang][g.group]}</span></div>)}
-              <div><b>{num(hub.sources, lang)}</b><span className="lab">{t.sourcesN}</span></div>
-            </div>
+            <h1 className="an hub-title"><Flag code={hub.code} className="fl hero-flag" title={name} /> {name}</h1>
+            <p className="sen">{hub.text[lang].sentence}</p>
+            {verdicts && <div className="hub-purposes">
+              <p className="lab">{lang === 'en' ? 'Shut out or restricted / tracked' : 'বন্ধ বা সীমিত / মোট'}</p>
+              {purposes.map(p => {
+                const { total, counts } = verdicts[p]
+                if (!total) return null
+                return <Link key={p} to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:hub.code,goal:goalFor(p)}}>
+                  <b>{purposeLabel[lang][p]}</b>
+                  <Bar counts={counts} label={order.filter(s => counts[s]).map(s => num(counts[s],lang) + ' ' + statusLabel[lang][s]).join(', ')}/>
+                  <span>{num(counts.shut+counts.restricted,lang)} / {num(total,lang)} →</span>
+                </Link>
+              })}
+            </div>}
+            <Link to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:hub.code}} className="hub-all">{w.seeAll} →</Link>
           </section>
           <section className="pad" id="share" style={{ order: 3 }}>
             <HubShare hub={hub} lang={lang} path={short} />
@@ -144,7 +155,6 @@ function Row({ e, lang }: { e: HubEntry; lang: Lang; i?: number }) {
 
 /** More than six entries in one category: a count row that opens the full list (native <details>). */
 function Folded({ entries, label, lang }: { entries: HubEntry[]; label: string; lang: Lang }) {
-  const order: Status[] = ['shut', 'disputed', 'restricted', 'unclear', 'reopened']
   const counts = order.map((s) => [s, entries.filter((e) => e.status === s).length] as const).filter(([, n]) => n)
   return (
     <details className="hb-fold">

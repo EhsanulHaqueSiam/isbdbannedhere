@@ -1,14 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
-import { purposes } from '../../data/tools.ts'
+import { goalFor, purposes } from '../../data/tools.ts'
 import { TODAY } from '../../data/today.ts'
 import { CardFrame, CardIcon, FRAME_INNER, mono, ORIGIN, sans } from '../../components/Card.tsx'
 import { ToolShare } from '../../components/ShareKit.tsx'
 import { Flag, StatusTag } from '../../components/ui.tsx'
 import { fitSize, purposeLabel, toolName, verdictWords } from '../../lib/captions.ts'
 import { fmtDate, type Lang } from '../../lib/i18n.ts'
-import { langOf, useLang } from '../../lib/lang.ts'
+import { langOf, langParam, useLang } from '../../lib/lang.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 
 export const Route = createFileRoute('/{-$lang}/compare')({
@@ -75,10 +75,10 @@ function Compare() {
               <p className="an" style={{ fontSize: 22 }}><Flag code={c.code} /> {c.name[lang]}</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, marginTop: 6 }}>
                 {purposes.map((p) => (
-                  <div key={p}>
+                  <Link key={p} to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:c.code,goal:goalFor(p)}} className="compare-cell">
                     <p className="lab">{purposeLabel[lang][p]}</p>
                     <StatusTag status={c.verdicts[p].worst} lang={lang} text={verdictWords(c.verdicts[p], lang).cell} />
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { fields, type Goal } from './explorer.ts'
 import { rowsByCategory, type Category, type Row } from './rows.ts'
 import { rowState, severity, type Status } from './derive.ts'
 import type { FeedEntry, Item } from './index.ts'
@@ -8,20 +9,15 @@ import type { FeedEntry, Item } from './index.ts'
 export const purposes = ['study', 'work', 'visit'] as const
 export type Purpose = (typeof purposes)[number]
 
-// What each purpose touches. `null` means the whole entity (every row of a university is about studying).
-const touches: Record<Purpose, Partial<Record<Category, readonly Row[] | null>>> = {
-  study: { university: null, country: ['student'], city: ['study'] },
-  work: { country: ['work'], city: ['work'] },
-  visit: { tourism: null, city: ['visit', 'medical'] },
-}
+export const goalFor = (purpose: Purpose): Goal => purpose === 'visit' ? 'travel' : purpose
 
 type Checkable = Pick<Item, 'category' | 'country' | 'name' | 'nameBn' | 'href'> & { state: Pick<Item['state'], 'status' | 'rows'> }
 
 /** An entry's status for one purpose, or null if the purpose doesn't touch it. */
 export function statusFor(item: Checkable, purpose: Purpose): Status | null {
-  const rows = touches[purpose][item.category]
-  if (rows === undefined) return null
-  if (rows === null) return item.state.status
+  const rows = fields.filter(f => f.goal === goalFor(purpose) && f.category === item.category).map(f => f.row)
+  if (!rows.length) return null
+  if (rows.length === rowsByCategory[item.category].length) return item.state.status
   return worstOf(rows.map((r) => item.state.rows[r]?.status ?? 'none'))
 }
 
@@ -32,7 +28,7 @@ export type Verdict = {
   /** "universities" when every place behind the headline number is a university, else "places". */
   kind: 'university' | 'place'
   /** The worst few, for the result card. */
-  top: { name: string; nameBn?: string; status: Status; href: string }[]
+  top: { name: string; nameBn?: string; status: Status; href: string; field?: Row }[]
 }
 
 const zero = (): Record<Status, number> => ({ shut: 0, disputed: 0, restricted: 0, unclear: 0, reopened: 0, none: 0 })
@@ -53,7 +49,10 @@ export function verdict(items: Checkable[], country: string, purpose: Purpose): 
     counts,
     total: hits.length,
     kind: lead.length && lead.every((h) => h.i.category === 'university') ? 'university' : 'place',
-    top: hits.filter((h) => h.s !== 'none').slice(0, 3).map((h) => ({ name: h.i.name, nameBn: h.i.nameBn, status: h.s, href: h.i.href })),
+    top: hits.filter(h => h.s !== 'none').slice(0, 3).map(({ i, s }) => ({
+      name: i.name, nameBn: i.nameBn, status: s, href: i.href,
+      field: fields.find(f => f.goal === goalFor(purpose) && f.category === i.category && i.state.rows[f.row]?.status === s)?.row,
+    })),
   }
 }
 

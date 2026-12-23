@@ -5,7 +5,7 @@ import { ConsentBar } from '../components/Consent.tsx'
 
 // Applied before paint so a reader who picked Red doesn't flash black (Night is the default). Then: prerendered pages are served as static files before the
 // Worker runs, so the move from http, workers.dev and www to https on the domain happens here too, not only in src/server.ts.
-const themeScript = "try{if(localStorage.getItem('isbd:theme')==='red')document.documentElement.dataset.theme='red'}catch(e){};if(location.protocol!=='https:'&&location.hostname!=='localhost'||/\\.workers\\.dev$|^www\\./.test(location.hostname))location.replace('https://isbdbannedhere.site'+location.pathname+location.search+location.hash)"
+const themeScript = "try{if(localStorage.getItem('isbd:theme')==='red')document.documentElement.dataset.theme='red'}catch(e){};if(location.protocol!=='https:'&&location.hostname!=='localhost'&&!location.hostname.startsWith('127.')||/\\.workers\\.dev$|^www\\./.test(location.hostname))location.replace('https://isbdbannedhere.site'+location.pathname+location.search+location.hash)"
 
 export const Route = createRootRoute({
   head: () => ({

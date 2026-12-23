@@ -1,15 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
-import { purposes, type Purpose } from '../../data/tools.ts'
+import { goalFor, purposes, type Purpose } from '../../data/tools.ts'
 import { TODAY } from '../../data/today.ts'
 import { CardFrame, CardIcon, FRAME_INNER, mono, ORIGIN, sans } from '../../components/Card.tsx'
 import { ToolShare } from '../../components/ShareKit.tsx'
 import { StatusTag } from '../../components/ui.tsx'
 import { fitSize, purposeLabel, purposeTitle, theName, toolName, verdictWords } from '../../lib/captions.ts'
 import { fmtDate, statusLabel, type Lang } from '../../lib/i18n.ts'
-import { langOf, useLang } from '../../lib/lang.ts'
-import { hubPath } from '../../lib/places.ts'
+import { langOf, langParam, useLang } from '../../lib/lang.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 
 type CheckSearch = { c?: string; p?: Purpose }
@@ -34,7 +33,7 @@ export const Route = createFileRoute('/{-$lang}/check')({
 })
 
 const words = {
-  en: { intro: 'Pick where you are going and why. The answer comes from the same dated sources as every entry.', to: 'Going to', for: 'For', all: (n: string) => `Everything in ${n}`, worst: 'Worst first', checkYours: 'Check yours' },
+  en: { intro: 'Pick where you are going and why. The answer comes from the same dated sources as every entry.', to: 'Going to', for: 'For', all: (n: string) => `See results for ${n}`, worst: 'Worst first', checkYours: 'Check yours' },
   bn: { intro: 'কোথায় যাচ্ছেন আর কেন, বেছে নিন। উত্তর আসে প্রতিটি এন্ট্রির মতো একই তারিখসহ সূত্র থেকে।', to: 'যাচ্ছি', for: 'উদ্দেশ্য', all: (n: string) => `${n}: সব দেখুন`, worst: 'সবচেয়ে খারাপ আগে', checkYours: 'আপনারটাও দেখুন' },
 }
 
@@ -64,7 +63,6 @@ function Check() {
   const v = c.verdicts[purpose]
   const vw = { bn: verdictWords(v, 'bn'), en: verdictWords(v, 'en') }
   const path = `/check?c=${c.code}&p=${purpose}`
-  const hub = `${prefix(lang)}${hubPath(c.code)}`
   const text = {
     bn: `${purposeTitle(purpose, c.code, c.name.bn, 'bn')}: ${vw.bn.big} ${vw.bn.sub}\nআপনারটাও দেখুন 👇`,
     en: `${purposeTitle(purpose, c.code, c.name.en, 'en')}: ${vw.en.big} ${vw.en.sub}\nCheck yours 👇`,
@@ -93,12 +91,12 @@ function Check() {
           <p className="body" style={{ marginTop: 6 }}>{vw[lang].sub}</p>
           {v.top.length > 0 && <p className="lab" style={{ margin: '12px 0 2px' }}>{w.worst}</p>}
           {v.top.map((t) => (
-            <a key={t.href} href={`${prefix(lang)}${t.href}`} className="row">
+            <a key={t.href} href={`${prefix(lang)}${t.href}${t.field ? '?field=' + t.field : ''}`} className="row">
               <span style={{ fontWeight: 700 }}>{lang === 'bn' && t.nameBn ? t.nameBn : t.name}</span>
               <StatusTag status={t.status} lang={lang} />
             </a>
           ))}
-          <a className="btn out" href={hub}>{w.all(lang === 'en' ? theName(c.code, c.name.en) : c.name.bn)} →</a>
+          <Link className="btn out" to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:c.code,goal:goalFor(purpose)}}>{w.all(lang === 'en' ? theName(c.code, c.name.en) : c.name.bn)} →</Link>
         </div>
       </div>
       <div style={{ marginTop: 20 }}>

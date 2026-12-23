@@ -12,7 +12,13 @@ import { langOf, useLang } from '../../lib/lang.ts'
 import { hubPath } from '../../lib/places.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 
+type CheckSearch = { c?: string; p?: Purpose }
+
 export const Route = createFileRoute('/{-$lang}/check')({
+  validateSearch: (s: Record<string, unknown>): CheckSearch => ({
+    ...(typeof s.c === 'string' && /^[A-Z]{2}$/i.test(s.c) ? { c: s.c.toUpperCase() } : {}),
+    ...(purposes.includes(s.p as Purpose) ? { p: s.p as Purpose } : {}),
+  }),
   loader: () => getVerdicts(),
   head: ({ params }) => {
     const lang = langOf(params)

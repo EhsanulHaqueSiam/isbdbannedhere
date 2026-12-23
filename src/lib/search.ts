@@ -21,6 +21,8 @@ const regions = typeof Intl !== 'undefined' && 'DisplayNames' in Intl ? new Intl
 
 const fold = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
+const foldedCatWords: Record<string, string[]> = Object.fromEntries(Object.entries(categoryWords).map(([k, v]) => [k, v.map(fold)]))
+
 // One edit apart, for typos like "landon met".
 function close(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1) return false
@@ -35,31 +37,50 @@ function close(a: string, b: string) {
   return edits + (a.length - i) + (b.length - j) <= 1
 }
 
+type Prepared<T> = { it: T; terms: { n: string; words: string[] }[]; placeWords: string[]; catWords: string[]; sev: number }
+const preparedCache = new WeakMap<readonly Searchable[], Prepared<Searchable>[]>()
+
+function prepare<T extends Searchable>(list: T[]): Prepared<T>[] {
+  let cached = preparedCache.get(list) as Prepared<T>[] | undefined
+  if (!cached) {
+    cached = list.map((it) => {
+      const terms: { n: string; words: string[] }[] = []
+      for (const raw of [it.name, it.nameBn, it.domain, ...it.aliases]) {
+        if (!raw) continue
+        const n = fold(raw)
+        if (n) terms.push({ n, words: n.split(' ') })
+      }
+      const placeWords = it.country
+        ? [...(countryWords[it.country] ?? []), regions?.of(it.country) ?? '', it.city ?? ''].map(fold).filter(Boolean)
+        : []
+      return { it, terms, placeWords, catWords: foldedCatWords[it.category] ?? [], sev: severity[it.status] }
+    })
+    preparedCache.set(list, cached)
+  }
+  return cached
+}
+
 /** Names, aliases (any script) and domains; exact beats prefix beats substring beats typo. Worse status ranks first on ties. */
 export function search<T extends Searchable>(list: T[], q: string, limit = 12): T[] {
   const f = fold(q)
   if (!f) return []
-  return list
-    .map((it) => {
-      let score = 0
-      for (const raw of [it.name, it.nameBn, it.domain, ...it.aliases]) {
-        if (!raw) continue
-        const n = fold(raw)
-        if (n === f) score = Math.max(score, 100)
-        else if (n.startsWith(f)) score = Math.max(score, 60)
-        else if (n.includes(f)) score = Math.max(score, 40)
-        else if (f.length >= 4 && n.split(' ').some((w) => close(w, f))) score = Math.max(score, 25)
-      }
-      // Places and categories: "uk" lists everything in the UK, "universities" lists that category.
-      if (it.country) {
-        const words = [...(countryWords[it.country] ?? []), regions?.of(it.country) ?? '', it.city ?? ''].map(fold).filter(Boolean)
-        if (words.some((w) => w === f || (f.length >= 3 && w.startsWith(f)))) score = Math.max(score, 30)
-      }
-      if ((categoryWords[it.category] ?? []).map(fold).some((w) => w === f || (f.length >= 4 && w.startsWith(f)))) score = Math.max(score, 20)
-      return { it, score: score && score + severity[it.status] }
-    })
-    .filter((s) => s.score)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((s) => s.it)
+  const pre = prepare(list)
+  const scored: { it: T; score: number }[] = []
+  for (const p of pre) {
+    let score = 0
+    for (const { n, words } of p.terms) {
+      if (n === f) { score = 100; break }
+      if (n.startsWith(f)) score = Math.max(score, 60)
+      else if (n.includes(f)) score = Math.max(score, 40)
+      else if (f.length >= 4 && score < 25 && words.some((w) => close(w, f))) score = 25
+    }
+    if (score < 30 && p.placeWords.length) {
+      if (p.placeWords.some((w) => w === f || (f.length >= 3 && w.startsWith(f)))) score = Math.max(score, 30)
+    }
+    if (score < 20 && p.catWords.length) {
+      if (p.catWords.some((w) => w === f || (f.length >= 4 && w.startsWith(f)))) score = Math.max(score, 20)
+    }
+    if (score) scored.push({ it: p.it, score: score + p.sev })
+  }
+  return scored.sort((a, b) => b.score - a.score).slice(0, limit).map((s) => s.it)
 }

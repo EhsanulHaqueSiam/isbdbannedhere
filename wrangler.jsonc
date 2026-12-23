@@ -6,9 +6,11 @@
   "main": "./src/server.ts",
   "compatibility_date": "2026-10-06",
   "compatibility_flags": ["nodejs_compat"],
-  // Prerendered pages are static assets; /path serves /path/index.html with no redirect hop. The Worker runs first
-  // (src/server.ts) so http, www and workers.dev requests are redirected before any file is served.
-  "assets": { "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "none", "run_worker_first": true },
+  // Prerendered pages, immutable data JSON (/d/*), flags, logos, fonts and JS/CSS are served directly from
+  // Cloudflare Static Assets (zero Worker invocations, zero CPU cost). Only dynamic routes (/receipts, /receipt/*,
+  // /_serverFn/*, /card/*) invoke the Worker. Canonical redirects for static pages run via Cloudflare Redirect Rules
+  // and the inline <head> guard in __root.tsx; dynamic routes also redirect in src/server.ts.
+  "assets": { "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "none", "run_worker_first": false },
   // The site lives at isbdbannedhere.site (zone on this account, nameservers at Namecheap). workers.dev stays on so
   // links shared before the move keep working; src/server.ts redirects them to the domain.
   "routes": [
@@ -16,7 +18,7 @@
     { "pattern": "www.isbdbannedhere.site", "custom_domain": true }
   ],
   "workers_dev": true,
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
   // Reader contributions and the news watcher (migrations/).
   "d1_databases": [{ "binding": "DB", "database_name": "isbdbannedhere", "database_id": "c4554698-a443-494d-804e-b2a116a0e3d6" }],
   // Burst limit per reader (hashed IP): 3 submissions a minute. A daily cap of 10 is enforced in D1.

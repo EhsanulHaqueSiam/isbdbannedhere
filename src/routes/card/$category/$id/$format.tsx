@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { getItem } from '../../../../data/api.ts'
-import { ShareCard, formatSize, type Format } from '../../../../components/Card.tsx'
+import { formatSize, type Format } from '../../../../lib/card-meta.ts'
+import { ShareCard } from '../../../../components/Card.tsx'
 
 // Bare card at real pixel size (?lang=bn for the Bangla card), for checking cards in a browser and for scripts/video.ts.
 export const Route = createFileRoute('/card/$category/$id/$format')({

@@ -1,7 +1,10 @@
 import { items } from './index.ts'
 import { normalizeUrl } from '../lib/url.ts'
+import { decode } from '../lib/decode.ts'
 import { snapVerdicts, type Verdict } from './snap.ts'
 import { startReview } from './page.ts'
+
+export { decode }
 
 // Daily news watcher, run by the cron in wrangler.jsonc (see src/server.ts). It searches Google News for new bans on
 // Bangladeshis, has SubQ Snap pick the likely ones and queues them in the receipts table (origin 'watcher') for the same
@@ -20,10 +23,6 @@ const MAX_PER_RUN = 15
 
 export type Story = { url: string; title: string; publisher: string; published?: string }
 
-const named: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
-/** Plain text from RSS or HTML text: CDATA unwrapped, named and numeric entities decoded. */
-export const decode = (s: string) =>
-  s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e: string) => (e[0] === '#' ? String.fromCodePoint(parseInt(e.slice(e[1] === 'x' ? 2 : 1), e[1] === 'x' ? 16 : 10)) : (named[e] ?? m)))
 const fold = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
 /** Stories from a Google News RSS page. Links are Google redirect URLs; the review swaps in the publisher's own. */
@@ -56,41 +55,66 @@ export function candidates(stories: Story[], known: Set<string>): Story[] {
   })
 }
 
-/** SubQ Snap sorts the headlines, 16 per call; only confident bans, restrictions and reopenings are kept. */
+/** SubQ Snap sorts the headlines, 16 per call in parallel; only confident bans, restrictions and reopenings are kept. */
 async function classify(key: string, list: Story[]): Promise<{ story: Story; verdict: Verdict }[]> {
-  const out: { story: Story; verdict: Verdict }[] = []
-  for (let i = 0; i < list.length; i += 16) {
-    const batch = list.slice(i, i + 16)
-    const verdicts = await snapVerdicts(key, batch.map((s) => `${s.title} (${s.publisher})`))
-    batch.forEach((story, k) => verdicts[k] !== 'none' && out.push({ story, verdict: verdicts[k]! }))
-  }
-  return out
+  const batches: Story[][] = []
+  for (let i = 0; i < list.length; i += 16) batches.push(list.slice(i, i + 16))
+  const results = await Promise.all(
+    batches.map(async (batch) => {
+      const verdicts = await snapVerdicts(key, batch.map((s) => `${s.title} (${s.publisher})`))
+      return batch.flatMap((story, k) => (verdicts[k] !== 'none' ? [{ story, verdict: verdicts[k]! }] : []))
+    }),
+  )
+  return results.flat()
 }
 
-/** One run: search, filter, classify, queue. Returns counts for the log. */
+/** One run: search in parallel, filter, classify, batch-insert into D1. Returns counts for the log. */
 export async function watchNews() {
   const { env } = await import('cloudflare:workers')
   if (!env.DB || !env.SUBQ_API_KEY) return { error: 'needs the DB binding and the SUBQ_API_KEY secret' }
-  const stories: Story[] = []
-  for (const [q, lang] of queries) {
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:2d`)}&hl=${lang === 'bn' ? 'bn' : 'en-BD'}&gl=BD&ceid=BD:${lang}`
-    const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; isbdbannedhere watcher)' }, signal: AbortSignal.timeout(10_000) }).catch(() => null)
-    if (res?.ok) stories.push(...parseRss(await res.text()))
-  }
-  const known = new Set(items.flatMap((i) => i.events.flatMap((e) => e.sources.map((s) => fold(s.title ?? '')))).filter(Boolean))
-  const list = candidates(stories, known).slice(0, 60)
+  const [feeds, recentRes] = await Promise.all([
+    Promise.all(
+      queries.map(async ([q, lang]) => {
+        const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:2d`)}&hl=${lang === 'bn' ? 'bn' : 'en-BD'}&gl=BD&ceid=BD:${lang}`
+        const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; isbdbannedhere watcher)' }, signal: AbortSignal.timeout(10_000) }).catch(() => null)
+        return res?.ok ? parseRss(await res.text()) : []
+      }),
+    ),
+    // Skip headlines/URLs already seen in D1 in the last 7 days BEFORE calling paid SubQ Snap AI API (eliminates 48h overlap waste).
+    env.DB.prepare("SELECT url, title FROM receipts WHERE created_at > datetime('now', '-7 days')").all<{ url: string; title: string | null }>().catch(() => ({ results: [] })),
+  ])
+  const stories = feeds.flat()
+  const seenUrls = new Set(recentRes.results.map((r) => r.url))
+  const known = new Set([
+    ...items.flatMap((i) => i.events.flatMap((e) => e.sources.map((s) => fold(s.title ?? '')))).filter(Boolean),
+    ...recentRes.results.map((r) => fold(r.title ?? '')).filter(Boolean),
+  ])
+  const list = candidates(stories, known).filter((s) => {
+    const u = normalizeUrl(s.url)
+    return !!u && !seenUrls.has(u)
+  }).slice(0, 60)
   const picks = list.length ? (await classify(env.SUBQ_API_KEY, list)).slice(0, MAX_PER_RUN) : []
+  const stmts = picks.flatMap(({ story: s, verdict }) => {
+    const url = normalizeUrl(s.url)
+    if (!url) return []
+    return [
+      env.DB!.prepare("INSERT OR IGNORE INTO receipts (url, origin, title, publisher, published, claim, claimed_status) VALUES (?1, 'watcher', ?2, ?3, ?4, ?2, ?5)").bind(
+        url,
+        s.title,
+        s.publisher || null,
+        s.published ?? null,
+        verdict,
+      ),
+    ]
+  })
   let queued = 0
   let first = 0
-  for (const { story: s, verdict } of picks) {
-    const url = normalizeUrl(s.url)
-    if (!url) continue
-    // Snap answers, it doesn't write: the headline stands in as the claim for the review.
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO receipts (url, origin, title, publisher, published, claim, claimed_status) VALUES (?1, 'watcher', ?2, ?3, ?4, ?2, ?5)")
-      .bind(url, s.title, s.publisher || null, s.published ?? null, verdict)
-      .run()
-    queued += r.meta.changes
-    if (r.meta.changes && !first) first = r.meta.last_row_id
+  if (stmts.length) {
+    const results = await env.DB.batch(stmts)
+    for (const r of results) {
+      queued += r.meta.changes
+      if (r.meta.changes && !first) first = r.meta.last_row_id
+    }
   }
   // One review run handles everything pending, so one call is enough.
   if (first) await startReview(env.REVIEW_HOOK, first)

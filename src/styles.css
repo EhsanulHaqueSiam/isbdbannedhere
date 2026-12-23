@@ -1,4 +1,13 @@
-@import 'tailwindcss';
+/* Minimal base reset (replaces Tailwind preflight + ~7 KB unused @property/utility boilerplate). */
+*, *::before, *::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; background-color: transparent; border-radius: 0; }
+summary { display: list-item; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* Fonts are self-hosted. The Bangla face only downloads when Bangla text is on screen (unicode-range). */
 @font-face { font-family: Anton; src: url('/fonts/anton.woff2') format('woff2'); font-display: swap; }
@@ -378,6 +387,7 @@ label.btn:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
 .bar .unclear { background: repeating-linear-gradient(135deg, var(--cx) 0 2px, transparent 2px 5px); }
 
 /* Dated rows (latest, category lists, hubs): date in the marker hand, name in Anton, one sentence, status icon. */
+.cat-list .lrow, .proof > li { content-visibility: auto; contain-intrinsic-size: auto 84px; }
 .lrow { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 0 8px; padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--ch); color: inherit; cursor: pointer; transition: background-color 0.15s; }
 .lrow:hover, .lrow:focus-visible { background: rgba(255, 255, 255, 0.1); }
 .lrow:active { background: rgba(255, 255, 255, 0.18); }

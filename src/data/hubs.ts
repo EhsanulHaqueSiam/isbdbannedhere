@@ -1,5 +1,3 @@
-import { createServerFn } from '@tanstack/react-start'
-import { setResponseHeader } from '@tanstack/react-start/server'
 import { countryNames, items, type Item } from './index.ts'
 import { severity, type Status } from './derive.ts'
 import { rowsByCategory, type Category, type Row } from './rows.ts'
@@ -8,7 +6,7 @@ import { headline, leadRow, statusLabel, type Lang } from '../lib/i18n.ts'
 import { num } from '../lib/captions.ts'
 
 // Country hubs (/in/uae): every entry in one country with at least one event, one verdict for the country.
-// Built once from the data; the hub page loads one hub through getHub, scripts/seo.ts renders previews and short links.
+// Pure server/build data module — never imported at runtime by client bundles.
 
 /** Rows on a hub page: visas first (tourist and work/study entries), then cities, then institutions. */
 export type HubGroup = 'visa' | 'city' | 'university' | 'company' | 'publication'
@@ -62,7 +60,11 @@ function words(name: { en: string; bn: string }, status: Status, counts: Partial
 /** One hub per country with an event, most entries first. `list` is sorted worst first (index.ts). */
 export function buildHubs(list: Item[]) {
   const by = new Map<string, Item[]>()
-  for (const i of list) if (i.country && i.events.length) by.set(i.country, [...(by.get(i.country) ?? []), i])
+  for (const i of list) if (i.country && i.events.length) {
+    let arr = by.get(i.country)
+    if (!arr) by.set(i.country, (arr = []))
+    arr.push(i)
+  }
   return [...by]
     .map(([code, its]) => {
       const statuses = its.map((i) => i.state.status)
@@ -87,12 +89,4 @@ export function buildHubs(list: Item[]) {
 export type Hub = ReturnType<typeof buildHubs>[number]
 
 export const hubs = buildHubs(items)
-
-export const getHub = createServerFn({ method: 'GET' })
-  .validator((slug: string) => slug)
-  .handler(async ({ data: slug }) => {
-    setResponseHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400')
-    const hub = hubs.find((h) => h.slug === slug)
-    if (!hub) return null
-    return { hub, others: hubs.filter((h) => h !== hub).map((h) => ({ code: h.code, slug: h.slug, name: h.name, places: h.places })) }
-  })
+export const hubBySlug = new Map(hubs.map((h) => [h.slug, h]))

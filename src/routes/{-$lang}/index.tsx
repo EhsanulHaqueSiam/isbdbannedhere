@@ -1,13 +1,15 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { getHome } from '../../data/api.ts'
+import { useEffect, useMemo, useState } from 'react'
+import { getHome, getSearchIndex, type Lite } from '../../data/api.ts'
 import { TODAY } from '../../data/today.ts'
 import { SearchBox } from '../../components/Search.tsx'
 import { ReceiptForm } from '../../components/ReceiptForm.tsx'
-import { Bar, Legend, Ribbon, Waffle, WorldMap } from '../../components/Viz.tsx'
+import { Bar, Legend, Ribbon, Waffle } from '../../components/Viz.tsx'
+import { WorldMap } from '../../components/WorldMap.tsx'
 import { Flag, Mark, StatusIcon } from '../../components/ui.tsx'
 import { Favicon } from '../../components/Post.tsx'
-import { Icon, useSend, useToast } from '../../components/ShareKit.tsx'
+import { Icon } from '../../components/Icon.tsx'
+import { useSend, useToast } from '../../components/ShareKit.tsx'
 import { categoryLabel, dict, fmtDate, headline, monthName, phrase, placeName, statusLabel, type Lang } from '../../lib/i18n.ts'
 import { num, shareText, storyTitle } from '../../lib/captions.ts'
 import type { Status } from '../../data/derive.ts'
@@ -174,32 +176,43 @@ function BigList({ d, lang }: { d: Awaited<ReturnType<typeof getHome>>; lang: La
   const t = dict[lang]
   const w = words[lang]
   const L = langParam(lang)
-  // The home page is prerendered unfiltered, so the first render matches that HTML; the URL's filters apply after
-  // mount (otherwise a /?status=shut&page=2 visit hydrates against a page-1 list and React logs a mismatch).
+  // The home page is prerendered unfiltered with top25; filtering or page 2+ loads the full cached static search.json.
   const search = Route.useSearch()
   const [mounted, setMounted] = useState(false)
+  const [full, setFull] = useState<Lite[] | null>(null)
   useEffect(() => setMounted(true), [])
   const q: ListSearch = mounted ? search : {}
+  const needsAll = !!(q.status || q.cat || q.country || (q.page && q.page > 1))
+  useEffect(() => {
+    if (needsAll && !full) void getSearchIndex().then(setFull)
+  }, [needsAll, full])
   const navigate = Route.useNavigate()
-  const names = Object.fromEntries(d.countries.map((c) => [c.code, c.name[lang]]))
-  const codes = [...new Set(d.list.map((i) => i.country).filter((c): c is string => !!c))].sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b))
-  const list = d.list.filter((i) => (!q.status || i.status === q.status) && (!q.cat || i.category === q.cat) && (!q.country || i.country === q.country))
-  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE))
+  const { names, codes } = useMemo(() => {
+    const names = Object.fromEntries(d.countries.map((c) => [c.code, c.name[lang]]))
+    const codes = [...d.countryCodes].sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b))
+    return { names, codes }
+  }, [d.countries, d.countryCodes, lang])
+  const source = full ?? d.top25
+  const list = useMemo(
+    () => (needsAll ? source.filter((i) => (!q.status || i.status === q.status) && (!q.cat || i.category === q.cat) && (!q.country || i.country === q.country)) : d.top25),
+    [needsAll, source, d.top25, q.status, q.cat, q.country],
+  )
+  const totalCount = needsAll ? list.length : d.tracked
+  const pages = Math.max(1, Math.ceil(totalCount / PER_PAGE))
   const page = Math.min(q.page ?? 1, pages)
-  const rows = list.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+  const rows = needsAll ? list.slice((page - 1) * PER_PAGE, page * PER_PAGE) : d.top25
   const to = (patch: Partial<ListSearch>) => ({ to: '/{-$lang}' as const, params: { lang: L }, search: { ...q, page: undefined, ...patch }, hash: 'every' })
-  const count = (f: (i: (typeof d.list)[number]) => boolean) => d.list.filter(f).length
   const pageLinks = [...new Set([1, page - 1, page, page + 1, pages].filter((p) => p >= 1 && p <= pages))]
   return (
     <section className="pad" id="every" style={{ scrollMarginTop: 12 }}>
-      <h2 className="an" style={{ fontSize: 28 }}>{w.every(d.list.length)}</h2>
+      <h2 className="an" style={{ fontSize: 28 }}>{w.every(d.tracked)}</h2>
       <p className="lab">{w.everyNote}</p>
       <div className="filters" role="toolbar">
-        <Link {...to({ status: undefined })} className={`chip${q.status ? '' : ' on'}`} style={{ margin: 0 }}>{w.all} {num(d.list.length, lang)}</Link>
-        {statuses.filter((st) => count((i) => i.status === st)).map((st) => <Link key={st} {...to({ status: st })} className={`chip${q.status === st ? ' on' : ''}`} style={{ margin: 0 }}><StatusIcon status={st} /> {statusLabel[lang][st]} {num(count((i) => i.status === st), lang)}</Link>)}
+        <Link {...to({ status: undefined })} className={`chip${q.status ? '' : ' on'}`} style={{ margin: 0 }}>{w.all} {num(d.tracked, lang)}</Link>
+        {statuses.filter((st) => d.tally[st]).map((st) => <Link key={st} {...to({ status: st })} className={`chip${q.status === st ? ' on' : ''}`} style={{ margin: 0 }}><StatusIcon status={st} /> {statusLabel[lang][st]} {num(d.tally[st]!, lang)}</Link>)}
       </div>
       <div className="filters">
-        {cats.map((c) => <Link key={c} {...to({ cat: q.cat === c ? undefined : c })} className={`chip${q.cat === c ? ' on' : ''}`} style={{ margin: 0 }}>{categoryLabel[lang][c]} {num(count((i) => i.category === c), lang)}</Link>)}
+        {cats.map((c) => <Link key={c} {...to({ cat: q.cat === c ? undefined : c })} className={`chip${q.cat === c ? ' on' : ''}`} style={{ margin: 0 }}>{categoryLabel[lang][c]} {num(d.byCat[c] ?? 0, lang)}</Link>)}
         <select aria-label={w.anyCountry} value={q.country ?? ''} onChange={(e) => void navigate(to({ country: e.target.value || undefined }))}>
           <option value="">{w.anyCountry}</option>
           {codes.map((c) => <option key={c} value={c}>{names[c] ?? c}</option>)}
@@ -220,7 +233,7 @@ function BigList({ d, lang }: { d: Awaited<ReturnType<typeof getHome>>; lang: La
         <Link {...to({ page: page > 2 ? page - 1 : undefined })} className={page === 1 ? 'dis' : ''}>{w.prev}</Link>
         {pageLinks.map((p, k) => <span key={p} style={{ display: 'contents' }}>{k > 0 && p - pageLinks[k - 1]! > 1 && <span>…</span>}<Link {...to({ page: p > 1 ? p : undefined })} className={p === page ? 'on' : ''} aria-current={p === page ? 'page' : undefined}>{num(p, lang)}</Link></span>)}
         <Link {...to({ page: page + 1 })} className={page === pages ? 'dis' : ''}>{w.next}</Link>
-        <span className="lab">{w.showing(list.length ? (page - 1) * PER_PAGE + 1 : 0, Math.min(page * PER_PAGE, list.length), list.length)}</span>
+        <span className="lab">{w.showing(totalCount ? (page - 1) * PER_PAGE + 1 : 0, Math.min(page * PER_PAGE, totalCount), totalCount)}</span>
       </nav>
     </section>
   )
@@ -234,9 +247,10 @@ function StoryRow({ st, lang }: { st: Story; lang: Lang }) {
   const w = words[lang]
   const L = langParam(lang)
   const lead = st.items[0]!
-  const many = st.items.length > 1
+  const many = st.count > 1
   const cat = lead.href.split('/')[1]!
-  const story = { status: lead.status, category: lead.category, items: st.items, place: st.country }
+  const storyItems = many ? Array.from({ length: st.count }, (_, idx) => st.items[idx] ?? lead) : st.items
+  const story = { status: lead.status, category: lead.category, items: storyItems, place: st.country }
   // A cluster mixing bans and restrictions never reads "Banned." (DESIGN.md: never stronger than the data).
   const says = lang === 'bn' ? (st.mixed ? mixedBn : headline.bn[lead.status]) : `${phrase(lead.status, lead.category, many, st.mixed).replace(/^./, (x) => x.toUpperCase())}.`
   const name = many ? storyTitle(story, lang) : lang === 'bn' && lead.nameBn ? lead.nameBn : placeName(lead)
@@ -248,7 +262,7 @@ function StoryRow({ st, lang }: { st: Story; lang: Lang }) {
           <span className="mk hot">{fmtDate(st.date, lang)}</span>
           <span className="an nm">{name}</span>
           <span className="sen">{says} <span className="lab"><Favicon url={st.url ?? ''} publisher={st.publisher ?? ''} /> {st.publisher}</span></span>
-          {many && <span className="logos">{st.items.slice(0, 8).map((it) => <Mark key={it.href} domain={it.domain} country={it.country} size={24} title={it.name} />)}</span>}
+          {many && <span className="logos">{st.items.map((it) => <Mark key={it.href} domain={it.domain} country={it.country} size={24} title={it.name} />)}</span>}
           <StatusIcon status={lead.status} />
         </div>
       </summary>
@@ -265,7 +279,8 @@ function StoryActs({ st, lang, path, link }: { st: Story; lang: Lang; path: stri
   const { toast, say } = useToast()
   const s = shareText[lang]
   const lead = st.items[0]!
-  const story = { status: lead.status, category: lead.category, items: st.items, place: st.country }
+  const storyItems = st.count > 1 ? Array.from({ length: st.count }, (_, idx) => st.items[idx] ?? lead) : st.items
+  const story = { status: lead.status, category: lead.category, items: storyItems, place: st.country }
   const en = st.mixed ? `${phrase(lead.status, lead.category, true, true)}.` : headline.en[lead.status]
   const text = `${storyTitle(story, 'bn')}: ${st.mixed ? mixedBn : headline.bn[lead.status]}\n${storyTitle(story, 'en')}: ${en}`
   const url = `${SITE || (typeof location === 'undefined' ? '' : location.origin)}${lang === 'bn' ? '/bn' : ''}${path}`

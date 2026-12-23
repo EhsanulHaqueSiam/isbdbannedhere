@@ -7,8 +7,15 @@ declare module 'cloudflare:workers' {
     all<T>(): Promise<{ results: T[] }>
     run(): Promise<{ meta: { changes: number; last_row_id: number } }>
   }
+  interface D1Result<T = unknown> {
+    results: T[]
+    meta: { changes: number; last_row_id: number }
+  }
   export const env: {
-    DB?: { prepare(sql: string): D1Statement }
+    DB?: {
+      prepare(sql: string): D1Statement
+      batch<T = unknown>(statements: D1Statement[]): Promise<D1Result<T>[]>
+    }
     SUBMIT_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> }
     /** Secret mixed into the IP hash (`wrangler secret put IP_SALT`). */
     IP_SALT?: string

@@ -81,7 +81,7 @@ function Receipt() {
           <p className="body" style={{ marginTop: 6 }}>{mine.map((id, k) => <span key={id}>{k ? ' · ' : ''}<Link to="/{-$lang}/receipt/$id" params={{ lang: langParam(lang), id: String(id) }} style={{ textDecoration: 'underline' }}>#{id}</Link></span>)}</p>
         </>
       )}
-      <p className="lab" style={{ marginTop: 20 }}><Link to="/{-$lang}/receipts" params={{ lang: langParam(lang) }}>{x.queue} →</Link></p>
+      <p className="lab" style={{ marginTop: 20 }}><Link to="/{-$lang}/receipts" params={{ lang: langParam(lang) }} preload={false}>{x.queue} →</Link></p>
     </section>
   )
 }

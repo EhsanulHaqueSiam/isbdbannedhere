@@ -1,5 +1,4 @@
-import { type } from 'arktype'
-import { Entity, VisaFree, type Category } from './schema.ts'
+import type { Category, Entity, VisaFree } from './types.ts'
 import { confidence, entityState, monthStrip, months, severity, type Confidence, type EntityState, type Status } from './derive.ts'
 
 import { TODAY } from './today.ts'
@@ -13,6 +12,7 @@ export const categoryOf = Object.fromEntries(Object.entries(slugOf).map(([c, s])
 export type Item = Entity & { state: EntityState; strip: Status[]; conf: Confidence; href: string }
 
 // Explicit imports, not import.meta.glob, so plain Node (scripts/seo.ts) loads the same data. New file? Add it here.
+// Schema validation runs in tests (data.test.ts) and at build time (vite.config.ts), keeping ArkType out of runtime bundles.
 import universities from '../../data/universities.json' with { type: 'json' }
 import universitiesWorld from '../../data/universities-world.json' with { type: 'json' }
 import companies from '../../data/companies.json' with { type: 'json' }
@@ -22,64 +22,70 @@ import tourism from '../../data/tourism.json' with { type: 'json' }
 import countries from '../../data/countries.json' with { type: 'json' }
 import visaFreeJson from '../../data/visa-free.json' with { type: 'json' }
 
-const raw: Record<string, unknown> = {
-  'universities.json': universities,
-  'universities-world.json': universitiesWorld,
-  'companies.json': companies,
-  'cities.json': cities,
-  'publications.json': publications,
-  'tourism.json': tourism,
-  'countries.json': countries,
-  'visa-free.json': visaFreeJson,
-}
-const problems: string[] = []
+const rawLists = [
+  universities,
+  universitiesWorld,
+  companies,
+  cities,
+  publications,
+  tourism,
+  countries,
+] as unknown as Entity[][]
+
 const seen = new Set<string>()
 const all: Item[] = []
-let visaFree: VisaFree | null = null
 
-for (const [path, json] of Object.entries(raw)) {
-  if (path.endsWith('visa-free.json')) {
-    const v = VisaFree(json)
-    if (v instanceof type.errors) problems.push(`${path}: ${v.summary}`)
-    else visaFree = v
-    continue
-  }
-  if (!Array.isArray(json)) {
-    problems.push(`${path}: not an array`)
-    continue
-  }
-  for (const item of json) {
-    const e = Entity(item)
-    if (e instanceof type.errors) {
-      problems.push(`${path} ${(item as { id?: string })?.id ?? '?'}: ${e.summary}`)
-      continue
-    }
+for (const json of rawLists) {
+  for (const e of json) {
     const key = `${e.category}/${e.id}`
     if (seen.has(key)) continue
     seen.add(key)
     all.push({ ...e, state: entityState(e, TODAY), strip: monthStrip(e, TODAY), conf: confidence(e), href: `/${slugOf[e.category]}/${e.id}` })
   }
 }
-if (problems.length) console.warn(`[data] skipped ${problems.length} invalid entries:\n${problems.slice(0, 30).join('\n')}`)
 
 const bySeverity = (a: Item, b: Item) => severity[b.state.status] - severity[a.state.status] || a.name.localeCompare(b.name)
 
 export const items = all.sort(bySeverity)
-export const visaFreeList = visaFree
+export const visaFreeList = visaFreeJson as unknown as VisaFree
 export const reported = (i: Item) => i.state.status !== 'none'
 
+const byKey = new Map<string, Item>()
+const byCategory = new Map<Category, Item[]>()
+for (const i of items) {
+  byKey.set(`${i.category}/${i.id}`, i)
+  let list = byCategory.get(i.category)
+  if (!list) byCategory.set(i.category, (list = []))
+  list.push(i)
+}
+
 export function inCategory(c: Category) {
-  return items.filter((i) => i.category === c)
+  return byCategory.get(c) ?? []
 }
 
 export function get(c: Category, id: string) {
-  return items.find((i) => i.category === c && i.id === id)
+  return byKey.get(`${c}/${id}`)
 }
 
-export function counts(c: Category) {
+export type CategoryCounts = { total: number; reported: number; shut: number; restricted: number; unclear: number; disputed: number; reopened: number }
+const countsCache = new Map<Category, CategoryCounts>()
+export function counts(c: Category): CategoryCounts {
+  let cached = countsCache.get(c)
+  if (cached) return cached
   const list = inCategory(c)
-  const by = (s: Status) => list.filter((i) => i.state.status === s).length
-  return { total: list.length, reported: list.filter(reported).length, shut: by('shut'), restricted: by('restricted'), unclear: by('unclear'), disputed: by('disputed'), reopened: by('reopened') }
+  let rep = 0, shut = 0, restricted = 0, unclear = 0, disputed = 0, reopened = 0
+  for (const i of list) {
+    const s = i.state.status
+    if (s !== 'none') rep++
+    if (s === 'shut') shut++
+    else if (s === 'restricted') restricted++
+    else if (s === 'unclear') unclear++
+    else if (s === 'disputed') disputed++
+    else if (s === 'reopened') reopened++
+  }
+  cached = { total: list.length, reported: rep, shut, restricted, unclear, disputed, reopened }
+  countsCache.set(c, cached)
+  return cached
 }
 
 export const totals = {
@@ -112,14 +118,25 @@ export type TrendPoint = { month: string; closed: number; bans: number; reopened
  * Standing "unavailable" facts are not news, so they never count as a new ban.
  */
 export function trendFor(list: Item[]): TrendPoint[] {
-  return months(TODAY).map((m, i) => {
-    const evs = list.flatMap((it) => it.events.filter((e) => e.date.slice(0, 7) === m))
-    return {
-      month: m,
-      closed: list.filter((it) => ['shut', 'restricted', 'disputed'].includes(it.strip[i] ?? 'none')).length,
-      bans: evs.filter((e) => e.action === 'paused' || e.action === 'restricted' || e.action === 'extended').length,
-      reopened: evs.filter((e) => e.action === 'reopened').length,
+  const ms = months(TODAY)
+  const byMonth = new Map<string, { bans: number; reopened: number }>()
+  for (const m of ms) byMonth.set(m, { bans: 0, reopened: 0 })
+  for (const it of list) {
+    for (const e of it.events) {
+      const bucket = byMonth.get(e.date.slice(0, 7))
+      if (!bucket) continue
+      if (e.action === 'paused' || e.action === 'restricted' || e.action === 'extended') bucket.bans++
+      else if (e.action === 'reopened') bucket.reopened++
     }
+  }
+  return ms.map((m, i) => {
+    let closed = 0
+    for (const it of list) {
+      const s = it.strip[i]
+      if (s === 'shut' || s === 'restricted' || s === 'disputed') closed++
+    }
+    const bucket = byMonth.get(m)!
+    return { month: m, closed, bans: bucket.bans, reopened: bucket.reopened }
   })
 }
 
@@ -132,10 +149,10 @@ export const feed: FeedEntry[] = items
 /** Legal alternatives: curated first, then neighbours in the same category and country with no reports. */
 export function stillOpen(item: Item): { name: string; note?: string; href?: string }[] {
   if (item.stillOpen?.length) return item.stillOpen
-  if (item.category === 'tourism' && visaFree)
-    return visaFree.destinations.slice(0, 5).map((d) => ({ name: d.name, note: d.access === 'visa-free' ? 'Visa-free' : d.access === 'voa' ? 'Visa on arrival' : 'eVisa' }))
-  return items
-    .filter((o) => o.category === item.category && o.id !== item.id && o.country === item.country && o.state.status === 'none')
+  if (item.category === 'tourism' && visaFreeList)
+    return visaFreeList.destinations.slice(0, 5).map((d) => ({ name: d.name, note: d.access === 'visa-free' ? 'Visa-free' : d.access === 'voa' ? 'Visa on arrival' : 'eVisa' }))
+  return inCategory(item.category)
+    .filter((o) => o.id !== item.id && o.country === item.country && o.state.status === 'none')
     .slice(0, 3)
     .map((o) => ({ name: o.name, note: 'No reports', href: o.href }))
 }

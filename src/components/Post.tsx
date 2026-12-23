@@ -14,7 +14,7 @@ export const hostOf = (url: string) => { try { return new URL(url).hostname.repl
 /** Publisher icon from public/logos (scripts/logos.ts), or the first letter. */
 export function Favicon({ url, publisher }: { url: string; publisher: string }) {
   const h = hostOf(url)
-  if (logos.has(h)) return <img className="fav" src={`/logos/${h}.png`} alt="" width={16} height={16} loading="lazy" />
+  if (logos.has(h)) return <img className="fav" src={`/logos/${h}.png`} alt="" width={16} height={16} loading="lazy" decoding="async" />
   return <span className="fav" aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#0a0a0a', font: '800 10px/1 system-ui' }}>{publisher[0]}</span>
 }
 
@@ -43,7 +43,7 @@ export function PostCard({ url, publisher, title, date, tier, image, claim, stat
   const h = hostOf(url)
   return (
     <article className={`post ${onPanel ? 'pn' : 'pr'}${compact ? ' compact' : ''} ${image && !compact ? 'img-top' : 'img-none'}`}>
-      {image && !compact && <img className="og" src={image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} />}
+      {image && !compact && <img className="og" src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => (e.currentTarget.style.display = 'none')} />}
       <div className="post-b">
         <p className="lab src"><Favicon url={url} publisher={publisher} /> {publisher}{date ? ` · ${fmtDate(date, lang)}` : ''} <b className={`tier ${tier}`}>{tierWord[lang][tier]}</b>{tag && <span className="lab">{tag}</span>}</p>
         <a className="hl" href={url} target="_blank" rel="noopener noreferrer">{title || publisher}</a>

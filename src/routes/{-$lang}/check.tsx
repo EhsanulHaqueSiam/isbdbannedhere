@@ -1,12 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
+import { CountryMap, Dots, State, nameIn } from '../../components/Atlas.tsx'
+import { useShapes } from '../../components/shapes.ts'
+import { statuses } from '../../data/explorer.ts'
+import { getShape, getVerdicts, type CountryVerdicts } from '../../data/tools-api.ts'
 import { goalFor, purposes, type Purpose } from '../../data/tools.ts'
 import { TODAY } from '../../data/today.ts'
 import { CardFrame, CardIcon, FRAME_INNER, mono, ORIGIN, sans } from '../../components/Card.tsx'
 import { ToolShare } from '../../components/ShareKit.tsx'
-import { StatusTag } from '../../components/ui.tsx'
-import { fitSize, purposeLabel, purposeTitle, theName, toolName, verdictWords } from '../../lib/captions.ts'
+import { fitSize, num, purposeLabel, purposeTitle, theName, toolName, verdictWords } from '../../lib/captions.ts'
 import { fmtDate, statusLabel, type Lang } from '../../lib/i18n.ts'
 import { langOf, langParam, useLang } from '../../lib/lang.ts'
 import { ogImage, seo } from '../../lib/site.ts'
@@ -18,7 +20,11 @@ export const Route = createFileRoute('/{-$lang}/check')({
     ...(typeof s.c === 'string' && /^[A-Z]{2}$/i.test(s.c) ? { c: s.c.toUpperCase() } : {}),
     ...(purposes.includes(s.p as Purpose) ? { p: s.p as Purpose } : {}),
   }),
-  loader: () => getVerdicts(),
+  loader: async () => {
+    const countries = await getVerdicts()
+    const shape = countries[0] && await getShape(countries[0].code)
+    return { countries, shapes: shape ? [shape] : [] }
+  },
   head: ({ params }) => {
     const lang = langOf(params)
     return seo({
@@ -33,14 +39,14 @@ export const Route = createFileRoute('/{-$lang}/check')({
 })
 
 const words = {
-  en: { intro: 'Pick where you are going and why. The answer comes from the same dated sources as every entry.', to: 'Going to', for: 'For', all: (n: string) => `See results for ${n}`, worst: 'Worst first', checkYours: 'Check yours' },
-  bn: { intro: 'কোথায় যাচ্ছেন আর কেন, বেছে নিন। উত্তর আসে প্রতিটি এন্ট্রির মতো একই তারিখসহ সূত্র থেকে।', to: 'যাচ্ছি', for: 'উদ্দেশ্য', all: (n: string) => `${n}: সব দেখুন`, worst: 'সবচেয়ে খারাপ আগে', checkYours: 'আপনারটাও দেখুন' },
+  en: { to: 'Going to', for: 'For', all: (n: string) => `See results for ${n}`, worst: 'Worst first', checkYours: 'Check yours' },
+  bn: { to: 'যাচ্ছি', for: 'উদ্দেশ্য', all: (n: string) => `${n}: সব দেখুন`, worst: 'সবচেয়ে খারাপ আগে', checkYours: 'আপনারটাও দেখুন' },
 }
 
 const prefix = (lang: Lang) => (lang === 'bn' ? '/bn' : '')
 
 function Check() {
-  const countries = Route.useLoaderData()
+  const { countries, shapes } = Route.useLoaderData()
   const lang = useLang()
   const w = words[lang]
   const [code, setCode] = useState(countries[0]?.code ?? 'GB')
@@ -59,6 +65,7 @@ function Check() {
     history.replaceState(history.state, '', `?c=${c}&p=${p}`)
   }
   const c = countries.find((x) => x.code === code) ?? countries[0]
+  const map = useShapes(c ? [c.code] : [], shapes)[0]?.map
   if (!c) return null
   const v = c.verdicts[purpose]
   const vw = { bn: verdictWords(v, 'bn'), en: verdictWords(v, 'en') }
@@ -68,48 +75,49 @@ function Check() {
     en: `${purposeTitle(purpose, c.code, c.name.en, 'en')}: ${vw.en.big} ${vw.en.sub}\nCheck yours 👇`,
   }
 
+  const limited = v.counts.shut + v.counts.restricted
   return (
-    <section className="pad split">
-      <div>
-        <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{toolName[lang].check}</h1>
-        <p className="body" style={{ marginTop: 8 }}>{w.intro}</p>
-        <label className="lab" htmlFor="to" style={{ display: 'block', margin: '18px 0 6px' }}>{w.to}</label>
-        <select id="to" className="input" value={c.code} onChange={(e) => choose(e.target.value, purpose)}>
-          {countries.map((x) => <option key={x.code} value={x.code}>{x.name[lang]}</option>)}
-        </select>
-        <p className="lab" style={{ margin: '16px 0 6px' }}>{w.for}</p>
-        <div className="chips" role="group" aria-label={w.for}>
-          {purposes.map((p) => (
-            <button key={p} type="button" className={`chip${p === purpose ? ' on' : ''}`} style={{ margin: 0, fontSize: 15, padding: '12px 16px' }} aria-pressed={p === purpose} onClick={() => choose(c.code, p)}>{purposeLabel[lang][p]}</button>
-          ))}
-        </div>
-        <div className="panel pn" style={{ margin: '18px 0 0' }} aria-live="polite">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <CardIcon status={v.worst} size={36} />
-            <p className="ttl" style={{ margin: 0, fontSize: 21 }}>{vw[lang].big}</p>
-          </div>
-          <p className="body" style={{ marginTop: 6 }}>{vw[lang].sub}</p>
-          {v.top.length > 0 && <p className="lab" style={{ margin: '12px 0 2px' }}>{w.worst}</p>}
-          {v.top.map((t) => (
-            <a key={t.href} href={`${prefix(lang)}${t.href}${t.field ? '?field=' + t.field : ''}`} className="row">
-              <span style={{ fontWeight: 700 }}>{lang === 'bn' && t.nameBn ? t.nameBn : t.name}</span>
-              <StatusTag status={t.status} lang={lang} />
-            </a>
-          ))}
-          <Link className="btn out" to="/{-$lang}" params={{lang:langParam(lang)}} search={{country:c.code,goal:goalFor(purpose)}}>{w.all(lang === 'en' ? theName(c.code, c.name.en) : c.name.bn)} →</Link>
+    <section className="atlas split-check">
+      <h1 className="an page-title">{toolName[lang].check}</h1>
+      <div className="ask">
+        <label><span>{w.to}</span>
+          <select value={c.code} onChange={(e) => choose(e.target.value, purpose)}>
+            {countries.map((x) => <option key={x.code} value={x.code}>{x.name[lang]}</option>)}
+          </select>
+        </label>
+        <div role="group" aria-label={w.for}>
+          {purposes.map((p) => <button key={p} type="button" aria-pressed={p === purpose} onClick={() => choose(c.code, p)}>{purposeLabel[lang][p]}</button>)}
         </div>
       </div>
-      <div style={{ marginTop: 20 }}>
-        <ToolShare
-          key={`${c.code}-${purpose}`}
-          lang={lang}
-          id="check"
-          file={`isbd-check-${c.code.toLowerCase()}-${purpose}.png`}
-          url={`${ORIGIN}${prefix(lang)}${path}`}
-          text={text}
-          card={<CheckCard c={c} purpose={purpose} lang={lang} url={`${ORIGIN}${prefix(lang)}${path}`} checkYours={w.checkYours} />}
-        />
-        <p className="lab" style={{ marginTop: 12, textAlign: 'center' }}><Link to="/{-$lang}/compare" params={{ lang: lang === 'bn' ? 'bn' : undefined }}>{toolName[lang].compare} →</Link></p>
+      <div className={map ? 'fig' : 'fig solo'} aria-live="polite">
+        <div>
+          {limited > 0 && <p className="an fig-num">{num(limited, lang)}<small>/{num(v.total, lang)}</small></p>}
+          <p className="an fig-line">{vw[lang].big}</p>
+          <p className="quietly" style={{ marginBottom: 18 }}>{vw[lang].sub}</p>
+          <Dots list={statuses.flatMap((s) => Array.from({ length: v.counts[s] }, () => s))} size={18} lang={lang} />
+        </div>
+        {map && <CountryMap map={map} title={c.name[lang]} statusOf={(dot) => dot[purpose]} lang={lang} />}
+      </div>
+      <div className="main-side">
+        <section className="sect">
+          {v.top.length > 0 && <h2 className="an">{w.worst}</h2>}
+          {v.top.map((t) => (
+            <a key={t.href} href={`${prefix(lang)}${t.href}${t.field ? '?field=' + t.field : ''}`} className="linkrow"><span>{nameIn(t, lang)}</span><State status={t.status} lang={lang} /></a>
+          ))}
+          <Link className="btn out" to="/{-$lang}" params={{ lang: langParam(lang) }} search={{ country: c.code, goal: goalFor(purpose) }}>{w.all(lang === 'en' ? theName(c.code, c.name.en) : c.name.bn)} →</Link>
+          <p className="more-link"><Link className="under" to="/{-$lang}/compare" params={{ lang: langParam(lang) }}>{toolName[lang].compare} →</Link></p>
+        </section>
+        <section className="sect">
+          <ToolShare
+            key={`${c.code}-${purpose}`}
+            lang={lang}
+            id="check"
+            file={`isbd-check-${c.code.toLowerCase()}-${purpose}.png`}
+            url={`${ORIGIN}${prefix(lang)}${path}`}
+            text={text}
+            card={<CheckCard c={c} purpose={purpose} lang={lang} url={`${ORIGIN}${prefix(lang)}${path}`} checkYours={w.checkYours} />}
+          />
+        </section>
       </div>
     </section>
   )

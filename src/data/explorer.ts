@@ -1,4 +1,4 @@
-import { isLimited, severity, type Status } from './derive.ts'
+import { severity, type Status } from './derive.ts'
 import type { ExploreItem } from './payloads.ts'
 import { categories, type Category, type Row, rowsByCategory } from './rows.ts'
 
@@ -84,7 +84,9 @@ export function timeline(list: ScopedItem[], dates: string[]) {
     const events = list.flatMap(item => item.changes.filter(e => e.date.slice(0, 7) === month).map(event => ({ item, event })))
     return {
       month,
-      limited: list.filter(i => isLimited(i.strip[j] ?? 'none')).length,
+      // A report that names only a year has no month to stand in.
+      shut: list.filter(i => i.dating !== 'year' && i.strip[j] === 'shut').length,
+      restricted: list.filter(i => i.dating !== 'year' && i.strip[j] === 'restricted').length,
       bans: events.filter(({ event }) => ['paused', 'extended', 'restricted'].includes(event.action)).length,
       reopened: events.filter(({ event }) => event.action === 'reopened').length,
       events: events.sort((a,b) => b.event.date.localeCompare(a.event.date)),

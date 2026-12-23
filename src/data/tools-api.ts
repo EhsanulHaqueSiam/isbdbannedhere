@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from '@tanstack/react-start'
-import type { CountryVerdicts, PlacedStory, WeekPayload } from './payloads.ts'
+import type { CountryVerdicts, PlacedStory, ShapePayload, WeekPayload } from './payloads.ts'
 
 export type { CountryVerdicts, PlacedStory }
 
@@ -21,6 +21,11 @@ function fetchStatic<T>(path: string): Promise<T> {
 export const getVerdicts = createIsomorphicFn()
   .server(async (): Promise<CountryVerdicts[]> => (await import('./payloads.ts')).verdictsPayload())
   .client((): Promise<CountryVerdicts[]> => fetchStatic<CountryVerdicts[]>('verdicts.json'))
+
+/** One country's outline and marks, for /check and /compare. */
+export const getShape = createIsomorphicFn()
+  .server(async (code: string): Promise<ShapePayload | null> => (await import('./payloads.ts')).shapePayload(code))
+  .client((code: string): Promise<ShapePayload | null> => fetchStatic<ShapePayload>(`shape/${encodeURIComponent(code)}.json`).catch(() => null))
 
 /** This week's changes (/week) and the latest stories for group admins (/share). */
 export const getWeek = createIsomorphicFn()

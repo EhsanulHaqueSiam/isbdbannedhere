@@ -4,7 +4,8 @@ Bad news must look like bad news. The look is tone 2, "Red", picked on 13 Oct 20
 `docs/mocks/index.html` (v8). Later picks: [hero, countries, tiles](https://sy9rvwlzrtiq.postplan.dev) (v11: map B,
 chips, tiles and feed A), [desktop](https://yquj5rmplywo.postplan.dev) (v12: A), [AAA palette](https://lyd2k83y5sj9.postplan.dev)
 (v13: A, deep red), [redesign](https://tzpww2jmkyqp.postplan.dev) (v14, 14 Oct 2026: C "poster" for every page, B two-step
-share composer, links as posts with three gates for unrelated links).
+share composer, links as posts with three gates for unrelated links), [subpages](https://ss.iosrank.lol/isbd-subpages)
+(v16, 23 Dec 2026: A "atlas", every page opens with the picture that fits its data).
 
 Three rules from v14: **show the data, don't list it** (a map, a waffle, a ribbon, a bar; never a wall of chips),
 **every link is a post** (publisher icon, name, date, tier, headline, the article's own picture, what it claims), and
@@ -17,7 +18,7 @@ with an element-by-element audit of every page type, both themes, phone and desk
 
 | Token  | Value                                   | Use                                                                    |
 | ------ | --------------------------------------- | ---------------------------------------------------------------------- |
-| red    | `#a3000f`                               | Page. Halftone dots on top (5px grid, 16% black). White on it is 8.2:1. |
+| red    | `#a3000f`                               | Page, flat. White on it is 8.2:1. Halftone dots only on share cards and logo heroes. |
 | ink    | `#0a0a0a`                               | Buttons, chips, the ticker, text on white panels.                      |
 | white  | `#ffffff`                               | All type on red, panels for dense data, the slab behind the headline's emphasis word. |
 | grey   | `#4d4d4d` on white                      | Secondary text on panels (8.4:1).                                      |
@@ -55,20 +56,31 @@ type is Noto Sans Bengali 800, loaded only when Bangla text is on screen (Anton 
 
 Shape carries the meaning, color backs it up. A status is never color alone.
 
-## Charts (`src/components/Viz.tsx`)
+**Marks** (`Glyph` and `Shape` in `src/components/ui.tsx`) are the same statuses inside charts, lists and labels, where the
+icons are too detailed: square = shut out, triangle = restricted, dashed ring = unclear, diamond = disputed, disc =
+reopened, thin ring = no reports. Red and amber are close for some color-blind readers, so a chart never drops the shapes
+or the gaps between fills. The icons above stay on share cards and source posts.
+
+## Charts (`src/components/Atlas.tsx`, `Timeline.tsx`, `WorldAtlas.tsx`)
 
 Status colours come from the context vars, so the same chart reads on red, on a white panel and at night.
 
-- **World map**: equirectangular (`src/lib/world.json`, integer coordinates). Countries with a ban in the sign colour
-  (ink on red, red at night) and each one a link to its hub; Bangladesh in display white; the rest at 20%.
-- **Waffle**: one dot per place we track, worst first, with a legend of counts. The home page's second screen.
-- **Month ribbon**: one column per month, a dot per three places newly banned, a green dot for a reopening, the count
-  under each; the peak month in the hot colour with a marker-hand note.
-- **Bar**: proportional statuses, under each category's big number and at the top of category lists.
-- **Month blocks**: one cell per month, Oct 2025 onward. On cards and lists, 11px; on an entry, 44px tall with a month
-  letter under each (`BigStrip`). On red: shut out = white, restricted = light amber, unclear = hatched white, no
-  reports = 35% black. On panels: red, amber, hatched ink, light grey.
-- A source line under every chart and on every card.
+- **Lead picture per page.** Universities: the country with the most entries, one mark per place. Cities: the world, one
+  mark per city. Countries: the world by status. Tourism: the world by passport rule, reports on top. Companies and
+  publications: a bar per service, then the wall. An entry: its photo. A country: its outline.
+- **Country map**: Natural Earth outline, marks start on their city and push apart until none overlap, names only where
+  they cover nothing. Placed at build in `src/data/atlas.ts`.
+- **Wall**: services grouped by exactly what is blocked, biggest group first, "no reports" last and full width.
+- **Wave**: places limiting access at each month end, shut at the base. The title states the finding when one month added
+  40% or more. Entries dated only by a recent year are never drawn as January; the caption says how many are left out.
+- **List row**: a mark per area, 18 months as a strip, source count, status. When reports give no month, words replace
+  the strip. Places without reports fold into a grid of names.
+- **Timeline** (entries): a lane per area, areas with identical reports share one. Numbered pins match the numbered
+  reports below; a dot per source underneath, green for official.
+- **Dots**: one mark per place, worst first, for counts under about 80. An entry's own mark is ringed.
+- **Bars** for rankings are white, status colours only ever mean status. On red, passport rules are dark because white
+  already means shut.
+- The home page keeps its waffle, map and month history (`src/components/Viz.tsx`, `WorldMap.tsx`).
 
 ## Images
 
@@ -93,17 +105,18 @@ Status colours come from the context vars, so the same chart reads on red, on a 
 - **Hero**: the world map behind the big count of countries ("26 countries shut out or restrict Bangladeshis."), the
   as-of line, "tap the map". The map sits at the top of the hero and the number starts 100px down, so it never rides
   into the header. The Bangladesh outline (`src/lib/bd-outline.ts`) now appears only on the home link preview.
-- **Waffle** of every place, then search; **country table** (flag, name, count) in two columns, three on desktop.
+- **Waffle** of every place, then bars per category and the countries ranked by places reported.
 - **Ribbon** of new bans by month, with the two longest silences under it; **big numbers** per category with a bar.
 - **Latest**: dated rows. Date in the marker hand, name (or "32 UK universities") in Anton, the sentence with the
   publisher's icon, the status icon; tap opens the summary and a WhatsApp / Facebook / copy row.
 
 ## Entry
 
-Name, the stamp with its icon, the sentence, the big month strip, the scope line in the marker hand, three facts
-(months closed, sources with the best tier, rows affected), then **what they said, in order**: each event dated with
-its summary and its sources as posts (the first with an article picture). Levels, what to do and still open sit in the
-side column on desktop. Share row inline on desktop, pinned to the bottom on phones.
+The place's photo in red duotone (else its flag, else its logo on a white tile), the name, and the headline word on a
+white slab: the same card that gets shared. Green duotone when reopened, grey when nobody reported anything. Then a card
+per area that filters the whole page, the timeline, what was reported (newest first, sources as posts), and where it
+stands among its peers. What to do, other options and sharing sit in the side column on desktop; the share row is pinned
+to the bottom on phones.
 
 ## Links as posts (`src/components/Post.tsx`)
 

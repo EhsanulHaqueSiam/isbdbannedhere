@@ -33,6 +33,10 @@ function entry(i: Item) {
     name: i.name,
     nameBn: i.nameBn,
     city: i.city,
+    domain: i.domain,
+    country: i.country,
+    sources: i.conf.sources,
+    access: Object.fromEntries(all.map((r) => [r, i.state.rows[r]?.status ?? 'none'])) as Partial<Record<Row, Status>>,
     status: i.state.status,
     since: leadRow(i)?.since,
     // Rows the status applies to; empty when it applies to all of them.

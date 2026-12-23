@@ -7,6 +7,8 @@ import { langOf, useLang } from '../../lib/lang.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 import { track } from '../../lib/track.ts'
 
+import '../../atlas.css'
+
 export const Route = createFileRoute('/{-$lang}/frame')({
   head: ({ params }) => {
     const lang = langOf(params)
@@ -115,9 +117,9 @@ function Frame() {
   }
 
   return (
-    <section className="pad split">
+    <section className="atlas split">
       <div>
-        <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{toolName[lang].frame}</h1>
+        <h1 className="an page-title">{toolName[lang].frame}</h1>
         <p className="body" style={{ marginTop: 8 }}>{w.intro}</p>
         <p className="body privacy" style={{ marginTop: 12 }}>{w.privacy}</p>
         <p className="lab" style={{ margin: '16px 0 6px' }}>{w.text}</p>

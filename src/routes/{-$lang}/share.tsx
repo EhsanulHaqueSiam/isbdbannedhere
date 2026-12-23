@@ -12,6 +12,8 @@ import { tracked } from '../../lib/share.ts'
 import { ogImage, seo } from '../../lib/site.ts'
 import { track } from '../../lib/track.ts'
 
+import '../../atlas.css'
+
 export const Route = createFileRoute('/{-$lang}/share')({
   loader: () => getWeek(),
   head: ({ params }) => {
@@ -45,8 +47,8 @@ function Share() {
   const pre = lang === 'bn' ? '/bn' : ''
   const weekUrl = tracked(`${ORIGIN}${pre}/week`, 'admin-week', 'copy')
   return (
-    <section className="pad">
-      <h1 className="an" style={{ fontSize: 'clamp(40px, 11vw, 72px)' }}>{toolName[lang].share}</h1>
+    <section className="atlas">
+      <h1 className="an page-title">{toolName[lang].share}</h1>
       <p className="body narrow" style={{ marginTop: 8, marginInline: 0 }}>{w.intro}</p>
       <h2 className="an" style={{ fontSize: 26, marginTop: 24 }}>{w.weekly}</h2>
       <Post lang={lang} id="admin-week" file={`isbd-week-${d.to}.png`} text={weekPost(d, weekUrl)} href={`${pre}/week`} say={say} w={w}>

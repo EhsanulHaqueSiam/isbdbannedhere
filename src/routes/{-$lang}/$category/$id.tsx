@@ -3,12 +3,17 @@ import { Link, createFileRoute, notFound, useHydrated } from '@tanstack/react-ro
 import { Suspense, lazy, useState } from 'react'
 import { getItem } from '../../../data/api.ts'
 import { rowsByCategory, type Row } from '../../../data/rows.ts'
-import { confidence, months, monthStrip, type Status } from '../../../data/derive.ts'
+import { confidence, type Status } from '../../../data/derive.ts'
+import type { Item } from '../../../data/index.ts'
+import logoList from '../../../data/logos.json'
+import { decode } from '../../../data/track.ts'
 import { TODAY } from '../../../data/today.ts'
 import { EntryShare, QuickShare } from '../../../components/EntryShareBar.tsx'
 import { num } from '../../../lib/captions.ts'
 import { ReceiptForm } from '../../../components/ReceiptForm.tsx'
-import { Mark, StatusTag } from '../../../components/ui.tsx'
+import { Dots } from '../../../components/Atlas.tsx'
+import { Timeline, numbered } from '../../../components/Timeline.tsx'
+import { Glyph } from '../../../components/ui.tsx'
 import type { Event, Handles } from '../../../data/types.ts'
 import { SourcePost } from '../../../components/Post.tsx'
 import { categoryLabel, dict, fmtDate, headline, placeName, prep, rowLabel, scope, sentence, seoTitle, statusLabel, type Lang } from '../../../lib/i18n.ts'
@@ -19,6 +24,7 @@ import '../../../entry.css'
 const ShareSheet = lazy(() => import('../../../components/ShareSheet.tsx').then((m) => ({ default: m.ShareSheet })))
 const contact = import.meta.env.VITE_CONTACT_EMAIL
 const fields = Object.values(rowsByCategory).flat()
+const logos = new Set<string>(logoList)
 
 export const Route = createFileRoute('/{-$lang}/$category/$id')({
   params: { parse: parseCategory },
@@ -71,7 +77,9 @@ export const Route = createFileRoute('/{-$lang}/$category/$id')({
 
 const words = {
   en: {
-    all: 'All areas', strictest: 'Strictest status', scope: 'Check an area', evidence: 'Evidence',
+    kinds: { university: 'universities', company: 'companies', city: 'cities', publication: 'grants and platforms', tourism: 'destinations', country: 'countries' },
+    all: 'All areas', scope: 'Check an area', time: 'Over time', evidence: 'What was reported', peers: 'Compared with the rest',
+    peersLine: (n: string, of: string, what: string, status: string, where?: string) => `${n} of ${of} ${what}${where ? ` in ${where}` : ''}: ${status.toLowerCase()}`,
     latest: 'Latest source', contacts: 'Official contacts', alternatives: 'Other options to check',
     verify: 'Confirm eligibility and conditions directly.', share: 'Share links and cards cover all areas.',
     sources: (n: number) => n === 1 ? '1 source' : `${n} sources`,
@@ -87,7 +95,9 @@ const words = {
     },
   },
   bn: {
-    all: 'সব ক্ষেত্র', strictest: 'সবচেয়ে কঠোর অবস্থা', scope: 'ক্ষেত্র বেছে নিন', evidence: 'প্রমাণ',
+    kinds: { university: 'বিশ্ববিদ্যালয়', company: 'কোম্পানি', city: 'শহর', publication: 'অনুদান ও প্ল্যাটফর্ম', tourism: 'গন্তব্য', country: 'দেশ' },
+    all: 'সব ক্ষেত্র', scope: 'ক্ষেত্র বেছে নিন', time: 'সময়ের সঙ্গে', evidence: 'যা জানা গেছে', peers: 'অন্যদের তুলনায়',
+    peersLine: (n: string, of: string, what: string, status: string, where?: string) => `${where ? `${where}: ` : ''}${of}টি ${what}, ${n}টি ${status}`,
     latest: 'সর্বশেষ সূত্র', contacts: 'অফিশিয়াল যোগাযোগ', alternatives: 'যেসব বিকল্প যাচাই করতে পারেন',
     verify: 'যোগ্যতা ও শর্ত সরাসরি যাচাই করুন।', share: 'শেয়ার করলে সব ক্ষেত্রের তথ্য যাবে।',
     sources: (n: number) => `${num(n, 'bn')}টি সূত্র`,
@@ -104,31 +114,6 @@ const words = {
   },
 } satisfies Record<Lang, { action: Record<Event['action'], string>; advice: Record<Status, string> } & Record<string, unknown>>
 
-function History({ strip, lang }: { strip: Status[]; lang: Lang }) {
-  const dates = months(TODAY, strip.length)
-  const spans: { status: Status; start: string; end: string }[] = []
-  strip.forEach((status, i) => {
-    const date = fmtDate(dates[i], lang)
-    const last = spans.at(-1)
-    if (last?.status === status) last.end = date
-    else spans.push({ status, start: date, end: date })
-  })
-  return (
-    <section className="record-history">
-      <h2 className="an">{dict[lang].history}</h2>
-      <div className="mb" aria-hidden="true">
-        {strip.map((status, i) => <i key={dates[i]} className={status} title={`${fmtDate(dates[i], lang)} · ${statusLabel[lang][status]}`} />)}
-      </div>
-      {spans.map(({ start, end, status }) => (
-        <div key={start}>
-          <StatusTag status={status} lang={lang} />
-          <span className="lab">{start}{start !== end && ` → ${end}`}</span>
-        </div>
-      ))}
-    </section>
-  )
-}
-
 function Accounts({ name, handles }: { name: string; handles: Handles }) {
   return (
     <div className="record-contacts">
@@ -140,8 +125,33 @@ function Accounts({ name, handles }: { name: string; handles: Handles }) {
   )
 }
 
+/** The place's photo (or its flag, or its logo) in red duotone, with the verdict on a white slab. */
+function Hero({ item, status, area, name, countryName, hub, lang }: { item: Item; status: Status; area?: string; name: string; countryName?: string; hub?: string; lang: Lang }) {
+  const image = item.photo?.src ?? (item.country && `/flags/${item.country}.svg`)
+  const logo = !item.country && item.domain && logos.has(item.domain) ? `/logos/${item.domain}.png` : undefined
+  const params = { lang: langParam(lang), category: slugOf[item.category] }
+  const showCountry = countryName && countryName !== name
+  return (
+    <header className={['ph', status, image ? '' : 'plain'].join(' ')}>
+      {image && <img src={image} alt="" fetchPriority="high" />}
+      {logo && <img className="ph-logo" src={logo} alt="" />}
+      <div className="ph-text">
+        <p className="kick">
+          <Link to="/{-$lang}/$category" params={params}>{categoryLabel[lang][item.category]}</Link>
+          {item.city && item.city !== item.name && ` · ${item.city}`}
+          {showCountry && <> · {hub ? <Link to="/{-$lang}/in/$country" params={{ lang: langParam(lang), country: hub }}>{countryName}</Link> : countryName}</>}
+          {` · ${dict[lang].asOf} ${fmtDate(TODAY, lang)}`}
+        </p>
+        <h1 className={name.length > 26 ? 'an long' : 'an'}>{name}</h1>
+        <p className="record-answer" aria-live="polite"><span className="an slab" key={status}>{headline[lang][status]}</span>{area && <b>{area}</b>}</p>
+      </div>
+      {item.photo && <a className="ph-credit" href={item.photo.url}>{item.photo.credit}</a>}
+    </header>
+  )
+}
+
 function Entity() {
-  const { item, stillOpen, press } = Route.useLoaderData()
+  const { item, stillOpen, press, peers, countryName, hub } = Route.useLoaderData()
   const lang = useLang()
   const t = dict[lang]
   const w = words[lang]
@@ -153,123 +163,119 @@ function Entity() {
   const field = useHydrated() ? rows.find((r) => r === search.field) : undefined
   const status = field ? item.state.rows[field]?.status ?? 'none' : item.state.status
   const name = lang === 'bn' && item.nameBn ? item.nameBn : item.name
-  const events = item.events
-    .filter((event) => !field || !event.rows.length || event.rows.includes(field))
-    .sort((a, b) => b.date.localeCompare(a.date))
-  const conf = field ? confidence({ ...item, events }) : item.conf
-  const strip = field ? monthStrip(item, TODAY, item.strip.length, field) : item.strip
+  const reports = numbered(item.events).filter(({ event }) => !field || !event.rows.length || event.rows.includes(field)).reverse()
+  const conf = field ? confidence({ ...item, events: reports.map((r) => r.event) }) : item.conf
   const choose = (value?: Row) => void navigate({ search: { field: value }, resetScroll: false, replace: true })
-  const firstImage = events.flatMap((event) => event.sources).find((source) => press[source.url])
+  const firstImage = reports.flatMap(({ event }) => event.sources).find((source) => press[source.url])
   const reply = contact ? `mailto:${contact}?subject=${encodeURIComponent('Right of reply: ' + item.name)}` : `${lang === 'bn' ? '/bn' : ''}/about#reply`
+  const peerList = decode(peers.all)
+  const same = peerList.filter((s) => s === item.state.status).length
 
   return (
     <>
-      <div className="record pad">
-        <div className="record-main">
-          <section className="record-summary">
-            <div className="record-heading">
-              <Mark domain={item.domain} country={item.country} size={40} title={name} />
-              <h1 className="an">{name}</h1>
-            </div>
-            <p className="lab">
-              <Link to="/{-$lang}/$category" params={{ lang: langParam(lang), category: slugOf[item.category] }} search={{ field }}>{categoryLabel[lang][item.category]}</Link>
-              {item.city && ` · ${item.city}`}{item.country && ` · ${item.country}`} · {t.asOf} {fmtDate(TODAY, lang)}
-            </p>
-            <div className="record-answer" aria-live="polite">
-              <b>{field ? rowLabel[lang][field] : w.strictest}</b>
-              <StatusTag status={status} lang={lang} />
-            </div>
-            <div role="group" aria-label={w.scope}>
-              <div className="record-title">
-                <h2 className="an">{w.scope}</h2>
-                <button type="button" disabled={!field} onClick={() => choose()}>{w.all}</button>
-              </div>
-              {rows.map((r) => {
-                const state = item.state.rows[r]
-                const since = state?.since
-                const standing = item.events.some((event) => event.action === 'unavailable' && event.date === since && (!event.rows.length || event.rows.includes(r)))
-                return (
-                  <button type="button" key={r} className="record-field" aria-pressed={r === field} onClick={() => choose(field === r ? undefined : r)}>
-                    <b>{rowLabel[lang][r]}</b>
-                    <span className="lab">
-                      {since && !standing && `${t.sinceWord} ${fmtDate(since, lang)}`}
-                      {state?.until && ` ${t.untilWord} ${fmtDate(state.until, lang)}`}
-                    </span>
-                    <StatusTag status={state?.status ?? 'none'} lang={lang} />
-                  </button>
-                )
-              })}
-            </div>
+      <div className="atlas record">
+        <Hero item={item} status={status} area={field && rowLabel[lang][field]} name={name} countryName={countryName?.[lang]} hub={hub} lang={lang} />
+
+        <div className="record-fields" role="group" aria-label={w.scope}>
+          <button type="button" className="record-field" aria-pressed={!field} onClick={() => choose()}><Glyph status={item.state.status} size={22} /><b>{w.all}</b><span>{statusLabel[lang][item.state.status]}</span></button>
+          {rows.map((r) => {
+            const state = item.state.rows[r]
+            const standing = item.events.some((event) => event.action === 'unavailable' && event.date === state?.since && (!event.rows.length || event.rows.includes(r)))
+            const dates = [state?.since && !standing && (lang === 'bn' ? `${fmtDate(state.since, lang)} ${t.sinceWord}` : `${t.sinceWord} ${fmtDate(state.since, lang)}`), state?.until && (lang === 'bn' ? `${fmtDate(state.until, lang)} ${t.untilWord}` : `${t.untilWord} ${fmtDate(state.until, lang)}`)].filter(Boolean).join(', ')
+            return (
+              <button type="button" key={r} className="record-field" aria-pressed={r === field} onClick={() => choose(field === r ? undefined : r)}>
+                <Glyph status={state?.status ?? 'none'} size={22} />
+                <b>{rowLabel[lang][r]}</b>
+                <span>{statusLabel[lang][state?.status ?? 'none']}{dates && <small>{dates}</small>}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {reports.length > 0 && (
+          <section className="sect">
+            <h2 className="an">{w.time}</h2>
+            <Timeline key={field ?? 'all'} item={item} field={field} lang={lang} />
           </section>
-          {events.length > 0 && (
-            <div className="record-evidence" key={field ?? 'all'}>
-              <History strip={strip} lang={lang} />
-              <section>
-                <div className="record-title">
+        )}
+
+        <div className="main-side">
+          <div>
+            {reports.length > 0 && (
+              <section className="sect record-evidence" key={field ?? 'all'}>
+                <div className="sect-top">
                   <h2 className="an">{w.evidence}{field && ` · ${rowLabel[lang][field]}`}</h2>
-                  <span className="lab">{w.sources(conf.sources)}</span>
+                  <span className="quietly">{w.sources(conf.sources)}</span>
                 </div>
-                <p className="lab">
-                  {t.confidence[conf.best ?? 'none']}
-                  {conf.lastSource && ` · ${w.latest} ${fmtDate(conf.lastSource, lang)}`}
-                </p>
                 <ol>
-                  {events.map((event, index) => (
-                    <li key={index}>
-                      <h3 className="lab">
-                        {fmtDate(event.date, lang)} · {w.action[event.action]}
-                        {event.until && ` ${t.untilWord} ${fmtDate(event.until, lang)}`} · {event.rows.length ? rows.filter((r) => event.rows.includes(r)).map((r) => rowLabel[lang][r]).join(', ') : w.all}
-                      </h3>
-                      <p>{lang === 'bn' && event.summaryBn ? event.summaryBn : event.summary}</p>
-                      <details open={index === 0}>
-                        <summary>{w.sources(event.sources.length)}</summary>
-                        {event.sources.map((source) => (
-                          <SourcePost key={source.url} source={source} lang={lang} compact={source !== firstImage} image={source === firstImage ? press[source.url] : undefined} />
-                        ))}
-                      </details>
+                  {reports.map(({ event, n }) => (
+                    <li key={n} id={`report-${n}`}>
+                      <span className="pin still">{num(n, lang)}</span>
+                      <div>
+                        <h3><time>{fmtDate(event.date, lang)}</time> {w.action[event.action]}
+                          <small>{event.rows.length ? rows.filter((r) => event.rows.includes(r)).map((r) => rowLabel[lang][r]).join(', ') : w.all}{event.until && (lang === 'bn' ? ` · ${fmtDate(event.until, lang)} ${t.untilWord}` : ` · ${t.untilWord} ${fmtDate(event.until, lang)}`)}</small>
+                        </h3>
+                        <p>{lang === 'bn' && event.summaryBn ? event.summaryBn : event.summary}</p>
+                        <details open={n === reports[0]?.n}>
+                          <summary className="srcs">{event.sources.slice(0, 4).map((s) => <span key={s.url}><i className={`src-dot ${s.tier}`} />{s.publisher}</span>)}{event.sources.length > 4 && <span>+{num(event.sources.length - 4, lang)}</span>}</summary>
+                          <div className="record-posts">
+                            {event.sources.map((source) => (
+                              <SourcePost key={source.url} source={source} lang={lang} compact={source !== firstImage} image={source === firstImage ? press[source.url] : undefined} />
+                            ))}
+                          </div>
+                        </details>
+                      </div>
                     </li>
                   ))}
                 </ol>
               </section>
-            </div>
-          )}
-        </div>
-        <aside className="record-side">
-          <section className="record-advice">
-            <h2 className="an">{t.nextSteps}</h2>
-            <p>{w.advice[status]}</p>
-            {item.checked && <p className="lab">{t.checked} {fmtDate(item.checked, lang)}</p>}
-            {field && <p className="record-share-note">{w.share}</p>}
-            {(item.domain || item.handles || !!item.officials?.length) && (
-              <details>
-                <summary>{w.contacts}</summary>
-                {item.domain && <a href={`https://${item.domain}`}>{item.domain} ↗</a>}
-                {item.handles && <Accounts name={name} handles={item.handles} />}
-                {item.officials?.map((official) => <Accounts key={official.name} name={official.name} handles={official} />)}
-              </details>
             )}
-          </section>
-          {stillOpen.length > 0 && (
-            <section className="record-options">
-              <h2 className="an">{w.alternatives}</h2>
-              <p>{w.verify}</p>
-              {stillOpen.map((o) => (
-                <div key={o.name}>
-                  {o.href ? <a href={`${lang === 'bn' ? '/bn' : ''}${o.href}`}>{o.name}</a> : <b>{o.name}</b>}
-                  {o.note && <p>{o.href ? statusLabel[lang].none : o.note}</p>}
-                </div>
-              ))}
+            {peerList.length > 1 && (
+              <section className="sect">
+                <h2 className="an">{w.peers}</h2>
+                <p className="record-peers">{w.peersLine(num(same, lang), num(peerList.length, lang), w.kinds[item.category], statusLabel[lang][item.state.status], peers.country?.[lang])}</p>
+                <Dots list={peerList} me={peers.index} lang={lang} size={18} />
+                <Link className="more-link under" to="/{-$lang}/$category" params={{ lang: langParam(lang), category: slugOf[item.category] }} search={{ country: peers.country ? item.country : undefined }} hash="list">{t.seeAll} →</Link>
+              </section>
+            )}
+            <section className="sect record-receipt">
+              <ReceiptForm lang={lang} entity={`${item.category}/${item.id}`} title={w.newer(name)} />
+              <a className="under" href={reply}>{t.reply} →</a>
             </section>
-          )}
-          <details className="record-share">
-            <summary>{lang === 'en' ? 'Share this entry' : 'শেয়ার করুন'}</summary>
-            <EntryShare item={item} lang={lang} onMore={() => setSharing(true)} />
-          </details>
-          <section className="record-receipt">
-            <ReceiptForm lang={lang} entity={`${item.category}/${item.id}`} title={w.newer(name)} />
-            <a href={reply}>{t.reply} →</a>
-          </section>
-        </aside>
+          </div>
+          <aside>
+            <section className="sect record-advice">
+              <h2 className="an">{t.nextSteps}</h2>
+              <p>{w.advice[status]}</p>
+              {item.checked && <p className="quietly">{t.checked} {fmtDate(item.checked, lang)}{conf.lastSource && ` · ${w.latest} ${fmtDate(conf.lastSource, lang)}`}</p>}
+              {(item.domain || item.handles || !!item.officials?.length) && (
+                <details open={reports.length === 0}>
+                  <summary>{w.contacts}</summary>
+                  {item.domain && <a href={`https://${item.domain}`}>{item.domain} ↗</a>}
+                  {item.handles && <Accounts name={name} handles={item.handles} />}
+                  {item.officials?.map((official) => <Accounts key={official.name} name={official.name} handles={official} />)}
+                </details>
+              )}
+            </section>
+            {stillOpen.length > 0 && (
+              <section className="sect record-options">
+                <h2 className="an">{w.alternatives}</h2>
+                {stillOpen.map((o) => (
+                  <div key={o.name}>
+                    {o.href ? <a className="under" href={`${lang === 'bn' ? '/bn' : ''}${o.href}`}>{o.name}</a> : <b>{o.name}</b>}
+                    {o.note && <p>{o.href ? statusLabel[lang].none : o.note}</p>}
+                  </div>
+                ))}
+                <p className="quietly">{w.verify}</p>
+              </section>
+            )}
+            <section className="sect record-share">
+              <h2 className="an">{t.shareTitle}</h2>
+              <EntryShare item={item} lang={lang} onMore={() => setSharing(true)} />
+              {field && <p className="quietly">{w.share}</p>}
+            </section>
+          </aside>
+        </div>
       </div>
       <div className="qs-space" />
       <QuickShare item={item} lang={lang} onMore={() => setSharing(true)} bar />

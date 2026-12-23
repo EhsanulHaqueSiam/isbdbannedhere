@@ -5,13 +5,13 @@ import { TODAY } from '../../data/today.ts'
 import { fields, filters, goals, pageSize, views, statuses, scopedItems, distribution, timeline, type Filters, type Goal, type ScopedItem, type Field } from '../../data/explorer.ts'
 import type { ExploreItem, HomePayload } from '../../data/payloads.ts'
 import { categories, rowsByCategory, type Category } from '../../data/rows.ts'
-import { months } from '../../data/derive.ts'
+import { isLimited, months } from '../../data/derive.ts'
 import { search } from '../../lib/search.ts'
 import '../../home.css'
 import { ReceiptForm } from '../../components/ReceiptForm.tsx'
 import { Bar, Waffle } from '../../components/Viz.tsx'
 import { WorldMap } from '../../components/WorldMap.tsx'
-import { Flag, Mark, StatusIcon } from '../../components/ui.tsx'
+import { Flag, Glyph, Mark } from '../../components/ui.tsx'
 import { Favicon } from '../../components/Post.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { useSend, useToast } from '../../components/ShareKit.tsx'
@@ -60,6 +60,7 @@ const words = {
     whereLimited: 'Countries with reported limits', trend: 'Places with limits at month end', byCountry: 'By country',
     loading: 'Loading records…', retry: 'Could not load records. Try again', limitedOf: 'Limited / tracked',
     summary: 'Each place counts once, by its strictest matching status.', historyNote: 'This month runs through today. Select a month for the reports behind it.',
+    undated: (n: string, y: string) => `${n} more are reported only as “${y}”, so they are left out.`,
     source: 'Source', watch: 'Check entry and transit reports before booking.', noChanges: 'No changes reported this month.',
     mapNote: 'The map marks countries with at least one matching restriction. Global services have no location.',
     passportOnly: 'Only the passport rules are listed for this destination.', days: 'days',
@@ -78,6 +79,7 @@ const words = {
     whereLimited: 'যেসব দেশে বাধার খবর আছে', trend: 'মাস শেষে বন্ধ বা সীমিত জায়গা', byCountry: 'দেশ অনুযায়ী',
     loading: 'তথ্য আসছে…', retry: 'তথ্য আসেনি। আবার চেষ্টা করুন', limitedOf: 'সীমিত / মোট',
     summary: 'প্রতি জায়গার প্রযোজ্য সবচেয়ে কঠোর অবস্থা একবার গণনা করা হয়েছে।', historyNote: 'চলতি মাসের হিসাব আজ পর্যন্ত। রিপোর্ট দেখতে মাস বাছুন।',
+    undated: (n: string, y: string) => `আরও ${n}টির রিপোর্টে শুধু “${y}” লেখা, তাই এখানে নেই।`,
     source: 'সূত্র', watch: 'বুকিংয়ের আগে প্রবেশ ও ট্রানজিটের রিপোর্ট দেখুন।', noChanges: 'এই মাসে পরিবর্তনের রিপোর্ট নেই।',
     mapNote: 'অন্তত একটি প্রযোজ্য বাধা আছে এমন দেশ চিহ্নিত। আন্তর্জাতিক সেবার নির্দিষ্ট দেশ নেই।',
     passportOnly: 'এই গন্তব্যের জন্য শুধু পাসপোর্টের নিয়ম জানা আছে।', days: 'দিন',
@@ -197,7 +199,7 @@ function Home() {
         {travel && <div className="ex-pass">
           {passport && <span><Flag code={passport.country}/> {countryName(passport.country)} · {w.labels[passport.access]}{passport.days != null && ' · ' + num(passport.days,lang) + ' ' + w.days}. {w.watch} <a href={data.passport.source.url} rel="noreferrer">{w.source} ↗</a>
             {advisory && <Link className="ex-advisory" to="/{-$lang}/$category/$id" params={{lang:langParam(lang), category:'tourism', id:advisory.id}}>
-              <StatusIcon status={advisory.status}/> {topic('tourism',lang)} · {statusLabel[lang][advisory.status]} →
+              <Glyph status={advisory.status}/> {topic('tourism',lang)} · {statusLabel[lang][advisory.status]} →
             </Link>}
           </span>}
           <Link to="/{-$lang}/$category" params={{ lang:langParam(lang), category:'tourism' }} hash="passport">{w.destination} · {num(data.passport.destinations.length,lang)} →</Link>
@@ -251,9 +253,13 @@ function ExploreBody({ data, lang, q, matches, index, query, change, passportOnl
   }).filter(c => c.total).sort((a,b) => b.limited-a.limited)
   const scope = focus ? fieldLabel(focus,lang) : q.goal ? w[q.goal] : q.cat ? topic(q.cat,lang) : ''
   const fmt = (n: number) => num(n,lang)
+  const mostPlaces = Math.max(1, ...data.hubs.map(h => h.places))
+  const hubRow = (h: HomePayload['hubs'][number]) => <Link key={h.code} to="/{-$lang}/in/$country" params={{lang:langParam(lang), country:h.slug}}>
+    <span><Flag code={h.code}/> {data.names[h.code]?.[lang]}</span><i style={{width: h.places / mostPlaces * 100 + '%'}}/><b>{num(h.places,lang)}</b>
+  </Link>
   const summary = <div className="ex-counts" role="group" aria-label={w.results}>
     {statuses.map(s => <button type="button" key={s} disabled={!counts[s] && q.status !== s} aria-pressed={q.status === s} onClick={() => choose(s)}>
-      <span><StatusIcon status={s} size={17}/>{statusLabel[lang][s]}</span><b className="an">{fmt(counts[s])}</b>
+      <span><Glyph status={s} size={15}/>{statusLabel[lang][s]}</span><b className="an">{fmt(counts[s])}</b>
     </button>)}
   </div>
   const narrow = Boolean(query.trim()) || total <= 5
@@ -297,13 +303,13 @@ function ExploreBody({ data, lang, q, matches, index, query, change, passportOnl
         {byActivity.length > 0 && <div className="ex-links">{categoriesShown.map(c =>
           <Link key={c.category} to="/{-$lang}/$category" params={{lang:langParam(lang),category:slugOf[c.category]}} search={{field:focus?.row, country:q.country}}>{topic(c.category,lang)} →</Link>
         )}</div>}
-        {!q.country && !q.goal && !q.cat && <details className="ex-hubs">
-          <summary>{w.byCountry} · {num(data.hubs.length,lang)}</summary>
-          <p className="ex-note">{lang === 'en' ? 'Places with reports, including reopenings.' : 'আবার খোলার খবরসহ যেসব জায়গার রিপোর্ট আছে।'}</p>
-          {data.hubs.map(h => <Link key={h.code} to="/{-$lang}/in/$country" params={{lang:langParam(lang), country:h.slug}}>
-            <Flag code={h.code}/><span>{data.names[h.code]?.[lang]}</span><b>{num(h.places,lang)}</b>
-          </Link>)}
-        </details>}
+        {!q.country && !q.goal && !q.cat && <div className="ex-hubs">
+          <div className="ex-line"><h2 className="an">{w.byCountry}</h2><span className="lab">{lang === 'en' ? 'Places reported' : 'রিপোর্ট আছে'}</span></div>
+          <div className="ranks">
+            {data.hubs.slice(0,8).map(hubRow)}
+            <details><summary>{w.more} · {num(data.hubs.length,lang)}</summary>{data.hubs.slice(8).map(hubRow)}</details>
+          </div>
+        </div>}
         {q.country && matches.some(i => i.sources) && <Link className="ex-country-link" to="/{-$lang}/in/$country" params={{lang:langParam(lang),country:countrySlug(q.country)}}><Flag code={q.country}/> {data.names[q.country]?.[lang]} →</Link>}
       </section>}
       <section id="every" aria-live="polite">
@@ -342,14 +348,14 @@ function ResultRow({ i, lang, expand, goal }: { i: Result; lang: Lang; expand: b
   return <div><Link className="ex-result" to="/{-$lang}/$category/$id" params={params} search={{field:i.field}}>
     <Mark domain={i.domain} country={i.country} title={display} size={28}/>
     <span><b>{display}</b><small>{topic(i.category,lang)}{i.field ? ' · ' + rowLabel[lang][i.field] : i.city && i.city !== i.name ? ' · ' + i.city : ''}</small></span>
-    <span className="ex-state"><StatusIcon status={i.status} size={16}/>{statusLabel[lang][i.status]}</span>
+    <span className="ex-state"><Glyph status={i.status}/>{statusLabel[lang][i.status]}</span>
   </Link>
     {expand && i.history && relevant.length > 1 && <div className="ex-detail">
       {relevant.map(row => {
         const status = i.history?.[row]?.at(-1) ?? 'none'
         return <Link key={row} to="/{-$lang}/$category/$id" params={params} search={{field:row}}>
           <span>{rowLabel[lang][row]}</span>
-          <span className="ex-state"><StatusIcon status={status} size={15}/>{statusLabel[lang][status]}</span>
+          <span className="ex-state"><Glyph status={status}/>{statusLabel[lang][status]}</span>
         </Link>
       })}
     </div>}
@@ -387,7 +393,7 @@ function MapView({list, data, lang, q, change}: {list: ScopedItem[]; data: HomeP
         <span><Flag code={code}/> {code ? names[code] : w.global}</span><Breakdown counts={counts} total={total} lang={lang}/>
       </button>)}
       <div className="ex-key">{statuses.filter(s => list.some(i => i.status === s)).map(s =>
-        <span key={s}><i className={s}/>{statusLabel[lang][s]}</span>)}</div>
+        <span key={s}><Glyph status={s} size={12}/>{statusLabel[lang][s]}</span>)}</div>
       {ranked.length > 6 && <button className="ex-more" onClick={() => setAll(!all)}>{all ? w.less : w.more + ' · ' + num(ranked.length,lang)}</button>}
     </section>
   </div>
@@ -397,7 +403,8 @@ function History({ list, lang, q, change }: {list: ScopedItem[];lang:Lang;q:Filt
   const w = words[lang]
   const dates = months(TODAY)
   const series = timeline(list,dates)
-  const max = Math.max(1,...series.map(d => d.limited))
+  const max = Math.max(1,...series.map(d => d.shut + d.restricted))
+  const undated = list.filter(i => i.dating === 'year' && isLimited(i.status)).length
   const selected = series.find(d => d.month === q.month) ?? series.at(-1)
   if (!selected) return null
   const actions = lang === 'en'
@@ -406,13 +413,13 @@ function History({ list, lang, q, change }: {list: ScopedItem[];lang:Lang;q:Filt
   return <section className="ex-history">
     <div className="ex-line"><h2 className="an">{w.trend}</h2><span className="lab">{fmtDate(dates[0],lang)} → {fmtDate(TODAY,lang)}</span></div>
     <div className="ex-hist">
-      {series.map(({month,limited}) => <button key={month} aria-pressed={selected.month === month} onClick={() => change({month})}
-        aria-label={fmtDate(month,lang) + ' · ' + num(limited,lang) + ' ' + w.limited}>
-        <span style={{height: limited / max * 80 + '%'}}><b>{num(limited,lang)}</b></span>
+      {series.map(({month,shut,restricted}) => <button key={month} aria-pressed={selected.month === month} onClick={() => change({month})}
+        aria-label={fmtDate(month,lang) + ' · ' + num(shut + restricted,lang) + ' ' + w.limited}>
+        <span style={{height: (shut + restricted) / max * 80 + '%'}}><b>{num(shut + restricted,lang)}</b><i className="restricted" style={{flexGrow:restricted}}/><i className="shut" style={{flexGrow:shut}}/></span>
         <small>{monthName(Number(month.slice(5)),lang)}</small>
       </button>)}
     </div>
-    <p className="ex-note">{w.historyNote}</p>
+    <p className="ex-note">{w.historyNote}{undated > 0 && ' ' + w.undated(num(undated,lang), num(Number(TODAY.slice(0,4)),lang))}</p>
     <div className="ex-events">
       <h3>{fmtDate(selected.month,lang)}</h3><span>{num(selected.bans,lang)} {w.new}</span><span>{num(selected.reopened,lang)} {w.reopened}</span>
     </div>
@@ -452,7 +459,7 @@ function StoryRow({ st, lang }: { st: Story; lang: Lang }) {
           <span className="an nm">{name}</span>
           <span className="sen">{says} <span className="lab"><Favicon url={st.url ?? ''} publisher={st.publisher ?? ''} /> {st.publisher}</span></span>
           {many && <span className="logos">{st.items.map((it) => <Mark key={it.href} domain={it.domain} country={it.country} size={24} title={it.name} />)}</span>}
-          <StatusIcon status={lead.status} />
+          <Glyph status={lead.status} size={22} />
         </div>
       </summary>
       <div className="lrow" style={{ borderTop: 0, paddingTop: 0 }}>

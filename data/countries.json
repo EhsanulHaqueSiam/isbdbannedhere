@@ -435,6 +435,38 @@
             "tier": "press"
           }
         ]
+      },
+      {
+        "date": "2026-10-02",
+        "action": "restricted",
+        "rows": [
+          "student"
+        ],
+        "summary": "Australia barred most new Subclass 500 student visa applicants from including spouses or dependent children, and banned adding family members later. While ASEAN and Pacific Island countries received exemptions alongside PhD and government-scholarship holders, Bangladeshi bachelor's and coursework master's students are not exempt.",
+        "summaryBn": "২ অক্টোবর ২০২৬ থেকে অস্ট্রেলিয়া বেশির ভাগ নতুন সাবক্লাস ৫০০ স্টুডেন্ট ভিসা আবেদনকারীর জন্য স্বামী/স্ত্রী বা সন্তান অন্তর্ভুক্ত করা এবং পরে পরিবার যোগ করা বন্ধ করেছে। পিএইচডি, সরকারি বৃত্তি এবং আসিয়ান ও প্রশান্ত মহাসাগরীয় দ্বীপদেশগুলো ছাড় পেলেও বাংলাদেশের স্নাতক ও কোর্সওয়ার্ক মাস্টার্স শিক্ষার্থীরা এর বাইরে।",
+        "sources": [
+          {
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590",
+            "publisher": "Department of Home Affairs (Australia)",
+            "title": "Changes to Student visa application rules (subclasses 500 & 590)",
+            "date": "2026-10-02",
+            "tier": "official"
+          },
+          {
+            "url": "https://thepienews.com/australias-student-visa-restrictions-take-effect-curbing-dependants-and-onshore-applications/",
+            "publisher": "The PIE News",
+            "title": "Australia's student visa restrictions take effect, curbing dependants and onshore applications",
+            "date": "2026-10-02",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.thedailystar.net/campus/news/australian-student-visa-rejections-hit-record-high-alarming-bangladeshi-applicants-4145701",
+            "publisher": "The Daily Star",
+            "title": "Australian student visa rejections hit record high, alarming Bangladeshi applicants",
+            "date": "2026-04-07",
+            "tier": "press"
+          }
+        ]
       }
     ]
   },
@@ -1120,7 +1152,7 @@
     ],
     "country": "GB",
     "events": [],
-    "checked": "2026-10-13"
+    "checked": "2026-12-23"
   },
   {
     "id": "canada",

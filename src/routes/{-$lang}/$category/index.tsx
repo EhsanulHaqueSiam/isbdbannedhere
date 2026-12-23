@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { getCategory } from '../../../data/api.ts'
 import type { Status } from '../../../data/derive.ts'
 import { Bar, Legend } from '../../../components/Viz.tsx'
+import { StudyBreakdown, TravelBreakdown } from '../../../components/AbroadViz.tsx'
 import { Mark, StatusIcon } from '../../../components/ui.tsx'
 import { categoryLabel, dict, fmtDate, phrase, statusLabel, type Lang } from '../../../lib/i18n.ts'
 import { num } from '../../../lib/captions.ts'
@@ -64,7 +65,9 @@ function Category() {
   const lang = useLang()
   const t = dict[lang]
   const [f, setF] = useState<Status | 'all'>('all')
-  const list = f === 'all' ? d.list : d.list.filter((i) => i.status === f)
+  const [countryFilter, setCountryFilter] = useState<string | null>(null)
+  const scoped = countryFilter ? d.list.filter((i) => i.country === countryFilter) : d.list
+  const list = f === 'all' ? scoped : scoped.filter((i) => i.status === f)
   const active = d.counts.reported - d.counts.reopened
   const counts = { shut: d.counts.shut, disputed: d.counts.disputed, restricted: d.counts.restricted, unclear: d.counts.unclear, reopened: d.counts.reopened, none: d.counts.total - d.counts.reported }
   return (
@@ -74,9 +77,11 @@ function Category() {
       <p className="sen big">{sentence[lang](d.category, d.counts)}</p>
       <div style={{ marginTop: 12 }}><Bar counts={counts} label={Object.entries(counts).map(([k, n]) => `${n} ${statusLabel[lang][k as Status]}`).join(', ')} /></div>
       <Legend items={(Object.keys(counts) as Status[]).filter((s) => counts[s]).map((s) => [s, `${num(counts[s], lang)} ${statusLabel[lang][s].toLowerCase()}`])} />
-      <div style={{ margin: '14px 0 4px', display: 'flex', flexWrap: 'wrap' }} role="toolbar">
+      {d.study && <StudyBreakdown data={d.study} lang={lang} selectedCountry={countryFilter} onSelectCountry={setCountryFilter} />}
+      {d.travel && <TravelBreakdown data={d.travel} lang={lang} />}
+      <div style={{ margin: '18px 0 4px', display: 'flex', flexWrap: 'wrap' }} role="toolbar">
         {filters.map((k) => {
-          const n = k === 'all' ? d.list.length : d.list.filter((i) => i.status === k).length
+          const n = k === 'all' ? scoped.length : scoped.filter((i) => i.status === k).length
           return n ? <button key={k} className={`chip${f === k ? ' on' : ''}`} aria-pressed={f === k} onClick={() => setF(k)}>{k === 'all' ? t.seeAll : statusLabel[lang][k]} {num(n, lang)}</button> : null
         })}
       </div>

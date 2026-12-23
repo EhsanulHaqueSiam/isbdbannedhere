@@ -5,6 +5,7 @@ import { TODAY } from '../../data/today.ts'
 import { SearchBox } from '../../components/Search.tsx'
 import { ReceiptForm } from '../../components/ReceiptForm.tsx'
 import { Bar, Legend, Ribbon, Waffle } from '../../components/Viz.tsx'
+import { AbroadBoard } from '../../components/AbroadViz.tsx'
 import { WorldMap } from '../../components/WorldMap.tsx'
 import { Flag, Mark, StatusIcon } from '../../components/ui.tsx'
 import { Favicon } from '../../components/Post.tsx'
@@ -55,6 +56,10 @@ export const Route = createFileRoute('/{-$lang}/')({
 const words = {
   en: {
     countries: 'countries shut out or restrict Bangladeshis.',
+    countriesStudy: 'countries shut out or restrict Bangladeshi students.',
+    countriesTravel: 'countries shut out or restrict Bangladeshi travellers.',
+    countriesWork: 'countries shut out or restrict Bangladeshi workers.',
+    lens: { all: 'All', study: 'Study', visit: 'Travel', work: 'Work' },
     tapMap: 'tap the map',
     mapAlt: (n: number) => `World map. The ${n} countries where Bangladeshis are banned or restricted are black; Bangladesh is white. Each is a link.`,
     closed: (n: number, of: number) => `${n} of ${of} places we track are closed to us.`,
@@ -71,6 +76,10 @@ const words = {
   },
   bn: {
     countries: 'দেশ বাংলাদেশিদের জন্য বন্ধ বা সীমিত।',
+    countriesStudy: 'দেশ বাংলাদেশি শিক্ষার্থীদের জন্য বন্ধ বা সীমিত।',
+    countriesTravel: 'দেশ বাংলাদেশি ভ্রমণকারীদের জন্য বন্ধ বা সীমিত।',
+    countriesWork: 'দেশ বাংলাদেশি কর্মীদের জন্য বন্ধ বা সীমিত।',
+    lens: { all: 'সব', study: 'পড়াশোনা', visit: 'ভ্রমণ', work: 'কাজ' },
     tapMap: 'মানচিত্রে ট্যাপ করুন',
     mapAlt: (n: number) => `বিশ্বের মানচিত্র। যে ${num(n, 'bn')}টি দেশে বাংলাদেশিরা নিষিদ্ধ বা সীমিত সেগুলো কালো; বাংলাদেশ সাদা। প্রতিটি একটি লিংক।`,
     closed: (n: number, of: number) => `আমরা যে ${num(of, 'bn')}টি জায়গা দেখি তার ${num(n, 'bn')}টি আমাদের জন্য বন্ধ।`,
@@ -90,6 +99,7 @@ const words = {
 type Story = Awaited<ReturnType<typeof getHome>>['stories'][number]
 const mixedBn = 'বন্ধ বা সীমিত।'
 const closedStatuses: Status[] = ['shut', 'disputed', 'restricted', 'unclear']
+type MapLens = 'all' | 'study' | 'visit' | 'work'
 
 function Home() {
   const d = Route.useLoaderData()
@@ -97,7 +107,10 @@ function Home() {
   const t = dict[lang]
   const w = words[lang]
   const L = langParam(lang)
+  const [lens, setLens] = useState<MapLens>('all')
   const names = Object.fromEntries(d.countries.map((c) => [c.code, c.name[lang]]))
+  const mapBanned = lens === 'all' ? d.countries.map((c) => c.code) : d.abroad.byPurpose[lens]
+  const heroLine = lens === 'study' ? w.countriesStudy : lens === 'visit' ? w.countriesTravel : lens === 'work' ? w.countriesWork : w.countries
   const closed = closedStatuses.reduce((n, s) => n + (d.tally[s] ?? 0), 0)
   const peak = d.trend.reduce((a, b) => (b.bans > a.bans ? b : a), d.trend[0]!)
   const first = d.trend[0]!, last = d.trend.at(-1)!
@@ -105,11 +118,18 @@ function Home() {
   return (
     <>
       <section className="hero-map">
-        <WorldMap banned={d.countries.map((c) => c.code)} names={names} lang={lang} title={w.mapAlt(d.countries.length)} viewBox="60 0 880 360" />
+        <WorldMap banned={mapBanned} names={names} lang={lang} title={w.mapAlt(mapBanned.length)} viewBox="60 0 880 360" />
         <div className="over">
-          <b className="an huge hb-stamp">{num(d.countries.length, lang)}</b>
-          <h1 className="an h1">{w.countries}</h1>
+          <b className="an huge hb-stamp">{num(mapBanned.length, lang)}</b>
+          <h1 className="an h1">{heroLine}</h1>
           <p className="lab">{t.asOf} {fmtDate(TODAY, lang)} · {num(d.totals.sources, lang)} {t.sourcesN} · {w.tapMap}</p>
+          <div className="seg" role="group" aria-label={w.tapMap} style={{ marginTop: 12 }}>
+            {(['all', 'study', 'visit', 'work'] as const).map((k) => (
+              <button key={k} type="button" aria-pressed={lens === k} onClick={() => setLens(k)}>
+                {w.lens[k]} {num(k === 'all' ? d.countries.length : d.abroad.byPurpose[k].length, lang)}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -131,6 +151,8 @@ function Home() {
           </div>
         </section>
       </div>
+
+      <AbroadBoard data={d.abroad} lang={lang} />
 
       <div className="dgrid">
         <section className="pad">

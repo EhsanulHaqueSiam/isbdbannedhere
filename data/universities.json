@@ -16,7 +16,7 @@
       "facebook": "londonmetuni",
       "instagram": "londonmetuni"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "photo": {
       "src": "/photos/london-met.jpg",
       "credit": "Justinc, CC BY-SA 2.0",
@@ -95,6 +95,22 @@
             "title": "UK Universities That Paused or Restricted Bangladeshi Applications (2025–26 List)",
             "date": "2026-10-03",
             "tier": "community"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-11",
+        "action": "restricted",
+        "rows": [],
+        "summary": "Deputy Vice-Chancellor Gary Davies confirmed London Met resumed recruiting in Bangladesh after strengthening compliance oversight under UKVI's 5% refusal threshold, though Bangladeshi applicants remain subject to mandatory compliance interviews and course or regional screening.",
+        "summaryBn": "ডেপুটি ভাইস-চ্যান্সেলর গ্যারি ডেভিস নিশ্চিত করেন, ইউকেভিআই-এর ৫% ভিসা প্রত্যাখ্যান সীমার অধীনে কমপ্লায়েন্স তদারকি জোরদার করার পর লন্ডন মেট বাংলাদেশে শিক্ষার্থী নিয়োগ আবার শুরু করেছে; তবে বাংলাদেশি আবেদনকারীদের এখনো বাধ্যতামূলক কমপ্লায়েন্স ইন্টারভিউ ও কোর্স বা অঞ্চলভিত্তিক যাচাই পার হতে হয়।",
+        "sources": [
+          {
+            "url": "https://thepienews.com/excusive-london-met-returns-to-bangladesh-warns-of-ukvi-fallout/",
+            "publisher": "The PIE News",
+            "title": "Exclusive: London Met returns to Bangladesh, warns of UKVI fallout",
+            "date": "2026-11-11",
+            "tier": "press"
           }
         ]
       }
@@ -241,7 +257,7 @@
       "facebook": "sunderlanduniversity",
       "instagram": "sunderlanduni"
     },
-    "checked": "2026-10-15",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2025-10",
@@ -334,6 +350,13 @@
             "publisher": "Prothom Alo",
             "title": "বাংলাদেশি শিক্ষার্থী ভর্তি সীমিত করছে যুক্তরাজ্যের বিভিন্ন বিশ্ববিদ্যালয়",
             "date": "2026-10-13",
+            "tier": "press"
+          },
+          {
+            "url": "https://bdnews24.com/bangladesh/oyjij60hes",
+            "publisher": "bdnews24.com",
+            "title": "Tougher UK visa rules push universities to drop students from Bangladesh, Pakistan, Nigeria",
+            "date": "2026-10-12",
             "tier": "press"
           }
         ]
@@ -2362,7 +2385,7 @@
       "facebook": "uochester",
       "instagram": "uochester"
     },
-    "checked": "2026-10-15",
+    "checked": "2026-12-23",
     "photo": {
       "src": "/photos/chester.jpg",
       "credit": "secretlondon123, CC BY-SA 2.0",
@@ -2410,6 +2433,13 @@
             "title": "বাংলাদেশি শিক্ষার্থী ভর্তি সীমিত করছে যুক্তরাজ্যের বিভিন্ন বিশ্ববিদ্যালয়",
             "date": "2026-10-13",
             "tier": "press"
+          },
+          {
+            "url": "https://lightningenrolment.com/articles/university-of-chester-pauses-pakistan-bangladesh-sri-lanka-ghana-2027",
+            "publisher": "Lightning Enrolment",
+            "title": "University of Chester pauses Pakistan, Bangladesh, Sri Lanka and Ghana for January and May 2027",
+            "date": "2026-11-13",
+            "tier": "community"
           }
         ]
       }
@@ -2821,7 +2851,25 @@
     "country": "GB",
     "city": "London",
     "domain": "bpp.com",
-    "events": []
+    "events": [
+      {
+        "date": "2025-12-05",
+        "action": "restricted",
+        "rows": [],
+        "summary": "Named in coverage of the Financial Times report among UK universities that restricted or suspended recruitment from Bangladesh and Pakistan to protect their sponsor licences under the Home Office's 5% visa refusal cap.",
+        "summaryBn": "হোম অফিসের ৫% ভিসা প্রত্যাখ্যান সীমার অধীনে স্পনসর লাইসেন্স রক্ষায় বাংলাদেশ ও পাকিস্তান থেকে শিক্ষার্থী নিয়োগ সীমিত বা স্থগিত করা যুক্তরাজ্যের বিশ্ববিদ্যালয়গুলোর মধ্যে ফিন্যান্সিয়াল টাইমস-এর প্রতিবেদনের সূত্রে বিপিপি ইউনিভার্সিটির নাম উঠে আসে।",
+        "sources": [
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/education/398027/several-uk-universities-restrict-recruitment-from",
+            "publisher": "Dhaka Tribune",
+            "title": "Several UK universities restrict recruitment from Bangladesh",
+            "date": "2025-12-05",
+            "tier": "press"
+          }
+        ]
+      }
+    ],
+    "checked": "2026-12-23"
   },
   {
     "id": "east-anglia",
@@ -3535,6 +3583,40 @@
             "title": "London's Bloomsbury Institute loses licence to sponsor international students",
             "date": "2026-08-06",
             "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bournemouth",
+    "category": "university",
+    "name": "Bournemouth University",
+    "nameBn": "বোর্নমাউথ ইউনিভার্সিটি",
+    "aliases": [
+      "BU",
+      "Bournemouth",
+      "বোর্নমাউথ"
+    ],
+    "country": "GB",
+    "city": "Poole",
+    "domain": "bournemouth.ac.uk",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026",
+        "action": "paused",
+        "rows": [],
+        "until": "2027-01",
+        "summary": "Paused student recruitment from Bangladesh for the January 2027 intake following a review of international recruitment arrangements to meet its UKVI student visa sponsor compliance responsibilities.",
+        "summaryBn": "ইউকেভিআই স্টুডেন্ট ভিসা স্পনসর কমপ্লায়েন্সের দায়িত্ব পূরণে আন্তর্জাতিক ভর্তি ব্যবস্থা পর্যালোচনার পর ২০২৭ সালের জানুয়ারি ইনটেকের জন্য বাংলাদেশ থেকে শিক্ষার্থী ভর্তি স্থগিত করেছে।",
+        "sources": [
+          {
+            "url": "https://www.bournemouth.ac.uk/study/international/bu-your-country/welcoming-students-bangladesh",
+            "publisher": "Bournemouth University",
+            "title": "Welcoming students from Bangladesh",
+            "date": "2026",
+            "tier": "official"
           }
         ]
       }

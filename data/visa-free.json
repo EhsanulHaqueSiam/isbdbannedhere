@@ -2,7 +2,7 @@
   "source": {
     "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Bangladeshi_citizens",
     "title": "Visa requirements for Bangladeshi citizens",
-    "retrieved": "2026-10-13",
+    "retrieved": "2026-12-23",
     "license": "CC BY-SA 4.0"
   },
   "destinations": [
@@ -318,6 +318,13 @@
       "country": "GA",
       "name": "Gabon",
       "nameBn": "গ্যাবন",
+      "access": "evisa",
+      "days": null
+    },
+    {
+      "country": "GH",
+      "name": "Ghana",
+      "nameBn": "ঘানা",
       "access": "evisa",
       "days": null
     },

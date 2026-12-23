@@ -841,13 +841,71 @@
       "কুয়ালালামপুর"
     ],
     "country": "MY",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "photo": {
       "src": "/photos/my.jpg",
       "credit": "Putrajaya · JaseMan, CC BY 2.0",
       "url": "https://commons.wikimedia.org/wiki/File:Perdana_Putra_building_2005.jpg"
     },
-    "events": []
+    "events": [
+      {
+        "date": "2026-09-01",
+        "action": "restricted",
+        "rows": [
+          "entry"
+        ],
+        "summary": "Malaysia restricted Multiple-Entry Visas (MEV) to 31 eligible nationalities including Bangladesh and only four travel purposes: business, medical treatment, fly-and-cruise, and wedding tourism. Ordinary Bangladeshi tourists and social visitors no longer qualify for multiple-entry visas and must apply for single-entry visas.",
+        "summaryBn": "১ সেপ্টেম্বর ২০২৬ থেকে মালয়েশিয়া বাংলাদেশসহ ৩১টি দেশের জন্য মাল্টিপল-এন্ট্রি ভিসা (MEV) শুধু ব্যবসা, চিকিৎসা, ফ্লাই-অ্যান্ড-ক্রুজ এবং ওয়েডিং ট্যুরিজম—এই চারটি উদ্দেশ্যে সীমাবদ্ধ করেছে। সাধারণ বাংলাদেশি পর্যটক ও ভিজিট ভিসার আবেদনকারীরা এখন শুধু সিঙ্গেল-এন্ট্রি ভিসার জন্য আবেদন করতে পারবেন।",
+        "sources": [
+          {
+            "url": "https://visasnews.com/en/malaysia-limits-multiple-entry-visa-to-31-nationalities-and-four-travel-purposes/",
+            "publisher": "VisasNews",
+            "title": "Malaysia limits multiple-entry visa to 31 nationalities and four travel purposes",
+            "date": "2026-09-04",
+            "tier": "press"
+          },
+          {
+            "url": "https://bdnews24.com/world/south-east-asia/335cbe809664",
+            "publisher": "bdnews24.com",
+            "title": "Malaysia limits multiple-entry visas to 31 countries",
+            "date": "2026-09-04",
+            "tier": "press"
+          },
+          {
+            "url": "https://rtvonline.com/english/international/276361",
+            "publisher": "RTV Online",
+            "title": "Malaysia Limits Multiple-Entry Visa Facilities for 31 Countries Including Bangladesh",
+            "date": "2026-09-04",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "action": "restricted",
+        "rows": [
+          "entry"
+        ],
+        "summary": "Malaysia's Immigration Department reported that 27,504 Bangladeshis were issued Not-to-Land (NTL) notices and turned back at Malaysian airports and border checkpoints between January 2024 and October 2026—the second-highest nationality worldwide—amid tightened arrival screening.",
+        "summaryBn": "মালয়েশিয়ার অভিবাসন বিভাগ জানিয়েছে, ২০২৪ সালের জানুয়ারি থেকে ২০২৬ সালের অক্টোবর পর্যন্ত কঠোর বিমানবন্দর যাচাইয়ের মধ্যে ২৭,৫০৪ জন বাংলাদেশিকে নট-টু-ল্যান্ড (NTL) নোটিশ দিয়ে ফেরত পাঠানো হয়েছে, যা বিশ্বে দ্বিতীয় সর্বোচ্চ।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/bangladesh/bangladeshis-second-among-foreigners-denied-entry-malaysia-27504-notices-1612101",
+            "publisher": "The Business Standard",
+            "title": "Bangladeshis second among foreigners denied entry to Malaysia, with 27,504 notices",
+            "date": "2026-11-24",
+            "tier": "press"
+          },
+          {
+            "url": "https://en.bonikbarta.com/bangladesh/nHIwJvdQpmEo7jeO",
+            "publisher": "Bonik Barta",
+            "title": "Malaysia turns back 27,504 Bangladeshis from airports in three years",
+            "date": "2026-11-24",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "egypt",

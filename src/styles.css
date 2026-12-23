@@ -496,3 +496,59 @@ label.btn:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
   .bignums { grid-template-columns: repeat(6, 1fr); }
   .bigstrip i { height: 56px; }
 }
+
+/* == Abroad Study & Travel visualizations (AbroadViz.tsx) == */
+.ab-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ab-cards > .ab-card + .ab-card { margin-top: 14px; }
+.ab-card { padding: 16px; }
+.ab-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ab-top > .ic { font-size: 32px; }
+.ab-big { font-size: clamp(44px, 11vw, 62px); line-height: 0.92; margin-top: 4px; display: flex; align-items: baseline; gap: 10px; }
+.ab-sub { font-size: 20px; color: var(--c2); }
+.ab-lvls { display: grid; gap: 8px; margin-top: 8px; }
+.ab-lvl { display: grid; grid-template-columns: 92px minmax(0, 1fr) 28px; align-items: center; gap: 8px; }
+.ab-lvl .bar { height: 10px; }
+.ab-lvl b { font-size: 16px; text-align: right; }
+.ab-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--ch); }
+.ab-ppbar { display: flex; gap: 2px; height: 10px; margin-top: 6px; width: 100%; }
+.ab-ppbar i { display: block; height: 100%; }
+.ab-ppbar .vf { background: var(--co); }
+.ab-ppbar .voa { background: var(--cr); }
+.ab-ppbar .ev { background: var(--cd); }
+.ab-mat-wrap { padding: 14px 16px; }
+.ab-mat-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ch); }
+.ab-mat-cols { display: none; }
+.ab-mat { display: grid; }
+.ab-mrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 9px 0; border-bottom: 1px solid var(--ch); }
+.ab-mrow:last-child { border-bottom: 0; }
+.ab-cname { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; padding: 4px 6px; margin: -4px -6px; }
+.ab-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.ab-pill { display: inline-flex; align-items: center; gap: 5px; font: 700 11.5px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.03em; text-transform: uppercase; padding: 6px 8px; box-shadow: inset 0 0 0 1.5px var(--ch); color: var(--pon); transition: background-color 0.15s; }
+:lang(bn) .ab-pill { font-family: 'Noto Sans Bengali', system-ui, sans-serif; font-size: 12.5px; letter-spacing: 0; }
+.ab-pill:hover, .ab-pill:focus-visible { background: rgba(128, 128, 128, 0.14); }
+.ab-pill .ic { font-size: 14px; }
+.ab-pill.s-shut, .ab-pill.s-disputed { box-shadow: inset 0 0 0 1.5px var(--cx); }
+.ab-pill.s-restricted { box-shadow: inset 0 0 0 1.5px var(--cr); }
+.ab-pill.s-reopened { box-shadow: inset 0 0 0 1.5px var(--co); }
+.ab-pill.s-none { color: var(--c2); opacity: 0.85; }
+.ab-cchart { display: grid; gap: 6px; }
+.ab-crow { display: grid; grid-template-columns: 126px minmax(0, 1fr) 28px; align-items: center; gap: 8px; width: 100%; padding: 6px 6px; margin: 0 -6px; text-align: left; cursor: pointer; transition: background-color 0.15s; }
+.ab-crow:hover, .ab-crow:focus-visible { background: rgba(128, 128, 128, 0.12); }
+.ab-crow.on { background: var(--btn); color: var(--btnon); }
+.ab-crow.on .bar { --cx: #fff; --cr: #ffc24a; --co: #9dffb8; --cd: rgba(255, 255, 255, 0.3); }
+.ab-clab { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-cbar-wrap { display: block; width: 100%; }
+.ab-cbar-wrap .bar { height: 10px; }
+.ab-crow b { font-size: 16px; text-align: right; }
+.ab-vf-groups { margin-top: 8px; }
+.ab-vf-det summary { font-size: 14px; }
+.ab-vf-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 6px; }
+.ab-vf-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; padding: 4px 7px; box-shadow: inset 0 0 0 1px var(--ch); }
+.ab-vf-item small { font: 700 10.5px/1 ui-monospace, Menlo, monospace; color: var(--c2); }
+.ab-vf-item.warn { box-shadow: inset 0 0 0 1.5px var(--cr); }
+.ab-vf-item .ic { font-size: 13px; }
+@media (min-width: 1024px) {
+  .ab-cards > .ab-card + .ab-card { margin-top: 0; }
+  .ab-mat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
+  .ab-mat-cols { display: flex; gap: 48px; padding-right: 12px; }
+}

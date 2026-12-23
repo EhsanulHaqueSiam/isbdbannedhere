@@ -1019,7 +1019,7 @@
       "facebook": "BuckinghamshireNewUniversity",
       "instagram": "bnuni_"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "photo": {
       "src": "/photos/bucks-new.jpg",
       "credit": "Mertbiol, CC0",
@@ -1062,6 +1062,29 @@
             "publisher": "Shiksha Sangbad",
             "title": "বাংলাদেশি শিক্ষার্থীদের যুক্তরাজ্যের ৩৮ বিশ্ববিদ্যালয়ে ভর্তিতে বিধিনিষেধ, তালিকা দেখুন",
             "date": "2026-09-29",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "action": "paused",
+        "rows": [],
+        "summary": "On 3 December 2026 the UK Home Office revoked Buckinghamshire New University's student sponsor licence over compliance failures (course completion fell to 73%, below the 85% threshold), barring it from sponsoring any new international students including Bangladeshis.",
+        "summaryBn": "২০২৬ সালের ৩ ডিসেম্বর যুক্তরাজ্যের হোম অফিস কমপ্লায়েন্স ঘাটতির কারণে বাকিংহামশায়ার নিউ ইউনিভার্সিটির স্টুডেন্ট স্পনসর লাইসেন্স বাতিল করেছে, ফলে বাংলাদেশিসহ কোনো নতুন আন্তর্জাতিক শিক্ষার্থী স্পনসর করতে পারবে না।",
+        "sources": [
+          {
+            "url": "https://www.gov.uk/government/news/buckinghamshire-new-universitys-student-sponsor-licence-revoked",
+            "publisher": "UK Home Office (GOV.UK)",
+            "title": "Buckinghamshire New University's student sponsor licence revoked",
+            "date": "2026-12-03",
+            "tier": "official"
+          },
+          {
+            "url": "https://www.business-standard.com/immigration/uk-revokes-bnu-s-licence-1-300-international-students-face-uncertainty-126121000238_1.html",
+            "publisher": "Business Standard",
+            "title": "UK revokes BNU's licence: 1,300 international students face uncertainty",
+            "date": "2026-12-10",
             "tier": "press"
           }
         ]
@@ -3472,6 +3495,46 @@
             "date": "2026",
             "tier": "official",
             "quote": "Due to high volumes of applications from Bangladesh, an earlier deadline of Friday 9 October 2026, 23:59 BST has been applied for the January 2027 intake."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bloomsbury-institute",
+    "category": "university",
+    "name": "Bloomsbury Institute",
+    "nameBn": "ব্লুমসবারি ইনস্টিটিউট",
+    "aliases": [
+      "Bloomsbury",
+      "BIL",
+      "ব্লুমসবারি"
+    ],
+    "country": "GB",
+    "city": "London",
+    "domain": "bil.ac.uk",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-08-05",
+        "action": "paused",
+        "rows": [],
+        "summary": "On 5 August 2026 the UK Home Office revoked Bloomsbury Institute's student sponsor licence after it failed its Basic Compliance Assessment, removing it from the sponsor register so it can no longer sponsor new international students including Bangladeshis.",
+        "summaryBn": "২০২৬ সালের ৫ আগস্ট যুক্তরাজ্যের হোম অফিস বেসিক কমপ্লায়েন্স মূল্যায়নে ব্যর্থ হওয়ায় ব্লুমসবারি ইনস্টিটিউটের স্টুডেন্ট স্পনসর লাইসেন্স বাতিল করেছে, ফলে বাংলাদেশিসহ কোনো নতুন আন্তর্জাতিক শিক্ষার্থী ভর্তি করতে পারবে না।",
+        "sources": [
+          {
+            "url": "https://www.gov.uk/government/news/bloomsbury-institutes-student-sponsor-licence-revoked",
+            "publisher": "UK Home Office (GOV.UK)",
+            "title": "Bloomsbury Institute's student sponsor licence revoked",
+            "date": "2026-08-05",
+            "tier": "official"
+          },
+          {
+            "url": "https://thepienews.com/londons-bloomsbury-institute-loses-licence-to-sponsor-international-students/",
+            "publisher": "The PIE News",
+            "title": "London's Bloomsbury Institute loses licence to sponsor international students",
+            "date": "2026-08-06",
+            "tier": "press"
           }
         ]
       }

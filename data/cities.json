@@ -1212,5 +1212,831 @@
     "country": "TH",
     "city": "Bangkok",
     "events": []
+  },
+  {
+    "id": "benghazi",
+    "category": "city",
+    "name": "Benghazi",
+    "nameBn": "বেনগাজি",
+    "aliases": [
+      "বেনগাজি",
+      "Libya"
+    ],
+    "country": "LY",
+    "city": "Benghazi",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-12-03",
+        "action": "paused",
+        "rows": [
+          "visit",
+          "work"
+        ],
+        "summary": "Libya's eastern, Benghazi-based government issued Decree No. 183 of 2026 banning entry of Bangladeshi nationals through all air, sea and land ports under its control.",
+        "summaryBn": "লিবিয়ার বেনগাজি-ভিত্তিক পূর্বাঞ্চলীয় সরকার ২০২৬ সালের ১৮৩ নম্বর ডিক্রি জারি করে তাদের নিয়ন্ত্রিত সব বন্দরে বাংলাদেশিদের প্রবেশ নিষিদ্ধ করেছে।",
+        "sources": [
+          {
+            "url": "https://www.thedailystar.net/news/world/news/libyas-eastern-based-government-bans-entry-bangladeshi-nationals-thursday-3rd-december-2026-2100-4339586",
+            "publisher": "The Daily Star",
+            "title": "Libya's eastern-based government bans entry of Bangladeshi nationals",
+            "date": "2026-12-03",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.tbsnews.net/bangladesh/libyas-eastern-based-govt-bans-entry-bangladeshi-nationals-1622731",
+            "publisher": "The Business Standard",
+            "title": "Libya's eastern-based govt bans entry of Bangladeshi nationals",
+            "date": "2026-12-03",
+            "tier": "press"
+          },
+          {
+            "url": "https://libyaupdate.com/libyan-government-decides-to-ban-entry-of-bangladeshi-nationals-into-the-country/",
+            "publisher": "Libya Update News",
+            "title": "Libyan government decides to ban entry of Bangladeshi nationals into the country",
+            "date": "2026-12-04",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muscat",
+    "category": "city",
+    "name": "Muscat",
+    "nameBn": "মাস্কাট",
+    "aliases": [
+      "মাস্কাট",
+      "Oman"
+    ],
+    "country": "OM",
+    "city": "Muscat",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2023-10-31",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Royal Oman Police suspended the issuance of all types of new visas for Bangladeshi citizens until further notice.",
+        "summaryBn": "রয়্যাল ওমান পুলিশ পরবর্তী নির্দেশ না দেওয়া পর্যন্ত বাংলাদেশি নাগরিকদের সব ধরনের নতুন ভিসা দেওয়া স্থগিত করে।",
+        "sources": [
+          {
+            "url": "https://timesofoman.com/article/137928-oman-suspends-issuance-of-new-visas-for-bangladeshi-citizens",
+            "publisher": "Times of Oman",
+            "title": "Oman suspends issuance of new visas for Bangladeshi citizens",
+            "date": "2023-10-31",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2024-06-12",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Oman reopened 10 visa categories for Bangladeshis, including engineers, doctors, nurses, teachers, accountants, investors and family visas, but general work visas stayed closed.",
+        "summaryBn": "ওমান প্রকৌশলী, চিকিৎসক, নার্স, শিক্ষক, হিসাবরক্ষক, বিনিয়োগকারী ও পারিবারিক ভিসাসহ ১০টি ক্যাটাগরি বাংলাদেশিদের জন্য খুলে দেয়, তবে সাধারণ কাজের ভিসা বন্ধ থাকে।",
+        "sources": [
+          {
+            "url": "https://en.prothomalo.com/bangladesh/t2vu49hgpe",
+            "publisher": "Prothom Alo",
+            "title": "Oman lifts visa restrictions for Bangladeshis in 10 categories",
+            "date": "2024-06-12",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-08-06",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Oman opened a quota of 5,000 Bangladeshi farm workers for registered agricultural association members. Oman's labour minister had said in January 2026 that new visas for unskilled and semi-skilled workers had been suspended since 2023.",
+        "summaryBn": "ওমান নিবন্ধিত কৃষি সমিতির সদস্যদের জন্য ৫,০০০ বাংলাদেশি কৃষিশ্রমিকের কোটা খুলেছে। ২০২৬ সালের জানুয়ারিতে ওমানের শ্রমমন্ত্রী বলেছিলেন, অদক্ষ ও আধা-দক্ষ কর্মীদের নতুন ভিসা ২০২৩ সাল থেকে বন্ধ।",
+        "sources": [
+          {
+            "url": "https://www.omanobserver.om/article/1194065/oman/rop/oman-opens-applications-for-bangladeshi-farm-worker-visas",
+            "publisher": "Oman Observer",
+            "title": "Oman opens applications for Bangladeshi farm worker visas",
+            "date": "2026-08-06",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/401939/asif-nazrul-oman-to-reopen-work-visas-for",
+            "publisher": "Dhaka Tribune",
+            "title": "Asif Nazrul: Oman to reopen work visas for Bangladesh soon",
+            "date": "2026-01-27",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-09-15",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Bangladesh's state minister for foreign affairs said Oman planned to recruit 10,000 Bangladeshi workers, 5,000 in agriculture and 5,000 in fisheries.",
+        "summaryBn": "পররাষ্ট্র প্রতিমন্ত্রী জানান, ওমান ১০,০০০ বাংলাদেশি কর্মী নেওয়ার পরিকল্পনা করছে: কৃষিতে ৫,০০০ ও মৎস্য খাতে ৫,০০০।",
+        "sources": [
+          {
+            "url": "https://gulfnews.com/world/gulf/oman/oman-to-recruit-10000-workers-from-bangladesh-1.500675947",
+            "publisher": "Gulf News",
+            "title": "Oman to recruit 10,000 workers from Bangladesh",
+            "date": "2026-09-15",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2023-10-31",
+        "action": "paused",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Royal Oman Police suspended the issuance of all types of new visas for Bangladeshi citizens until further notice.",
+        "summaryBn": "রয়্যাল ওমান পুলিশ পরবর্তী নির্দেশ না দেওয়া পর্যন্ত বাংলাদেশি নাগরিকদের সব ধরনের নতুন ভিসা দেওয়া স্থগিত করে।",
+        "sources": [
+          {
+            "url": "https://timesofoman.com/article/137928-oman-suspends-issuance-of-new-visas-for-bangladeshi-citizens",
+            "publisher": "Times of Oman",
+            "title": "Oman suspends issuance of new visas for Bangladeshi citizens",
+            "date": "2023-10-31",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2024-06-12",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Oman reopened 10 visa categories for Bangladeshis, including visit visas for Bangladeshis living in Gulf countries and visas for high-income tourists. Other visas stayed closed.",
+        "summaryBn": "ওমান বাংলাদেশিদের জন্য ১০টি ক্যাটাগরির ভিসা আবার চালু করে, যার মধ্যে উপসাগরীয় দেশে থাকা বাংলাদেশিদের ভিজিট ভিসা ও উচ্চ আয়ের পর্যটকদের ভিসা আছে। অন্য ভিসা বন্ধ থাকে।",
+        "sources": [
+          {
+            "url": "https://en.prothomalo.com/bangladesh/t2vu49hgpe",
+            "publisher": "Prothom Alo",
+            "title": "Oman lifts visa restrictions for Bangladeshis in 10 categories",
+            "date": "2024-06-12",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manama",
+    "category": "city",
+    "name": "Manama",
+    "nameBn": "মানামা",
+    "aliases": [
+      "মানামা",
+      "Bahrain"
+    ],
+    "country": "BH",
+    "city": "Manama",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2018",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Bahrain has effectively suspended new labour visas for Bangladeshi workers since 2018, and the freeze was still in place in July 2026.",
+        "summaryBn": "২০১৮ সাল থেকে বাহরাইন কার্যত বাংলাদেশি কর্মীদের নতুন শ্রমিক ভিসা বন্ধ রেখেছে; ২০২৬ সালের জুলাইয়েও তা চালু হয়নি।",
+        "sources": [
+          {
+            "url": "https://bdnews24.com/diaspora/3ca10a60819f",
+            "publisher": "bdnews24.com",
+            "title": "8 years on, Bahrain visa freeze pushes expats to seek PM's help",
+            "date": "2026-07-25",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.thedailystar.net/news/bangladesh/news/labour-migration-hits-wall-several-key-markets-shut-4138856",
+            "publisher": "The Daily Star",
+            "title": "Labour migration hits a wall with several key markets shut",
+            "date": "2026-03-30",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-07-25",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Bangladeshi expatriates in Bahrain reported that visit and family visas for Bangladeshis remain restricted, alongside a freeze on new labour visas since 2018.",
+        "summaryBn": "বাহরাইনে থাকা বাংলাদেশি প্রবাসীরা জানান, ২০১৮ সাল থেকে নতুন শ্রমিক ভিসা বন্ধের পাশাপাশি বাংলাদেশিদের ভিজিট ও পারিবারিক ভিসাও সীমিত।",
+        "sources": [
+          {
+            "url": "https://bdnews24.com/diaspora/3ca10a60819f",
+            "publisher": "bdnews24.com",
+            "title": "8 years on, Bahrain visa freeze pushes expats to seek PM's help",
+            "date": "2026-07-25",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "riyadh",
+    "category": "city",
+    "name": "Riyadh",
+    "nameBn": "রিয়াদ",
+    "aliases": [
+      "রিয়াদ",
+      "Saudi Arabia"
+    ],
+    "country": "SA",
+    "city": "Riyadh",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2025-05",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "until": "2025-06",
+        "summary": "Saudi Arabia temporarily suspended block work visas for Bangladesh and 13 other countries during the Hajj season.",
+        "summaryBn": "হজ মৌসুমে সৌদি আরব বাংলাদেশসহ ১৪টি দেশের ব্লক ওয়ার্ক ভিসা সাময়িকভাবে স্থগিত করে।",
+        "sources": [
+          {
+            "url": "https://en.ittefaq.com.bd/12131/saudi-visa-suspended-for-14-countries-including",
+            "publisher": "The Daily Ittefaq",
+            "title": "Saudi visa suspended for 14 countries including Bangladesh",
+            "date": "2025-05-31",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2025-06-12",
+        "action": "reopened",
+        "rows": [
+          "work"
+        ],
+        "summary": "Block work visa quotas for the 14 countries, including Bangladesh, were reinstated.",
+        "summaryBn": "বাংলাদেশসহ ১৪টি দেশের ব্লক ওয়ার্ক ভিসার কোটা আবার চালু হয়।",
+        "sources": [
+          {
+            "url": "https://www.visaverge.com/news/saudi-visa-update-sparks-panic-among-nationals-from-algeria-bangladesh-india/",
+            "publisher": "VisaVerge",
+            "title": "Saudi Visa Update Sparks Panic Among Nationals from Algeria, Bangladesh, India",
+            "date": "2025-07-02",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-02",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Saudi Arabia tightened scrutiny of employment visas after complaints that workers were not getting the jobs they were promised, and thousands of Bangladeshi applications were rejected in February 2026. Bangladesh's expatriates' welfare minister confirmed the new controls.",
+        "summaryBn": "প্রতিশ্রুত কাজ না পাওয়ার অভিযোগের পর সৌদি আরব কর্মসংস্থান ভিসা যাচাই কড়া করে এবং ২০২৬ সালের ফেব্রুয়ারিতে বাংলাদেশিদের হাজারো আবেদন বাতিল হয়। প্রবাসীকল্যাণমন্ত্রী নতুন নিয়ন্ত্রণের কথা নিশ্চিত করেন।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/bangladesh/migration/saudi-visa-curbs-cut-bangladeshi-jobs-war-adds-worries-1379081",
+            "publisher": "The Business Standard",
+            "title": "Saudi visa curbs cut Bangladeshi jobs, war adds worries",
+            "date": "2026-03-07",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2025-02-01",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Saudi Arabia limited Bangladeshis and nationals of 13 other countries to single-entry visas for tourism, business and family visits, suspending one-year multiple-entry visas.",
+        "summaryBn": "সৌদি আরব বাংলাদেশসহ ১৪টি দেশের নাগরিকদের পর্যটন, ব্যবসা ও পারিবারিক ভ্রমণে শুধু একবার প্রবেশের ভিসা দিচ্ছে; এক বছরের মাল্টিপল এন্ট্রি ভিসা স্থগিত।",
+        "sources": [
+          {
+            "url": "https://www.gdnonline.com/Details/1343940",
+            "publisher": "Gulf Daily News",
+            "title": "Saudi Arabia limits visas for 14 nations",
+            "date": "2025-02-05",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2025-04",
+        "action": "paused",
+        "rows": [
+          "visit"
+        ],
+        "until": "2025-06",
+        "summary": "Ahead of Hajj, Saudi Arabia stopped issuing business, tourism, family visit and Umrah visas to Bangladeshis and nationals of other listed countries until the end of the season.",
+        "summaryBn": "হজের আগে সৌদি আরব বাংলাদেশসহ তালিকাভুক্ত কয়েকটি দেশের নাগরিকদের ব্যবসা, পর্যটন, পারিবারিক ভ্রমণ ও উমরাহ ভিসা মৌসুম শেষ হওয়া পর্যন্ত বন্ধ রাখে।",
+        "sources": [
+          {
+            "url": "https://en.ittefaq.com.bd/11367/temporary-visa-ban-slapped-on-13-nations",
+            "publisher": "The Daily Ittefaq",
+            "title": "Temporary visa ban slapped on 13 nations, including Bangladesh",
+            "date": "2025-04-06",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.fragomen.com/insights/saudi-arabia-visit-visa-entry-and-exit-restrictions-for-select-nationals.html",
+            "publisher": "Fragomen",
+            "title": "Saudi Arabia: Visit Visa Entry and Exit Restrictions for Select Nationals",
+            "date": "2025-07-01",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2025-06-30",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Visit visas for business, tourism and family visits resumed for the 14 listed countries, but only as single-entry visas.",
+        "summaryBn": "তালিকাভুক্ত ১৪টি দেশের জন্য ব্যবসা, পর্যটন ও পারিবারিক ভ্রমণ ভিসা আবার চালু হয়েছে, তবে শুধু একবার প্রবেশের ভিসা হিসেবে।",
+        "sources": [
+          {
+            "url": "https://www.fragomen.com/insights/saudi-arabia-visit-visa-entry-and-exit-restrictions-for-select-nationals.html",
+            "publisher": "Fragomen",
+            "title": "Saudi Arabia: Visit Visa Entry and Exit Restrictions for Select Nationals",
+            "date": "2025-07-01",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-07-10",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Saudi Arabia put Bangladesh in the first phase of its new Visa Package, which issues a single-entry tourist e-visa within 48 hours, but only when bought from an accredited agency together with return flights and a licensed hotel of at least four stars, from SR4,000 per adult.",
+        "summaryBn": "সৌদি আরব তাদের নতুন ভিসা প্যাকেজের প্রথম ধাপে বাংলাদেশকে রেখেছে। এতে ৪৮ ঘণ্টার মধ্যে এক-প্রবেশের পর্যটন ই-ভিসা মেলে, তবে কেবল অনুমোদিত এজেন্সি থেকে ফিরতি টিকিট ও অন্তত চার তারকা লাইসেন্সপ্রাপ্ত হোটেলসহ প্যাকেজ কিনলে; জনপ্রতি খরচ শুরু ৪,০০০ সৌদি রিয়াল থেকে।",
+        "sources": [
+          {
+            "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-names-first-7-countries-eligible-for-new-visa-programme-1.500603590",
+            "publisher": "Gulf News",
+            "title": "Saudi Arabia names first 7 countries eligible for new visa programme",
+            "date": "2026-07-10",
+            "tier": "press"
+          },
+          {
+            "url": "https://en.ittefaq.com.bd/17306/bangladesh-included-in-new-saudi-visa-program",
+            "publisher": "The Daily Ittefaq",
+            "title": "Bangladesh included in new Saudi visa program",
+            "date": "2026-07-11",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kuwait-city",
+    "category": "city",
+    "name": "Kuwait City",
+    "nameBn": "কুয়েত সিটি",
+    "aliases": [
+      "কুয়েত সিটি",
+      "Kuwait"
+    ],
+    "country": "KW",
+    "city": "Kuwait City",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-06",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Kuwait's Interior Ministry limited new domestic-worker (Article 20) recruitment to 10 approved countries in June 2026, and Bangladesh is not on the list. The Bangladesh embassy in Kuwait says it cannot attest female domestic-worker visas until the two governments sign an MoU and has urged women not to go. Other work visas and renewals for workers already in Kuwait are unaffected.",
+        "summaryBn": "কুয়েতের স্বরাষ্ট্র মন্ত্রণালয় ২০২৬ সালের জুনে নতুন গৃহকর্মী (আর্টিকেল ২০) নিয়োগ ১০টি অনুমোদিত দেশে সীমিত করেছে, তালিকায় বাংলাদেশ নেই। কুয়েতে বাংলাদেশ দূতাবাস বলছে, দুই সরকারের সমঝোতা স্মারক সই না হওয়া পর্যন্ত নারী গৃহকর্মী ভিসা সত্যায়ন করা যাবে না, এবং নারীদের না যেতে আহ্বান জানিয়েছে। অন্য কাজের ভিসা ও কুয়েতে থাকা কর্মীদের নবায়ন অপরিবর্তিত।",
+        "sources": [
+          {
+            "url": "https://protidinerbangladesh.com/probash/185176",
+            "publisher": "Protidiner Bangladesh",
+            "title": "কুয়েতে গৃহকর্মী ভিসায় বাংলাদেশিদের প্রবেশ বন্ধ",
+            "date": "2026-10-19",
+            "tier": "press"
+          },
+          {
+            "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-restricts-domestic-worker-recruitment-to-10-countries-1.500568209",
+            "publisher": "Gulf News",
+            "title": "Kuwait restricts domestic worker recruitment to 10 approved countries, bans 27 others under new labour rules",
+            "date": "2026-06-09",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.tbsnews.net/bangladesh/bangladeshi-domestic-worker-rescued-humanitarian-crisis-kuwait-1477681",
+            "publisher": "The Business Standard",
+            "title": "Bangladeshi domestic worker rescued from humanitarian crisis in Kuwait",
+            "date": "2026-07-02",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rome",
+    "category": "city",
+    "name": "Rome",
+    "nameBn": "রোম",
+    "aliases": [
+      "রোম",
+      "Roma",
+      "Italy"
+    ],
+    "country": "IT",
+    "city": "Rome",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2024-10-17",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "Citing forged documents, Italy suspended the validity of work authorisations (Nulla Osta) issued to Bangladeshis and some other nationals until each is verified. Permits issued after 22 October 2024 are not suspended; about 8,000 of nearly 40,000 pending cases had been cleared by August 2025.",
+        "summaryBn": "জাল কাগজপত্রের কারণে ইতালি বাংলাদেশিসহ কয়েকটি দেশের নাগরিকদের দেওয়া কাজের অনুমতিপত্র (নুলা ওস্তা) যাচাই শেষ না হওয়া পর্যন্ত স্থগিত করে। ২০২৪ সালের ২২ অক্টোবরের পরের অনুমতিপত্র স্থগিত নয়; ২০২৫ সালের আগস্ট পর্যন্ত প্রায় ৪০,০০০ ঝুলে থাকা আবেদনের ৮,০০০ নিষ্পত্তি হয়।",
+        "sources": [
+          {
+            "url": "https://ambdhaka.esteri.it/en/news/dall_ambasciata/2024/10/important-news-for-work-visa-applicants/",
+            "publisher": "Embassy of Italy in Dhaka",
+            "title": "Important news for work visa applicants",
+            "date": "2024-10-17",
+            "tier": "official"
+          },
+          {
+            "url": "https://www.thedailystar.net/nrb/migration/news/bangladesh-italy-working-expedite-process-pending-work-visa-applications-3960431",
+            "publisher": "The Daily Star",
+            "title": "Bangladesh, Italy working to expedite process of pending work visa applications",
+            "date": "2025-08-11",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hanoi",
+    "category": "city",
+    "name": "Hanoi",
+    "nameBn": "হ্যানয়",
+    "aliases": [
+      "হ্যানয়",
+      "Vietnam"
+    ],
+    "country": "VN",
+    "city": "Hanoi",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2025-01",
+        "action": "paused",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Bangladeshi media reported that Vietnam stopped issuing visas to Bangladeshis in January 2025 without notice, after many visitors did not return. Tour operators said in November 2025 that Vietnam was still not issuing visas.",
+        "summaryBn": "বাংলাদেশি গণমাধ্যমের খবর অনুযায়ী, পর্যটক হিসেবে গিয়ে অনেকে না ফেরায় ২০২৫ সালের জানুয়ারিতে ভিয়েতনাম কোনো ঘোষণা ছাড়াই বাংলাদেশিদের ভিসা দেওয়া বন্ধ করে। ২০২৫ সালের নভেম্বরেও ট্যুর অপারেটররা বলেন ভিয়েতনাম ভিসা দিচ্ছে না।",
+        "sources": [
+          {
+            "url": "https://www.khoborsangjog.com/75101",
+            "publisher": "Khobor Sangjog",
+            "title": "সীমিত হয়ে আসছে বাংলাদেশিদের ভ্রমণ গন্তব্য",
+            "date": "2025-05-18",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/392348/visa-hurdles-intensify-for-bangladeshis-across",
+            "publisher": "Dhaka Tribune",
+            "title": "Visa hurdles intensify for Bangladeshis across countries",
+            "date": "2025-09-24",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.itvbd.com/amp/national/246829/%E0%A6%95%E0%A7%8B%E0%A6%A8-%E0%A6%95%E0%A7%8B%E0%A6%A8-%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0-%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A6%BE-%E0%A6%A6%E0%A6%BF%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A7%87-%E0%A6%A8%E0%A6%BE-%E0%A6%95%E0%A7%87%E0%A6%A8",
+            "publisher": "ITV (BBC Bangla report)",
+            "title": "কোন কোন দেশ বাংলাদেশিদের ভিসা দিচ্ছে না, কেন দিচ্ছে না",
+            "date": "2025-11-16",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-05-28",
+        "action": "extended",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Bangladeshi media reported in January and May 2026 that Vietnam was still not issuing visas to Bangladeshis.",
+        "summaryBn": "২০২৬ সালের জানুয়ারি ও মে মাসে বাংলাদেশি সংবাদমাধ্যম জানায়, ভিয়েতনাম তখনও বাংলাদেশিদের ভিসা দিচ্ছে না।",
+        "sources": [
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/401698/global-visa-crackdown-leaves-bangladeshis-facing",
+            "publisher": "Dhaka Tribune",
+            "title": "Visa doors slam shut worldwide for Bangladeshis",
+            "date": "2026-01-24",
+            "tier": "press"
+          },
+          {
+            "url": "https://en.prothomalo.com/bangladesh/upm6r7zpru",
+            "publisher": "Prothom Alo",
+            "title": "Foreign travel: Limited visas, high airfare",
+            "date": "2026-05-28",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cairo",
+    "category": "city",
+    "name": "Cairo",
+    "nameBn": "কায়রো",
+    "aliases": [
+      "কায়রো",
+      "Egypt"
+    ],
+    "country": "EG",
+    "city": "Cairo",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-03-30",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Egypt's embassy in Dhaka said Bangladeshis transiting through Egypt must now get a transit visa in advance; passengers who stay inside the airport on short layovers are not affected.",
+        "summaryBn": "ঢাকায় মিশরের দূতাবাস জানায়, মিশর হয়ে অন্য দেশে যাওয়া বাংলাদেশিদের এখন আগে থেকে ট্রানজিট ভিসা নিতে হবে; স্বল্প বিরতিতে বিমানবন্দরের ভেতরে থাকলে এটি লাগবে না।",
+        "sources": [
+          {
+            "url": "https://bangladeshmonitor.com.bd/en/egypt-makes-transit-visa-mandatory-for-bangladeshi-travelers",
+            "publisher": "The Bangladesh Monitor",
+            "title": "Egypt makes transit visa mandatory for Bangladeshi travelers",
+            "date": "2026-04-01",
+            "tier": "press"
+          },
+          {
+            "url": "https://observerbd.com/news/577612",
+            "publisher": "The Daily Observer",
+            "title": "Egypt makes transit visas mandatory for Bangladeshi nationals",
+            "date": "2026-05-26",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tbilisi",
+    "category": "city",
+    "name": "Tbilisi",
+    "nameBn": "তিবিলিসি",
+    "aliases": [
+      "তিবিলিসি",
+      "Georgia"
+    ],
+    "country": "GE",
+    "city": "Tbilisi",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2025-05-16",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Georgia tightened visa-free entry for Bangladeshis and citizens of 16 other countries who hold a Gulf visa or residence permit: it now counts only if it is still valid for at least one year on the day of entry. Before, any valid Gulf visa or permit was enough. Visas or residence permits from the 50 countries on a separate Georgian list are not affected.",
+        "summaryBn": "উপসাগরীয় দেশের ভিসা বা রেসিডেন্স পারমিটধারী বাংলাদেশিসহ ১৭টি দেশের নাগরিকদের ভিসামুক্ত প্রবেশ কঠোর করেছে জর্জিয়া: প্রবেশের দিন সেই ভিসা বা পারমিটের মেয়াদ অন্তত এক বছর থাকতে হবে। আগে যেকোনো বৈধ উপসাগরীয় ভিসা বা পারমিটই যথেষ্ট ছিল। জর্জিয়ার আলাদা তালিকার ৫০টি দেশের ভিসা বা রেসিডেন্স পারমিটধারীরা এর আওতায় নন।",
+        "sources": [
+          {
+            "url": "https://www.khaleejtimes.com/uae/georgia-new-strict-visa-rules-residents-denied-entry",
+            "publisher": "Khaleej Times",
+            "title": "Some UAE residents denied entry to Georgia amid stricter visa rules",
+            "date": "2025-06-05",
+            "tier": "press"
+          },
+          {
+            "url": "https://oc-media.org/georgia-tightens-entry-rules-for-citizens-of-17-countries",
+            "publisher": "OC Media",
+            "title": "Georgia tightens entry rules for citizens of 17 countries",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tashkent",
+    "category": "city",
+    "name": "Tashkent",
+    "nameBn": "তাশখন্দ",
+    "aliases": [
+      "তাশখন্দ",
+      "Uzbekistan"
+    ],
+    "country": "UZ",
+    "city": "Tashkent",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2024-08-06",
+        "action": "paused",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Uzbekistan removed Bangladesh from its e-visa portal on 6 August 2024, ending online visas for Bangladeshis. Bangladeshi media reported in 2026 that Uzbekistan was still not issuing visas to Bangladeshis.",
+        "summaryBn": "২০২৪ সালের ৬ আগস্ট উজবেকিস্তান তাদের ই-ভিসা পোর্টাল থেকে বাংলাদেশকে বাদ দেয়, ফলে বাংলাদেশিদের অনলাইন ভিসা বন্ধ হয়ে যায়। ২০২৬ সালে বাংলাদেশি সংবাদমাধ্যম জানায়, উজবেকিস্তান তখনও বাংলাদেশিদের ভিসা দিচ্ছে না।",
+        "sources": [
+          {
+            "url": "https://viewsbangladesh.com/bangladeshs-visa-crisis-diplomatic-failure-or-national-reckoning/",
+            "publisher": "Views Bangladesh",
+            "title": "Bangladesh's visa crisis: Diplomatic failure or national reckoning?",
+            "date": "2026-01-20",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/401698/global-visa-crackdown-leaves-bangladeshis-facing",
+            "publisher": "Dhaka Tribune",
+            "title": "Visa doors slam shut worldwide for Bangladeshis",
+            "date": "2026-01-24",
+            "tier": "press"
+          },
+          {
+            "url": "https://en.prothomalo.com/bangladesh/upm6r7zpru",
+            "publisher": "Prothom Alo",
+            "title": "Foreign travel: Limited visas, high airfare",
+            "date": "2026-05-28",
+            "tier": "press"
+          },
+          {
+            "url": "https://globalconnect.uz/uzbekistan/tourism-news/news_post/uzbekistan-stopped-e-visa-for-bangladesh-citizens",
+            "publisher": "Global Connect (Tashkent travel agency)",
+            "title": "Uzbekistan Stopped E-visa for Bangladesh Citizens",
+            "date": "2024-08-18",
+            "tier": "community"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vientiane",
+    "category": "city",
+    "name": "Vientiane",
+    "nameBn": "ভিয়েনতিয়েন",
+    "aliases": [
+      "ভিয়েনতিয়েন",
+      "Laos"
+    ],
+    "country": "LA",
+    "city": "Vientiane",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-09-01",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "until": "2026-12",
+        "summary": "Laos suspended new work permits, labour visas and labour import plans for Bangladeshi nationals until the end of 2026, citing illegal entry and human smuggling. Major government priority projects are exempt.",
+        "summaryBn": "অবৈধ প্রবেশ ও মানব পাচারের কারণ দেখিয়ে লাওস ২০২৬ সালের শেষ পর্যন্ত বাংলাদেশি নাগরিকদের নতুন ওয়ার্ক পারমিট, শ্রমিক ভিসা ও শ্রমিক আনার পরিকল্পনা স্থগিত করেছে। সরকারের বড় অগ্রাধিকার প্রকল্প এর বাইরে।",
+        "sources": [
+          {
+            "url": "https://laotiantimes.com/2026/09/14/laos-halts-new-work-permits-labor-visas-for-bangladeshi-nationals-through-2026",
+            "publisher": "The Laotian Times",
+            "title": "Laos Halts New Work Permits, Labor Visas for Bangladeshi Nationals Through 2026",
+            "date": "2026-09-14",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.tbsnews.net/bangladesh/migration/laos-suspends-new-work-permits-bangladeshis-until-end-2026-1544871",
+            "publisher": "The Business Standard",
+            "title": "Laos suspends new work permits for Bangladeshis until end of 2026",
+            "date": "2026-09-16",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sarajevo",
+    "category": "city",
+    "name": "Sarajevo",
+    "nameBn": "সারায়েভো",
+    "aliases": [
+      "সারায়েভো",
+      "Bosnia"
+    ],
+    "country": "BA",
+    "city": "Sarajevo",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-11-10",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "until": "2027-01-06",
+        "summary": "Bosnia and Herzegovina's embassy in New Delhi, which also covers Bangladesh, suspended work and temporary residence visas for workers from Bangladesh, India, Nepal and Sri Lanka until at least 6 January 2027, after work permits exceeded the annual quota set by the Council of Ministers. No new consular interview slots will open until official quota figures are published.",
+        "summaryBn": "নয়াদিল্লিতে বসনিয়া ও হার্জেগোভিনার দূতাবাস, যা বাংলাদেশও দেখে, বাংলাদেশ, ভারত, নেপাল ও শ্রীলঙ্কার কর্মীদের ওয়ার্ক ও অস্থায়ী আবাসন ভিসা অন্তত ২০২৭ সালের ৬ জানুয়ারি পর্যন্ত স্থগিত করেছে। মন্ত্রিপরিষদের নির্ধারিত বার্ষিক কোটা ছাড়িয়ে ওয়ার্ক পারমিট দেওয়ায় এই সিদ্ধান্ত। সরকারি কোটার হিসাব প্রকাশ না হওয়া পর্যন্ত নতুন কনস্যুলার সাক্ষাৎকারের সময় দেওয়া হবে না।",
+        "sources": [
+          {
+            "url": "https://sarajevotimes.com/ambassador-hrle-issuance-of-visas-for-foreign-workers-from-india-bangladesh-nepal-has-been-suspended/",
+            "publisher": "Sarajevo Times",
+            "title": "Ambassador Hrle: Issuance of Visas for Foreign Workers from India, Bangladesh, Nepal… has been suspended",
+            "date": "2026-11-10",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.oslobodjenje.ba/vijesti/bih/do-daljnjeg-obustavljeno-izdavanje-viza-za-radnike-iz-cetiri-zemlje/",
+            "publisher": "Oslobođenje",
+            "title": "Do daljnjeg obustavljeno izdavanje viza za radnike iz četiri zemlje",
+            "date": "2026-11-10",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baghdad",
+    "category": "city",
+    "name": "Baghdad",
+    "nameBn": "বাগদাদ",
+    "aliases": [
+      "বাগদাদ",
+      "Iraq"
+    ],
+    "country": "IQ",
+    "city": "Baghdad",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2024-03",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Iraq's labour minister said in March 2024 that a Cabinet decision barred Bangladeshi workers from entering Iraq, although tens of thousands had come anyway, many without papers. He said entry should be limited to skilled workers and a few other cases.",
+        "summaryBn": "২০২৪ সালের মার্চে ইরাকের শ্রমমন্ত্রী জানান, মন্ত্রিসভার এক সিদ্ধান্তে বাংলাদেশি শ্রমিকদের ইরাকে প্রবেশ নিষিদ্ধ, তবু হাজার হাজার শ্রমিক এসেছেন, যাদের অনেকের বৈধ কাগজ নেই। তিনি বলেন, কেবল দক্ষ শ্রমিকসহ অল্প কিছু ক্ষেত্রে প্রবেশের সুযোগ থাকা উচিত।",
+        "sources": [
+          {
+            "url": "https://shafaq.com/en/Economy/Iraq-sees-influx-of-Bangladeshi-workers-many-undocumented-minister",
+            "publisher": "Shafaq News",
+            "title": "Iraq sees influx of Bangladeshi workers, many undocumented: minister",
+            "date": "2024-03-31",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2025-04-29",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Iraq's interior ministry temporarily barred Bangladeshi, Pakistani, Indonesian, Filipino and Syrian workers from entering Iraq for work, with no end date. A February 2026 report still referred to the ban, with no sign it had been lifted.",
+        "summaryBn": "ইরাকের স্বরাষ্ট্র মন্ত্রণালয় বাংলাদেশি, পাকিস্তানি, ইন্দোনেশীয়, ফিলিপিনো ও সিরীয় শ্রমিকদের কাজের উদ্দেশ্যে ইরাকে প্রবেশ সাময়িকভাবে নিষিদ্ধ করে; কোনো শেষ তারিখ জানানো হয়নি। ২০২৬ সালের ফেব্রুয়ারির এক প্রতিবেদনেও এই নিষেধাজ্ঞার উল্লেখ ছিল, তা তুলে নেওয়ার কোনো খবর নেই।",
+        "sources": [
+          {
+            "url": "https://rudaw.net/english/categories/iraq/867310",
+            "publisher": "Rudaw",
+            "title": "Iraq 'temporarily' bans work entry for Syrians, four South Asian nationalities",
+            "date": "2025-04-29",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.rudaw.net/english/middleeast/iraq/130220261",
+            "publisher": "Rudaw",
+            "title": "Iraq deports 55,000 illegal workers in two years",
+            "date": "2026-02-13",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
   }
 ]

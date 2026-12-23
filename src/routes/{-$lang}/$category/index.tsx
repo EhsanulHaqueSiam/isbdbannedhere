@@ -1,5 +1,6 @@
 import { parseCategory, slugOf } from '../../../data/rows-slug.ts'
-import type { Category } from '../../../data/rows.ts'
+import type { Category, Row } from '../../../data/rows.ts'
+import type { RegionKey } from '../../../data/payloads.ts'
 import { TODAY } from '../../../data/today.ts'
 import { SITE, breadcrumbs, ogImage, seo } from '../../../lib/site.ts'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
@@ -7,7 +8,7 @@ import { useState } from 'react'
 import { getCategory } from '../../../data/api.ts'
 import type { Status } from '../../../data/derive.ts'
 import { Bar, Legend } from '../../../components/Viz.tsx'
-import { StudyBreakdown, TravelBreakdown } from '../../../components/AbroadViz.tsx'
+import { CategoryBreakdown, StudyBreakdown, TravelBreakdown } from '../../../components/AbroadViz.tsx'
 import { Mark, StatusIcon } from '../../../components/ui.tsx'
 import { categoryLabel, dict, fmtDate, phrase, statusLabel, type Lang } from '../../../lib/i18n.ts'
 import { num } from '../../../lib/captions.ts'
@@ -66,7 +67,17 @@ function Category() {
   const t = dict[lang]
   const [f, setF] = useState<Status | 'all'>('all')
   const [countryFilter, setCountryFilter] = useState<string | null>(null)
-  const scoped = countryFilter ? d.list.filter((i) => i.country === countryFilter) : d.list
+  const [rowFilter, setRowFilter] = useState<Row | null>(null)
+  const [regionFilter, setRegionFilter] = useState<RegionKey | null>(null)
+
+  const rowIds = rowFilter ? new Set(d.rows?.byRow.find((r) => r.row === rowFilter)?.affectedIds ?? []) : null
+  const regionCodes = regionFilter ? new Set(d.rows?.byRegion?.find((r) => r.region === regionFilter)?.codes ?? []) : null
+  const scoped = d.list.filter(
+    (i) =>
+      (!countryFilter || i.country === countryFilter) &&
+      (!rowIds || rowIds.has(i.id)) &&
+      (!regionCodes || (i.country ? regionCodes.has(i.country) : false)),
+  )
   const list = f === 'all' ? scoped : scoped.filter((i) => i.status === f)
   const active = d.counts.reported - d.counts.reopened
   const counts = { shut: d.counts.shut, disputed: d.counts.disputed, restricted: d.counts.restricted, unclear: d.counts.unclear, reopened: d.counts.reopened, none: d.counts.total - d.counts.reported }
@@ -79,6 +90,19 @@ function Category() {
       <Legend items={(Object.keys(counts) as Status[]).filter((s) => counts[s]).map((s) => [s, `${num(counts[s], lang)} ${statusLabel[lang][s].toLowerCase()}`])} />
       {d.study && <StudyBreakdown data={d.study} lang={lang} selectedCountry={countryFilter} onSelectCountry={setCountryFilter} />}
       {d.travel && <TravelBreakdown data={d.travel} lang={lang} />}
+      {d.rows && (
+        <CategoryBreakdown
+          category={d.category}
+          data={d.rows}
+          lang={lang}
+          selectedRow={rowFilter}
+          onSelectRow={setRowFilter}
+          selectedRegion={regionFilter}
+          onSelectRegion={setRegionFilter}
+          selectedCountry={countryFilter}
+          onSelectCountry={setCountryFilter}
+        />
+      )}
       <div style={{ margin: '18px 0 4px', display: 'flex', flexWrap: 'wrap' }} role="toolbar">
         {filters.map((k) => {
           const n = k === 'all' ? scoped.length : scoped.filter((i) => i.status === k).length

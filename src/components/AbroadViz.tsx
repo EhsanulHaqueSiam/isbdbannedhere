@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
-import type { AbroadSummary, StudyBreakdownData, TravelBreakdownData } from '../data/payloads.ts'
+import type { AbroadSummary, RegionKey, RowBreakdownData, StudyBreakdownData, TravelBreakdownData } from '../data/payloads.ts'
 import type { Status } from '../data/derive.ts'
+import type { Category, Row } from '../data/rows.ts'
 import { Bar } from './Viz.tsx'
 import { Flag, StatusIcon } from './ui.tsx'
 import { fmtDate, rowLabel, statusLabel, type Lang } from '../lib/i18n.ts'
@@ -12,21 +13,27 @@ import { langParam } from '../lib/lang.ts'
 const activeCount = (c: Partial<Record<Status, number>>) =>
   (c.shut ?? 0) + (c.disputed ?? 0) + (c.restricted ?? 0) + (c.unclear ?? 0)
 
+const regionLabels: Record<Lang, Record<RegionKey, string>> = {
+  en: { gulf: 'Middle East & North Africa', europe: 'Europe', asia: 'Asia-Pacific', americas_africa: 'Americas & Sub-Saharan Africa' },
+  bn: { gulf: 'মধ্যপ্রাচ্য ও উত্তর আফ্রিকা', europe: 'ইউরোপ', asia: 'এশিয়া-প্যাসিফিক', americas_africa: 'আমেরিকা ও আফ্রিকা' },
+}
+
 const words = {
   en: {
-    heading: 'Going abroad: study & travel right now',
-    sub: 'Where Bangladeshi students and travellers face bans, restrictions, or open paths. Tap any country for sources.',
-    tabAll: 'Both',
-    tabStudy: 'Abroad study',
+    heading: 'Every field at a glance: study, travel & companies',
+    sub: 'Where Bangladeshi students, travellers, workers and online users face bans, restrictions, or open paths.',
+    tabAll: 'All',
+    tabStudy: 'Study',
     tabTravel: 'Travel',
+    tabCompany: 'Companies',
     studyTitle: 'Abroad study',
     studyUnit: (c: number, u: number) => `${c} ${c === 1 ? 'country' : 'countries'} · ${u} ${u === 1 ? 'uni' : 'unis'}`,
-    travelUnit: (c: number, r: number) => `${c} ${c === 1 ? 'country' : 'countries'}${r ? ` · ${r} reopened` : ''}`,
     studySub: (c: number, u: number) => `${c} countries · ${u} universities with active restrictions`,
     byDegree: 'Universities by degree level',
     allUnis: 'All universities',
     checkStudy: 'Check study country',
     travelTitle: 'Abroad travel',
+    travelUnit: (c: number, r: number) => `${c} ${c === 1 ? 'country' : 'countries'}${r ? ` · ${r} reopened` : ''}`,
     travelSub: (c: number, r: number) => `${c} countries restrict or ban entry/transit${r ? ` · ${r} reopened` : ''}`,
     entryTransit: 'Tourist visas & transit',
     passportBar: (total: number) => `Bangladesh passport nominal access · ${total} places`,
@@ -35,37 +42,53 @@ const words = {
     evisa: 'eVisa',
     allTravel: 'All destinations',
     checkTravel: 'Check travel country',
-    matrixTitle: 'Country-by-country: study vs travel',
-    colCountry: 'Destination',
+    compTitle: 'Companies & platforms',
+    compUnit: (n: number, r: number) => `${n} blocked/limited${r ? ` · ${r} launched` : ''}`,
+    compSub: (n: number, of: number) => `${n} of ${of} global platforms block or restrict Bangladesh`,
+    byService: 'By what is blocked',
+    reopenedList: 'Launched / reopened in Bangladesh',
+    allComps: 'All companies',
+    matrixTitle: 'Every tracked country: study, travel & work',
+    affectedOnly: (n: number) => `With issues (${n})`,
+    allTracked: (n: number) => `All countries (${n})`,
+    allRegions: 'All regions',
     colStudy: 'Study',
     colTravel: 'Travel',
+    colWork: 'Work',
     unisTag: (n: number) => `${n} ${n === 1 ? 'uni' : 'unis'}`,
-    noIssues: 'No reports',
-    // Study category breakdown
     byCountryTitle: 'Where students face university issues · tap a country to filter',
     allCountries: 'All countries',
     studentVisasTitle: 'Country-level student visa restrictions',
-    // Travel category breakdown
     passportHeading: 'Where Bangladeshi passport holders can still travel',
     passportNote: (d: string) => `From Wikipedia / Timatic as of ${fmtDate(d)}. Marked entries have active tourist restrictions despite nominal access.`,
     showList: (n: number) => `Show ${n} places`,
     days: (d: number) => `${d}d`,
     warningNote: 'restricted despite nominal access',
+    rowFilterTitle: {
+      company: 'What global companies block · tap a row to filter',
+      country: 'Visas by track · tap a row to filter',
+      city: 'City access by purpose · tap a row to filter',
+      publication: 'Creator & academic access · tap a row to filter',
+    } as Record<string, string>,
+    regionFilterTitle: 'Countries by world region · tap a region to filter',
+    cityCountryTitle: 'Cities by country · tap a country to filter',
+    clear: 'Clear ×',
   },
   bn: {
-    heading: 'বিদেশ যাত্রা: পড়াশোনা ও ভ্রমণের বর্তমান অবস্থা',
-    sub: 'বিদেশে পড়তে বা ঘুরতে গিয়ে বাংলাদেশিরা কোথায় নিষেধাজ্ঞা বা সীমাবদ্ধতার মুখে পড়ছেন। সূত্র দেখতে যেকোনো দেশে ট্যাপ করুন।',
-    tabAll: 'দুটোই',
-    tabStudy: 'বিদেশে পড়াশোনা',
-    tabTravel: 'বিদেশ ভ্রমণ',
+    heading: 'এক নজরে সব খাত: পড়াশোনা, ভ্রমণ ও কোম্পানি',
+    sub: 'বিদেশে পড়াশোনা, ভ্রমণ, কাজ ও অনলাইন প্ল্যাটফর্মে বাংলাদেশিরা কোথায় নিষেধাজ্ঞা বা সীমাবদ্ধতার মুখে পড়ছেন।',
+    tabAll: 'সব',
+    tabStudy: 'পড়াশোনা',
+    tabTravel: 'ভ্রমণ',
+    tabCompany: 'কোম্পানি',
     studyTitle: 'বিদেশে পড়াশোনা',
     studyUnit: (c: number, u: number) => `${num(c, 'bn')} দেশ · ${num(u, 'bn')} বিশ্ব.`,
-    travelUnit: (c: number, r: number) => `${num(c, 'bn')} দেশ${r ? ` · ${num(r, 'bn')} আবার খোলা` : ''}`,
     studySub: (c: number, u: number) => `${num(c, 'bn')}টি দেশ · ${num(u, 'bn')}টি বিশ্ববিদ্যালয়ে সক্রিয় নিষেধাজ্ঞা বা সীমা`,
     byDegree: 'ডিগ্রি অনুযায়ী বিশ্ববিদ্যালয়',
     allUnis: 'সব বিশ্ববিদ্যালয়',
     checkStudy: 'পড়াশোনার দেশ যাচাই',
     travelTitle: 'বিদেশ ভ্রমণ',
+    travelUnit: (c: number, r: number) => `${num(c, 'bn')} দেশ${r ? ` · ${num(r, 'bn')} আবার খোলা` : ''}`,
     travelSub: (c: number, r: number) => `${num(c, 'bn')}টি দেশে প্রবেশ বা ট্রানজিটে নিষেধাজ্ঞা/সীমা${r ? ` · ${num(r, 'bn')}টি আবার খুলেছে` : ''}`,
     entryTransit: 'ট্যুরিস্ট ভিসা ও ট্রানজিট',
     passportBar: (total: number) => `বাংলাদেশি পাসপোর্টে কাগজে-কলমে প্রবেশাধিকার · ${num(total, 'bn')}টি জায়গা`,
@@ -74,12 +97,20 @@ const words = {
     evisa: 'ই-ভিসা',
     allTravel: 'সব ভ্রমণ গন্তব্য',
     checkTravel: 'ভ্রমণের দেশ যাচাই',
-    matrixTitle: 'দেশ অনুযায়ী: পড়াশোনা বনাম ভ্রমণ',
-    colCountry: 'দেশ',
+    compTitle: 'কোম্পানি ও প্ল্যাটফর্ম',
+    compUnit: (n: number, r: number) => `${num(n, 'bn')} বন্ধ/সীমিত${r ? ` · ${num(r, 'bn')} চালু হয়েছে` : ''}`,
+    compSub: (n: number, of: number) => `${num(of, 'bn')}টির মধ্যে ${num(n, 'bn')}টি বৈশ্বিক প্ল্যাটফর্ম বাংলাদেশে বন্ধ বা সীমিত`,
+    byService: 'কী কী বন্ধ বা সীমিত',
+    reopenedList: 'বাংলাদেশে চালু হয়েছে',
+    allComps: 'সব কোম্পানি',
+    matrixTitle: 'প্রতিটি দেশের অবস্থা: পড়াশোনা, ভ্রমণ ও কাজ',
+    affectedOnly: (n: number) => `সমস্যা আছে (${num(n, 'bn')})`,
+    allTracked: (n: number) => `সব দেশ (${num(n, 'bn')})`,
+    allRegions: 'সব অঞ্চল',
     colStudy: 'পড়াশোনা',
     colTravel: 'ভ্রমণ',
+    colWork: 'কাজ',
     unisTag: (n: number) => `${num(n, 'bn')} বিশ্ব.`,
-    noIssues: 'রিপোর্ট নেই',
     byCountryTitle: 'দেশ অনুযায়ী বিশ্ববিদ্যালয়ের নিষেধাজ্ঞা · ছাঁকতে দেশে ট্যাপ করুন',
     allCountries: 'সব দেশ',
     studentVisasTitle: 'দেশভিত্তিক স্টুডেন্ট ভিসার বিধিনিষেধ',
@@ -88,16 +119,35 @@ const words = {
     showList: (n: number) => `${num(n, 'bn')}টি দেশ দেখুন`,
     days: (d: number) => `${num(d, 'bn')} দিন`,
     warningNote: 'কাগজে সুবিধা থাকলেও বর্তমানে সীমিত',
+    rowFilterTitle: {
+      company: 'বৈশ্বিক কোম্পানিগুলো কী বন্ধ রেখেছে · ছাঁকতে ট্যাপ করুন',
+      country: 'ভিসার ধরন অনুযায়ী · ছাঁকতে ট্যাপ করুন',
+      city: 'শহর অনুযায়ী প্রবেশাধিকার · ছাঁকতে ট্যাপ করুন',
+      publication: 'প্রকাশনা ও ক্রিয়েটর সুবিধা · ছাঁকতে ট্যাপ করুন',
+    } as Record<string, string>,
+    regionFilterTitle: 'অঞ্চল অনুযায়ী দেশ · ছাঁকতে অঞ্চলে ট্যাপ করুন',
+    cityCountryTitle: 'দেশ অনুযায়ী শহর · ছাঁকতে দেশে ট্যাপ করুন',
+    clear: 'সব দেখুন ×',
   },
 } satisfies Record<Lang, unknown>
 
-/** Home-page visual overview splitting Abroad Study and Abroad Travel with a country-by-country matrix. */
+/** Home-page visual overview covering Abroad Study, Abroad Travel, Companies, and every tracked country. */
 export function AbroadBoard({ data, lang }: { data: AbroadSummary; lang: Lang }) {
   const w = words[lang]
   const L = langParam(lang)
-  const [view, setView] = useState<'all' | 'study' | 'travel'>('all')
+  const [view, setView] = useState<'all' | 'study' | 'travel' | 'company'>('all')
+  const [showAllCountries, setShowAllCountries] = useState(false)
+  const [region, setRegion] = useState<RegionKey | 'all'>('all')
+
   const uniActive = data.study.unis.reported - data.study.unis.reopened
-  const filtered = data.matrix.filter((r) => (view === 'study' ? r.study !== 'none' : view === 'travel' ? r.visit !== 'none' : true))
+  const compActive = data.companies.counts.reported - data.companies.counts.reopened
+  const affectedCount = data.matrix.filter((r) => r.affected).length
+  const filtered = data.matrix.filter((r) => {
+    if (region !== 'all' && r.region !== region) return false
+    if (view === 'study') return showAllCountries ? true : r.study !== 'none'
+    if (view === 'travel') return showAllCountries ? true : r.visit !== 'none'
+    return showAllCountries ? true : r.affected
+  })
   const pp = data.travel.passport
 
   return (
@@ -108,16 +158,16 @@ export function AbroadBoard({ data, lang }: { data: AbroadSummary; lang: Lang })
           <p className="lab" style={{ marginTop: 4 }}>{w.sub}</p>
         </div>
         <div className="seg" role="group" aria-label={w.heading}>
-          {(['all', 'study', 'travel'] as const).map((k) => (
+          {(['all', 'study', 'travel', 'company'] as const).map((k) => (
             <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)}>
-              {k === 'all' ? w.tabAll : k === 'study' ? w.tabStudy : w.tabTravel}
+              {k === 'all' ? w.tabAll : k === 'study' ? w.tabStudy : k === 'travel' ? w.tabTravel : w.tabCompany}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="dgrid ab-cards" style={{ marginTop: 14 }}>
-        {view !== 'travel' && (
+      <div className={`ab-cards${view === 'all' ? ' ab-cards-3' : ''}`} style={{ marginTop: 14 }}>
+        {(view === 'all' || view === 'study') && (
           <div className="pn ab-card">
             <div className="ab-top">
               <div>
@@ -157,7 +207,7 @@ export function AbroadBoard({ data, lang }: { data: AbroadSummary; lang: Lang })
           </div>
         )}
 
-        {view !== 'study' && (
+        {(view === 'all' || view === 'travel') && (
           <div className="pn ab-card">
             <div className="ab-top">
               <div>
@@ -207,49 +257,138 @@ export function AbroadBoard({ data, lang }: { data: AbroadSummary; lang: Lang })
             </div>
           </div>
         )}
+
+        {(view === 'all' || view === 'company') && (
+          <div className="pn ab-card">
+            <div className="ab-top">
+              <div>
+                <p className="lab">{w.compTitle}</p>
+                <p className="an ab-big">{num(compActive, lang)} <span className="lab ab-sub">{w.compUnit(compActive, data.companies.counts.reopened)}</span></p>
+              </div>
+              <StatusIcon status="shut" />
+            </div>
+            <p className="body" style={{ fontSize: 13.5, marginTop: 4 }}>{w.compSub(compActive, data.companies.counts.total)}</p>
+            <div style={{ marginTop: 10 }}>
+              <Bar
+                counts={{
+                  shut: data.companies.counts.shut,
+                  disputed: data.companies.counts.disputed,
+                  restricted: data.companies.counts.restricted,
+                  unclear: data.companies.counts.unclear,
+                  reopened: data.companies.counts.reopened,
+                  none: data.companies.counts.total - data.companies.counts.reported,
+                }}
+                label={w.compSub(compActive, data.companies.counts.total)}
+              />
+            </div>
+            <p className="lab" style={{ marginTop: 14 }}>{w.byService}</p>
+            <div className="ab-lvls">
+              {data.companies.rows.map((cr) => (
+                <div key={cr.row} className="ab-lvl">
+                  <span className="lab">{rowLabel[lang][cr.row]}</span>
+                  <Bar counts={cr.counts} label={`${rowLabel[lang][cr.row]}: ${activeCount(cr.counts)}`} />
+                  <b className="an">{num(activeCount(cr.counts), lang)}</b>
+                </div>
+              ))}
+            </div>
+            {data.companies.reopenedNames.length > 0 && (
+              <p className="lab" style={{ marginTop: 12 }}>
+                <StatusIcon status="reopened" /> {w.reopenedList}:{' '}
+                {data.companies.reopenedNames.map((c, idx) => (
+                  <span key={c.id}>
+                    {idx > 0 ? ', ' : ''}
+                    <Link to="/{-$lang}/$category/$id" params={{ lang: L, category: 'companies', id: c.id }} style={{ textDecoration: 'underline' }}>
+                      {lang === 'bn' && c.nameBn ? c.nameBn : c.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            <div className="ab-links">
+              <Link to="/{-$lang}/$category" params={{ lang: L, category: 'companies' }} className="more">{w.allComps}<span className="chev">→</span></Link>
+            </div>
+          </div>
+        )}
       </div>
 
-      <div className="pn ab-mat-wrap" style={{ marginTop: 14 }}>
-        <div className="ab-mat-hdr">
-          <p className="lab">{w.matrixTitle} · {num(filtered.length, lang)}</p>
-        </div>
-        <div className="ab-mat">
-          {filtered.map((r) => (
-            <div key={r.code} className="ab-mrow">
-              <Link to="/{-$lang}/in/$country" params={{ lang: L, country: countrySlug(r.code) }} className="ab-cname tap">
-                <Flag code={r.code} />
-                <span className="nm">{r.name[lang]}</span>
-              </Link>
-              <div className="ab-pills">
-                {view !== 'travel' && (
-                  <Link
-                    to="/{-$lang}/check"
-                    params={{ lang: L }}
-                    search={{ c: r.code, p: 'study' }}
-                    className={`ab-pill s-${r.study}`}
-                    title={`${r.name[lang]} · ${w.colStudy}: ${statusLabel[lang][r.study]}`}
-                  >
-                    <StatusIcon status={r.study} />
-                    <span>{w.colStudy}: {r.studyUnis > 0 ? `${w.unisTag(r.studyUnis)} · ${statusLabel[lang][r.study]}` : statusLabel[lang][r.study]}</span>
-                  </Link>
-                )}
-                {view !== 'study' && (
-                  <Link
-                    to="/{-$lang}/check"
-                    params={{ lang: L }}
-                    search={{ c: r.code, p: 'visit' }}
-                    className={`ab-pill s-${r.visit}`}
-                    title={`${r.name[lang]} · ${w.colTravel}: ${statusLabel[lang][r.visit]}`}
-                  >
-                    <StatusIcon status={r.visit} />
-                    <span>{w.colTravel}: {statusLabel[lang][r.visit]}</span>
-                  </Link>
-                )}
+      {view !== 'company' && (
+        <div className="pn ab-mat-wrap" style={{ marginTop: 14 }}>
+          <div className="ab-mat-hdr">
+            <p className="lab">{w.matrixTitle} · {num(filtered.length, lang)}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+              <div className="seg" role="group" aria-label={w.matrixTitle}>
+                <button type="button" aria-pressed={!showAllCountries} onClick={() => setShowAllCountries(false)}>{w.affectedOnly(affectedCount)}</button>
+                <button type="button" aria-pressed={showAllCountries} onClick={() => setShowAllCountries(true)}>{w.allTracked(data.matrix.length)}</button>
               </div>
             </div>
-          ))}
+          </div>
+          <div className="filters" style={{ marginTop: 10 }}>
+            <button type="button" className={`chip${region === 'all' ? ' on' : ''}`} style={{ margin: 0, padding: '6px 9px', fontSize: 12 }} onClick={() => setRegion('all')}>
+              {w.allRegions}
+            </button>
+            {(['gulf', 'europe', 'asia', 'americas_africa'] as const).map((rk) => (
+              <button key={rk} type="button" className={`chip${region === rk ? ' on' : ''}`} style={{ margin: 0, padding: '6px 9px', fontSize: 12 }} onClick={() => setRegion(region === rk ? 'all' : rk)}>
+                {regionLabels[lang][rk]}
+              </button>
+            ))}
+          </div>
+          <div className="ab-mat" style={{ marginTop: 6 }}>
+            {filtered.map((r) => (
+              <div key={r.code} className="ab-mrow">
+                {r.affected ? (
+                  <Link to="/{-$lang}/in/$country" params={{ lang: L, country: countrySlug(r.code) }} className="ab-cname tap">
+                    <Flag code={r.code} />
+                    <span className="nm">{r.name[lang]}</span>
+                  </Link>
+                ) : (
+                  <Link to="/{-$lang}/check" params={{ lang: L }} search={{ c: r.code, p: 'visit' }} className="ab-cname tap">
+                    <Flag code={r.code} />
+                    <span className="nm">{r.name[lang]}</span>
+                  </Link>
+                )}
+                <div className="ab-pills">
+                  {(view === 'all' || view === 'study') && (
+                    <Link
+                      to="/{-$lang}/check"
+                      params={{ lang: L }}
+                      search={{ c: r.code, p: 'study' }}
+                      className={`ab-pill s-${r.study}`}
+                      title={`${r.name[lang]} · ${w.colStudy}: ${statusLabel[lang][r.study]}`}
+                    >
+                      <StatusIcon status={r.study} />
+                      <span>{w.colStudy}: {r.studyUnis > 0 ? `${w.unisTag(r.studyUnis)} · ${statusLabel[lang][r.study]}` : statusLabel[lang][r.study]}</span>
+                    </Link>
+                  )}
+                  {(view === 'all' || view === 'travel') && (
+                    <Link
+                      to="/{-$lang}/check"
+                      params={{ lang: L }}
+                      search={{ c: r.code, p: 'visit' }}
+                      className={`ab-pill s-${r.visit}`}
+                      title={`${r.name[lang]} · ${w.colTravel}: ${statusLabel[lang][r.visit]}`}
+                    >
+                      <StatusIcon status={r.visit} />
+                      <span>{w.colTravel}: {statusLabel[lang][r.visit]}</span>
+                    </Link>
+                  )}
+                  {view === 'all' && r.work !== 'none' && (
+                    <Link
+                      to="/{-$lang}/check"
+                      params={{ lang: L }}
+                      search={{ c: r.code, p: 'work' }}
+                      className={`ab-pill s-${r.work}`}
+                      title={`${r.name[lang]} · ${w.colWork}: ${statusLabel[lang][r.work]}`}
+                    >
+                      <StatusIcon status={r.work} />
+                      <span>{w.colWork}: {statusLabel[lang][r.work]}</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }
@@ -394,6 +533,127 @@ export function TravelBreakdown({ data, lang }: { data: TravelBreakdownData; lan
                 </div>
               </details>
             ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Category-page interactive visual breakdown for /companies, /countries, /cities, and /publications. */
+export function CategoryBreakdown({
+  category,
+  data,
+  lang,
+  selectedRow,
+  onSelectRow,
+  selectedRegion,
+  onSelectRegion,
+  selectedCountry,
+  onSelectCountry,
+}: {
+  category: Category
+  data: RowBreakdownData
+  lang: Lang
+  selectedRow: Row | null
+  onSelectRow: (r: Row | null) => void
+  selectedRegion: RegionKey | null
+  onSelectRegion: (r: RegionKey | null) => void
+  selectedCountry: string | null
+  onSelectCountry: (c: string | null) => void
+}) {
+  const w = words[lang]
+  const hasSide = !!(data.byRegion || data.byCountry)
+  return (
+    <div className={hasSide ? 'dgrid' : undefined} style={{ marginTop: 16 }}>
+      <div className="pn ab-card">
+        <div className="ab-top" style={{ marginBottom: 8 }}>
+          <p className="lab">{w.rowFilterTitle[category]}</p>
+          {selectedRow && (
+            <button type="button" className="chip on" style={{ margin: 0, padding: '5px 8px', fontSize: 11 }} onClick={() => onSelectRow(null)}>
+              {w.clear}
+            </button>
+          )}
+        </div>
+        <div className="ab-cchart">
+          {data.byRow.map((r) => {
+            const on = selectedRow === r.row
+            const act = activeCount(r.counts)
+            return (
+              <button
+                key={r.row}
+                type="button"
+                className={`ab-crow${on ? ' on' : ''}`}
+                aria-pressed={on}
+                onClick={() => onSelectRow(on ? null : r.row)}
+              >
+                <span className="ab-clab">{rowLabel[lang][r.row]}</span>
+                <span className="ab-cbar-wrap"><Bar counts={r.counts} label={`${rowLabel[lang][r.row]}: ${act}`} /></span>
+                <b className="an">{num(act, lang)}</b>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {data.byRegion && (
+        <div className="pn ab-card">
+          <div className="ab-top" style={{ marginBottom: 8 }}>
+            <p className="lab">{w.regionFilterTitle}</p>
+            {selectedRegion && (
+              <button type="button" className="chip on" style={{ margin: 0, padding: '5px 8px', fontSize: 11 }} onClick={() => onSelectRegion(null)}>
+                {w.clear}
+              </button>
+            )}
+          </div>
+          <div className="ab-cchart">
+            {data.byRegion.map((rg) => {
+              const on = selectedRegion === rg.region
+              return (
+                <button
+                  key={rg.region}
+                  type="button"
+                  className={`ab-crow${on ? ' on' : ''}`}
+                  aria-pressed={on}
+                  onClick={() => onSelectRegion(on ? null : rg.region)}
+                >
+                  <span className="ab-clab">{regionLabels[lang][rg.region]}</span>
+                  <span className="ab-cbar-wrap"><Bar counts={rg.counts} label={`${regionLabels[lang][rg.region]}: ${rg.active}`} /></span>
+                  <b className="an">{num(rg.active, lang)}</b>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {data.byCountry && (
+        <div className="pn ab-card">
+          <div className="ab-top" style={{ marginBottom: 8 }}>
+            <p className="lab">{w.cityCountryTitle}</p>
+            {selectedCountry && (
+              <button type="button" className="chip on" style={{ margin: 0, padding: '5px 8px', fontSize: 11 }} onClick={() => onSelectCountry(null)}>
+                {w.clear}
+              </button>
+            )}
+          </div>
+          <div className="ab-cchart">
+            {data.byCountry.slice(0, 12).map((c) => {
+              const on = selectedCountry === c.code
+              return (
+                <button
+                  key={c.code}
+                  type="button"
+                  className={`ab-crow${on ? ' on' : ''}`}
+                  aria-pressed={on}
+                  onClick={() => onSelectCountry(on ? null : c.code)}
+                >
+                  <span className="ab-clab"><Flag code={c.code} /> <span>{c.name[lang]}</span></span>
+                  <span className="ab-cbar-wrap"><Bar counts={c.counts} label={`${c.name[lang]}: ${c.active}`} /></span>
+                  <b className="an">{num(c.active, lang)}</b>
+                </button>
+              )
+            })}
           </div>
         </div>
       )}

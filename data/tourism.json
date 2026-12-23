@@ -1496,5 +1496,501 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pakistan",
+    "category": "tourism",
+    "name": "Pakistan",
+    "nameBn": "পাকিস্তান",
+    "aliases": [
+      "পাকিস্তান"
+    ],
+    "country": "PK",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "myanmar",
+    "category": "tourism",
+    "name": "Myanmar",
+    "nameBn": "মিয়ানমার",
+    "aliases": [
+      "Burma",
+      "বার্মা"
+    ],
+    "country": "MM",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "taiwan",
+    "category": "tourism",
+    "name": "Taiwan",
+    "nameBn": "তাইওয়ান",
+    "aliases": [
+      "তাইওয়ান"
+    ],
+    "country": "TW",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kazakhstan",
+    "category": "tourism",
+    "name": "Kazakhstan",
+    "nameBn": "কাজাখস্তান",
+    "aliases": [
+      "কাজাখস্তান"
+    ],
+    "country": "KZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "lebanon",
+    "category": "tourism",
+    "name": "Lebanon",
+    "nameBn": "লেবানন",
+    "aliases": [
+      "লেবানন"
+    ],
+    "country": "LB",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "morocco",
+    "category": "tourism",
+    "name": "Morocco",
+    "nameBn": "মরক্কো",
+    "aliases": [
+      "মরক্কো"
+    ],
+    "country": "MA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "portugal",
+    "category": "tourism",
+    "name": "Portugal",
+    "nameBn": "পর্তুগাল",
+    "aliases": [
+      "পর্তুগাল"
+    ],
+    "country": "PT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "greece",
+    "category": "tourism",
+    "name": "Greece",
+    "nameBn": "গ্রিস",
+    "aliases": [
+      "গ্রীস"
+    ],
+    "country": "GR",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "malta",
+    "category": "tourism",
+    "name": "Malta",
+    "nameBn": "মাল্টা",
+    "aliases": [
+      "মাল্টা"
+    ],
+    "country": "MT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "cyprus",
+    "category": "tourism",
+    "name": "Cyprus",
+    "nameBn": "সাইপ্রাস",
+    "aliases": [
+      "সাইপ্রাস"
+    ],
+    "country": "CY",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "switzerland",
+    "category": "tourism",
+    "name": "Switzerland",
+    "nameBn": "সুইজারল্যান্ড",
+    "aliases": [
+      "সুইজারল্যান্ড"
+    ],
+    "country": "CH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "norway",
+    "category": "tourism",
+    "name": "Norway",
+    "nameBn": "নরওয়ে",
+    "aliases": [
+      "নরওয়ে"
+    ],
+    "country": "NO",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "austria",
+    "category": "tourism",
+    "name": "Austria",
+    "nameBn": "অস্ট্রিয়া",
+    "aliases": [
+      "অস্ট্রিয়া"
+    ],
+    "country": "AT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "belgium",
+    "category": "tourism",
+    "name": "Belgium",
+    "nameBn": "বেলজিয়াম",
+    "aliases": [
+      "বেলজিয়াম"
+    ],
+    "country": "BE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "czechia",
+    "category": "tourism",
+    "name": "Czechia",
+    "nameBn": "চেকিয়া",
+    "aliases": [
+      "Czech Republic",
+      "চেক প্রজাতন্ত্র"
+    ],
+    "country": "CZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "lithuania",
+    "category": "tourism",
+    "name": "Lithuania",
+    "nameBn": "লিথুয়ানিয়া",
+    "aliases": [
+      "লিথুয়ানিয়া"
+    ],
+    "country": "LT",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "serbia",
+    "category": "tourism",
+    "name": "Serbia",
+    "nameBn": "সার্বিয়া",
+    "aliases": [
+      "সার্বিয়া"
+    ],
+    "country": "RS",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "bulgaria",
+    "category": "tourism",
+    "name": "Bulgaria",
+    "nameBn": "বুলগেরিয়া",
+    "aliases": [
+      "বুলগেরিয়া"
+    ],
+    "country": "BG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "russia",
+    "category": "tourism",
+    "name": "Russia",
+    "nameBn": "রাশিয়া",
+    "aliases": [
+      "রাশিয়া"
+    ],
+    "country": "RU",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "brazil",
+    "category": "tourism",
+    "name": "Brazil",
+    "nameBn": "ব্রাজিল",
+    "aliases": [
+      "ব্রাজিল"
+    ],
+    "country": "BR",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "mexico",
+    "category": "tourism",
+    "name": "Mexico",
+    "nameBn": "মেক্সিকো",
+    "aliases": [
+      "মেক্সিকো"
+    ],
+    "country": "MX",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "south-africa",
+    "category": "tourism",
+    "name": "South Africa",
+    "nameBn": "দক্ষিণ আফ্রিকা",
+    "aliases": [
+      "সাউথ আফ্রিকা"
+    ],
+    "country": "ZA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kenya",
+    "category": "tourism",
+    "name": "Kenya",
+    "nameBn": "কেনিয়া",
+    "aliases": [
+      "কেনিয়া"
+    ],
+    "country": "KE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "nigeria",
+    "category": "tourism",
+    "name": "Nigeria",
+    "nameBn": "নাইজেরিয়া",
+    "aliases": [
+      "নাইজেরিয়া"
+    ],
+    "country": "NG",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "ghana",
+    "category": "tourism",
+    "name": "Ghana",
+    "nameBn": "ঘানা",
+    "aliases": [
+      "ঘানা"
+    ],
+    "country": "GH",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "denmark",
+    "category": "tourism",
+    "name": "Denmark",
+    "nameBn": "ডেনমার্ক",
+    "aliases": [
+      "ডেনমার্ক"
+    ],
+    "country": "DK",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "finland",
+    "category": "tourism",
+    "name": "Finland",
+    "nameBn": "ফিনল্যান্ড",
+    "aliases": [
+      "ফিনল্যান্ড"
+    ],
+    "country": "FI",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "sweden",
+    "category": "tourism",
+    "name": "Sweden",
+    "nameBn": "সুইডেন",
+    "aliases": [
+      "সুইডেন"
+    ],
+    "country": "SE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "netherlands",
+    "category": "tourism",
+    "name": "Netherlands",
+    "nameBn": "নেদারল্যান্ডস",
+    "aliases": [
+      "Holland",
+      "হল্যান্ড"
+    ],
+    "country": "NL",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "ireland",
+    "category": "tourism",
+    "name": "Ireland",
+    "nameBn": "আয়ারল্যান্ড",
+    "aliases": [
+      "আয়ারল্যান্ড"
+    ],
+    "country": "IE",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "new-zealand",
+    "category": "tourism",
+    "name": "New Zealand",
+    "nameBn": "নিউজিল্যান্ড",
+    "aliases": [
+      "NZ"
+    ],
+    "country": "NZ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "hungary",
+    "category": "tourism",
+    "name": "Hungary",
+    "nameBn": "হাঙ্গেরি",
+    "aliases": [
+      "হাঙ্গেরি"
+    ],
+    "country": "HU",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "poland",
+    "category": "tourism",
+    "name": "Poland",
+    "nameBn": "পোল্যান্ড",
+    "aliases": [
+      "পোল্যান্ড"
+    ],
+    "country": "PL",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "romania",
+    "category": "tourism",
+    "name": "Romania",
+    "nameBn": "রোমানিয়া",
+    "aliases": [
+      "রোমানিয়া"
+    ],
+    "country": "RO",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "croatia",
+    "category": "tourism",
+    "name": "Croatia",
+    "nameBn": "ক্রোয়েশিয়া",
+    "aliases": [
+      "ক্রোয়েশিয়া"
+    ],
+    "country": "HR",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "iraq",
+    "category": "tourism",
+    "name": "Iraq",
+    "nameBn": "ইরাক",
+    "aliases": [
+      "ইরাক"
+    ],
+    "country": "IQ",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "brunei",
+    "category": "tourism",
+    "name": "Brunei",
+    "nameBn": "ব্রুনাই",
+    "aliases": [
+      "ব্রুনাই"
+    ],
+    "country": "BN",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "kuwait",
+    "category": "tourism",
+    "name": "Kuwait",
+    "nameBn": "কুয়েত",
+    "aliases": [
+      "কুয়েত"
+    ],
+    "country": "KW",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "laos",
+    "category": "tourism",
+    "name": "Laos",
+    "nameBn": "লাওস",
+    "aliases": [
+      "লাওস"
+    ],
+    "country": "LA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "bosnia",
+    "category": "tourism",
+    "name": "Bosnia and Herzegovina",
+    "nameBn": "বসনিয়া ও হার্জেগোভিনা",
+    "aliases": [
+      "Bosnia",
+      "বসনিয়া"
+    ],
+    "country": "BA",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "jordan",
+    "category": "tourism",
+    "name": "Jordan",
+    "nameBn": "জর্ডান",
+    "aliases": [
+      "জর্ডান"
+    ],
+    "country": "JO",
+    "checked": "2026-12-23",
+    "events": []
   }
 ]

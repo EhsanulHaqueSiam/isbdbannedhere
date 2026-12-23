@@ -2102,5 +2102,354 @@
         ]
       }
     ]
+  },
+  {
+    "id": "new-york",
+    "category": "city",
+    "name": "New York",
+    "nameBn": "নিউ ইয়র্ক",
+    "aliases": [
+      "NYC",
+      "New York City",
+      "নিউইয়র্ক"
+    ],
+    "country": "US",
+    "city": "New York",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-01-21",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "Bangladeshis approved for B1/B2 business or tourist visas must post a refundable bond of up to $15,000. F and M students are exempt.",
+        "summaryBn": "বি১/বি২ ব্যবসা বা পর্যটন ভিসা পাওয়া বাংলাদেশিদের সর্বোচ্চ ১৫,০০০ ডলার ফেরতযোগ্য বন্ড দিতে হবে। এফ ও এম শিক্ষার্থী ভিসা এর বাইরে।",
+        "sources": [
+          {
+            "url": "https://en.prothomalo.com/youth/education/3cysek2u8z",
+            "publisher": "Prothom Alo",
+            "title": "Visa bond not needed for Bangladeshi students studying in US: US Embassy",
+            "date": "2026-01-20",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.thedailystar.net/news/bangladesh/news/us-adds-bangladesh-visa-bond-list-travellers-required-deposit-15000-4075141",
+            "publisher": "The Daily Star",
+            "title": "US adds Bangladesh to visa bond list; travellers required to deposit up to $15,000",
+            "date": "2026-01-07",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "action": "restricted",
+        "rows": [
+          "visit"
+        ],
+        "summary": "The US made the visa bond permanent for 50 countries including Bangladesh, dropping the $5,000 tier and raising the maximum to $20,000 for B1/B2 applicants. Bangladesh was still on the list in October 2026.",
+        "summaryBn": "বাংলাদেশসহ ৫০টি দেশের জন্য যুক্তরাষ্ট্র ভিসা বন্ড স্থায়ী করেছে; ৫,০০০ ডলারের ধাপ বাদ দিয়ে বি১/বি২ আবেদনকারীদের সর্বোচ্চ বন্ড ২০,০০০ ডলার করা হয়েছে। ২০২৬ সালের অক্টোবরেও বাংলাদেশ এই তালিকায় ছিল।",
+        "sources": [
+          {
+            "url": "https://en.prothomalo.com/international/p5jzu3e6vp",
+            "publisher": "Prothom Alo",
+            "title": "Bangladesh among 50 countries subject to permanent US visa bond of up to $20,000",
+            "date": "2026-08-01",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/416459/us-makes-visa-bond-requirement-permanent-raises",
+            "publisher": "Dhaka Tribune",
+            "title": "US makes $20,000 visa bond permanent for Bangladeshis",
+            "date": "2026-08-01",
+            "tier": "press"
+          },
+          {
+            "url": "https://gulfnews.com/world/asia/india/us-visa-bond-of-up-to-20000-applies-to-50-countries-is-india-included-1.500696711",
+            "publisher": "Gulf News (IANS)",
+            "title": "US visa bond of up to $20,000 applies to 50 countries — is India included?",
+            "date": "2026-10-03",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sydney",
+    "category": "city",
+    "name": "Sydney",
+    "nameBn": "সিডনি",
+    "aliases": [
+      "সিডনি"
+    ],
+    "country": "AU",
+    "city": "Sydney",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-01-08",
+        "action": "restricted",
+        "rows": [
+          "study"
+        ],
+        "summary": "Australia moved Bangladesh to Evidence Level 3, its highest-risk student visa category, citing integrity issues. Applicants must provide more documents on finances and academic history.",
+        "summaryBn": "সততা-সংক্রান্ত উদ্বেগ দেখিয়ে অস্ট্রেলিয়া বাংলাদেশকে স্টুডেন্ট ভিসার সর্বোচ্চ ঝুঁকির এভিডেন্স লেভেল ৩-এ তুলেছে। আবেদনকারীদের আর্থিক সামর্থ্য ও শিক্ষাগত ইতিহাসের বেশি কাগজ দিতে হবে।",
+        "sources": [
+          {
+            "url": "https://www.thedailystar.net/news/australia-tightens-visa-scrutiny-bangladeshi-students-citing-integrity-issues-4079141",
+            "publisher": "The Daily Star",
+            "title": "Australia tightens visa scrutiny for Bangladeshi students citing 'integrity' issues",
+            "date": "2026-01-12",
+            "tier": "press"
+          },
+          {
+            "url": "https://en.prothomalo.com/youth/education/ftzyquoaz3",
+            "publisher": "Prothom Alo",
+            "title": "Bangladeshi students on Australia's high-risk visa list",
+            "date": "2026-01-11",
+            "tier": "press"
+          },
+          {
+            "url": "https://thepienews.com/sector-unmoved-after-australia-revises-student-risk-ratings-again/",
+            "publisher": "The PIE News",
+            "title": "Sector unmoved after Australia revises student risk ratings again",
+            "date": "2026-01-23",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-09-30",
+        "action": "extended",
+        "rows": [
+          "study"
+        ],
+        "summary": "Bangladesh remained in the high-risk category for student visas after Home Affairs' September 2026 evidence level update.",
+        "summaryBn": "স্বরাষ্ট্র বিভাগের ২০২৬ সালের সেপ্টেম্বরের এভিডেন্স লেভেল হালনাগাদের পরও বাংলাদেশ স্টুডেন্ট ভিসার উচ্চ ঝুঁকির তালিকায় রয়ে গেছে।",
+        "sources": [
+          {
+            "url": "https://www.timeshighereducation.com/news/australia-ramps-immigration-risk-ratings",
+            "publisher": "Times Higher Education",
+            "title": "Australia ramps up student visa immigration risk ratings",
+            "date": "2026-10-01",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-10-02",
+        "action": "restricted",
+        "rows": [
+          "study"
+        ],
+        "summary": "Australia barred most new Subclass 500 student visa applicants from including spouses or dependent children, and banned adding family members later. While ASEAN and Pacific Island countries received exemptions alongside PhD and government-scholarship holders, Bangladeshi bachelor's and coursework master's students are not exempt.",
+        "summaryBn": "২ অক্টোবর ২০২৬ থেকে অস্ট্রেলিয়া বেশির ভাগ নতুন সাবক্লাস ৫০০ স্টুডেন্ট ভিসা আবেদনকারীর জন্য স্বামী/স্ত্রী বা সন্তান অন্তর্ভুক্ত করা এবং পরে পরিবার যোগ করা বন্ধ করেছে। পিএইচডি, সরকারি বৃত্তি এবং আসিয়ান ও প্রশান্ত মহাসাগরীয় দ্বীপদেশগুলো ছাড় পেলেও বাংলাদেশের স্নাতক ও কোর্সওয়ার্ক মাস্টার্স শিক্ষার্থীরা এর বাইরে।",
+        "sources": [
+          {
+            "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590",
+            "publisher": "Department of Home Affairs (Australia)",
+            "title": "Changes to Student visa application rules (subclasses 500 & 590)",
+            "date": "2026-10-02",
+            "tier": "official"
+          },
+          {
+            "url": "https://thepienews.com/australias-student-visa-restrictions-take-effect-curbing-dependants-and-onshore-applications/",
+            "publisher": "The PIE News",
+            "title": "Australia's student visa restrictions take effect, curbing dependants and onshore applications",
+            "date": "2026-10-02",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.thedailystar.net/campus/news/australian-student-visa-rejections-hit-record-high-alarming-bangladeshi-applicants-4145701",
+            "publisher": "The Daily Star",
+            "title": "Australian student visa rejections hit record high, alarming Bangladeshi applicants",
+            "date": "2026-04-07",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "copenhagen",
+    "category": "city",
+    "name": "Copenhagen",
+    "nameBn": "কোপেনহেগেন",
+    "aliases": [
+      "কোপেনহেগেন"
+    ],
+    "country": "DK",
+    "city": "Copenhagen",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2025-09-18",
+        "action": "restricted",
+        "rows": [
+          "study"
+        ],
+        "summary": "Denmark's immigration ministry launched measures to make it significantly harder for students from Bangladesh and Nepal without the right qualifications to be admitted, including stricter entry requirements, limits on bringing family, and a review of permits already granted to Bangladeshi and Nepali students for forged documents.",
+        "summaryBn": "ডেনমার্কের অভিবাসন মন্ত্রণালয় যথাযথ যোগ্যতা ছাড়া বাংলাদেশ ও নেপালের শিক্ষার্থীদের ভর্তি অনেক কঠিন করার উদ্যোগ নেয়: কড়া ভর্তি শর্ত, পরিবার আনায় সীমা, এবং বাংলাদেশি ও নেপালি শিক্ষার্থীদের আগে দেওয়া অনুমতিপত্রে জাল কাগজ আছে কি না তা পর্যালোচনা।",
+        "sources": [
+          {
+            "url": "https://uim.dk/nyhedsarkiv/2025/september/regeringen-lancerer-initiativer-for-at-forhindre-misbrug-af-studieophold/",
+            "publisher": "Danish Ministry of Immigration and Integration",
+            "title": "Regeringen lancerer initiativer for at forhindre misbrug af studieophold",
+            "date": "2025-09-18",
+            "tier": "official"
+          },
+          {
+            "url": "https://www.thedailystar.net/campus/education/news/denmark-tighten-student-visa-rules-bangladeshis-3999271",
+            "publisher": "The Daily Star",
+            "title": "Denmark to tighten student visa rules for Bangladeshis",
+            "date": "2025-10-01",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-06-23",
+        "action": "extended",
+        "rows": [
+          "study"
+        ],
+        "summary": "The ministry said about 50 study permits were granted to citizens of Nepal and Bangladesh in the first five months of 2026, against about 800 in the same period a year earlier.",
+        "summaryBn": "মন্ত্রণালয় জানায়, ২০২৬ সালের প্রথম পাঁচ মাসে নেপাল ও বাংলাদেশের নাগরিকদের প্রায় ৫০টি স্টাডি পারমিট দেওয়া হয়েছে, আগের বছরের একই সময়ে যা ছিল প্রায় ৮০০।",
+        "sources": [
+          {
+            "url": "https://uim.dk/nyhedsarkiv/2026/juni/markant-fald-i-opholdstilladelser-til-studerende-fra-nepal-og-bangladesh/",
+            "publisher": "Danish Ministry of Immigration and Integration",
+            "title": "Markant fald i opholdstilladelser til studerende fra Nepal og Bangladesh",
+            "date": "2026-06-23",
+            "tier": "official"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "auckland",
+    "category": "city",
+    "name": "Auckland",
+    "nameBn": "অকল্যান্ড",
+    "aliases": [
+      "অকল্যান্ড"
+    ],
+    "country": "NZ",
+    "city": "Auckland",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2026-10-15",
+        "action": "restricted",
+        "rows": [
+          "study"
+        ],
+        "summary": "Immigration New Zealand declined about 70% of full-fee student visa applications from Bangladesh in the July–September 2026 quarter—up from 38% in 2025—amid heightened fraud screening over altered or reused financial documents.",
+        "summaryBn": "জাল বা পুনর্ব্যবহৃত আর্থিক কাগজপত্র যাচাইয়ে কঠোরতার মধ্যে ২০২৬ সালের জুলাই–সেপ্টেম্বর প্রান্তিকে নিউজিল্যান্ড ইমিগ্রেশন বাংলাদেশের প্রায় ৭০% পূর্ণ-ফি স্টুডেন্ট ভিসা আবেদন প্রত্যাখ্যান করেছে, যা ২০২৫ সালে ছিল ৩৮%।",
+        "sources": [
+          {
+            "url": "https://b2bnews.co.nz/news/bangladesh-student-visa-refusals-hit-70-percent-amid-fraud-fears/",
+            "publisher": "B2B News NZ",
+            "title": "Bangladesh student visa refusals hit 70% amid fraud fears",
+            "date": "2026-10-15",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "london",
+    "category": "city",
+    "name": "London",
+    "nameBn": "লন্ডন",
+    "aliases": [
+      "লন্ডন"
+    ],
+    "country": "GB",
+    "city": "London",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "toronto",
+    "category": "city",
+    "name": "Toronto",
+    "nameBn": "টরন্টো",
+    "aliases": [
+      "টরন্টো"
+    ],
+    "country": "CA",
+    "city": "Toronto",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "berlin",
+    "category": "city",
+    "name": "Berlin",
+    "nameBn": "বার্লিন",
+    "aliases": [
+      "বার্লিন"
+    ],
+    "country": "DE",
+    "city": "Berlin",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "paris",
+    "category": "city",
+    "name": "Paris",
+    "nameBn": "প্যারিস",
+    "aliases": [
+      "প্যারিস"
+    ],
+    "country": "FR",
+    "city": "Paris",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "tokyo",
+    "category": "city",
+    "name": "Tokyo",
+    "nameBn": "টোকিও",
+    "aliases": [
+      "টোকিও"
+    ],
+    "country": "JP",
+    "city": "Tokyo",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "seoul",
+    "category": "city",
+    "name": "Seoul",
+    "nameBn": "সিউল",
+    "aliases": [
+      "সিউল"
+    ],
+    "country": "KR",
+    "city": "Seoul",
+    "checked": "2026-12-23",
+    "events": []
+  },
+  {
+    "id": "doha",
+    "category": "city",
+    "name": "Doha",
+    "nameBn": "দোহা",
+    "aliases": [
+      "দোহা"
+    ],
+    "country": "QA",
+    "city": "Doha",
+    "checked": "2026-12-23",
+    "events": []
   }
 ]

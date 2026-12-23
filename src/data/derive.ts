@@ -6,7 +6,7 @@ export type Status = 'shut' | 'disputed' | 'restricted' | 'unclear' | 'reopened'
 // Worst first. An entity shows its worst row.
 export const severity: Record<Status, number> = { shut: 5, disputed: 4, restricted: 3, unclear: 2, reopened: 1, none: 0 }
 
-export type RowState = { status: Status; since?: string; until?: string; event?: Event }
+export type RowState = { status: Status; since?: string; until?: string }
 
 // Active bans with no new event or check for this long turn Unclear.
 const STALE_DAYS = 180
@@ -39,19 +39,19 @@ export function rowState(entity: Entity, row: Row, asOf: string): RowState {
     switch (e.action) {
       case 'unavailable':
       case 'paused':
-        s = { status: 'shut', since: e.date, until, event: e }
+        s = { status: 'shut', since: e.date, until }
         break
       case 'restricted':
-        s = { status: 'restricted', since: e.date, until, event: e }
+        s = { status: 'restricted', since: e.date, until }
         break
       case 'extended':
-        s = { ...s, status: s.status === 'restricted' ? 'restricted' : 'shut', until, event: e }
+        s = { ...s, status: s.status === 'restricted' ? 'restricted' : 'shut', until }
         break
       case 'reopened':
-        s = { status: 'reopened', since: e.date, event: e }
+        s = { status: 'reopened', since: e.date }
         break
       case 'denied':
-        if (s.status === 'shut' || s.status === 'restricted') s = { ...s, status: 'disputed', event: e }
+        if (s.status === 'shut' || s.status === 'restricted') s = { ...s, status: 'disputed' }
         break
     }
   }

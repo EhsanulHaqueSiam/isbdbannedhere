@@ -5,7 +5,7 @@ import { dict, type Lang } from '../lib/i18n.ts'
 import { looksUnlikely } from '../lib/url.ts'
 import { track } from '../lib/track.ts'
 import { langParam } from '../lib/lang.ts'
-import { Icon } from './ShareKit.tsx'
+import { Icon } from './Icon.tsx'
 import { PostCard } from './Post.tsx'
 
 type State = 'idle' | 'sending' | 'done' | 'duplicate' | Extract<SubmitResult, { ok: false }>['error']
@@ -80,7 +80,7 @@ export function ReceiptForm({ lang, entity, title }: { lang: Lang; entity?: stri
               {sent.entity ? <>{t.receiptFor} <a href={`${lang === 'bn' ? '/bn' : ''}${sent.entity.href}`} style={{ textDecoration: 'underline' }}>{sent.entity.name} →</a></> : t.receiptPlace}
             </p>
             <ol className="steps"><li className="on">{t.stepReceived}</li><li>{t.stepChecked}</li><li>{t.stepLive}</li></ol>
-            <Link to="/{-$lang}/receipt/$id" params={{ lang: langParam(lang), id: String(sent.id) }} className="btn" style={{ marginTop: 10 }}>{t.track} →</Link>
+            <Link to="/{-$lang}/receipt/$id" params={{ lang: langParam(lang), id: String(sent.id) }} preload={false} className="btn" style={{ marginTop: 10 }}>{t.track} →</Link>
           </PostCard>
         </div>
       ) : rejected ? (

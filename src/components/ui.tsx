@@ -7,7 +7,7 @@ const logos = new Set<string>(logoList)
 /** Recognisable mark for an entity: its site icon when we have one, else its flag. */
 export function Mark({ domain, country, size = 40, title }: { domain?: string; country?: string; size?: number; title?: string }) {
   if (domain && logos.has(domain))
-    return <img src={`/logos/${domain}.png`} alt={title ?? ''} title={title} width={size} height={size} loading="lazy" style={{ width: size, height: size, borderRadius: 8, background: '#fff', padding: size * 0.12, boxSizing: 'border-box', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', flex: 'none' }} />
+    return <img src={`/logos/${domain}.png`} alt={title ?? ''} title={title} width={size} height={size} loading="lazy" decoding="async" style={{ width: size, height: size, borderRadius: 8, background: '#fff', padding: size * 0.12, boxSizing: 'border-box', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', flex: 'none' }} />
   // Same-size tile so rows line up: the flag, or the name's first letter.
   return (
     <span title={title} style={{ width: size, height: size, borderRadius: 8, background: '#fff', boxShadow: '0 0 0 1px rgba(0,0,0,.12)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
@@ -51,12 +51,11 @@ export function StatusTag({ status, lang, text }: { status: Status; lang: Lang; 
   )
 }
 
-const flagUrls = import.meta.glob<string>('/node_modules/country-flag-icons/3x2/*.svg', { eager: true, query: '?url', import: 'default' })
-
-/** Country flag, 3:2. `height` in px for share cards; pages use the .fl size. */
+/** Country flag, 3:2, served as immutable static SVG from /flags/ instead of bundling 264 SVGs into JS. */
 export function Flag({ code, className = 'fl', title, height }: { code?: string; className?: string; title?: string; height?: number }) {
-  const src = code ? flagUrls[`/node_modules/country-flag-icons/3x2/${code}.svg`] : undefined
-  return src ? <img className={className} src={src} alt={title ?? ''} width={21} height={14} loading="lazy" style={height ? { height, flex: 'none' } : undefined} /> : null
+  return code && /^[A-Z]{2}$/.test(code) ? (
+    <img className={className} src={`/flags/${code}.svg`} alt={title ?? ''} width={21} height={14} loading="lazy" decoding="async" style={height ? { height, flex: 'none' } : undefined} />
+  ) : null
 }
 
 export function MonthBlocks({ strip, from, to }: { strip: Status[]; from?: string; to?: string }) {

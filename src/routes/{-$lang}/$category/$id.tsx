@@ -1,12 +1,14 @@
 import { parseCategory, slugOf } from '../../../data/rows-slug.ts'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { getItem } from '../../../data/api.ts'
 import { rowsByCategory } from '../../../data/rows.ts'
 import { months } from '../../../data/derive.ts'
 import { TODAY } from '../../../data/today.ts'
-import { EntryShare, QuickShare, ShareSheet } from '../../../components/ShareSheet.tsx'
-import { shareText, num } from '../../../lib/captions.ts'
+import { EntryShare, QuickShare } from '../../../components/EntryShareBar.tsx'
+import { num } from '../../../lib/captions.ts'
+
+const ShareSheet = lazy(() => import('../../../components/ShareSheet.tsx').then((m) => ({ default: m.ShareSheet })))
 import { ReceiptForm } from '../../../components/ReceiptForm.tsx'
 import { Flag, Mark, StatusIcon, StatusTag } from '../../../components/ui.tsx'
 import { BigStrip } from '../../../components/Viz.tsx'
@@ -180,7 +182,11 @@ function Entity() {
       {/* phones: the share row pinned to the bottom of the screen, and room for it at the end of the page */}
       <div className="qs-space" />
       <QuickShare item={item} lang={lang} onMore={() => setSharing(true)} bar />
-      {sharing && <ShareSheet item={item} lang={lang} onClose={() => setSharing(false)} />}
+      {sharing && (
+        <Suspense fallback={null}>
+          <ShareSheet item={item} lang={lang} onClose={() => setSharing(false)} />
+        </Suspense>
+      )}
     </>
   )
 }

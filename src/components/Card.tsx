@@ -5,19 +5,9 @@ import { TODAY } from '../data/today.ts'
 import { categoryLabel, dict, fmtDate, headline, placeName, prep, shortName, statusLabel, type Lang } from '../lib/i18n.ts'
 import { fitSize, num, scopeIn, sentenceIn } from '../lib/captions.ts'
 import { useLang } from '../lib/lang.ts'
-import { SITE } from '../lib/site.ts'
+import { formatSize, ORIGIN, topSource, type Format } from '../lib/card-meta.ts'
+export { formatSize, ORIGIN, topSource, type Format }
 import { Flag, Mark, MonthBlocks } from './ui.tsx'
-
-export type Format = 'story' | 'post' | 'og'
-export const formatSize: Record<Format, { w: number; h: number }> = { story: { w: 1080, h: 1920 }, post: { w: 1080, h: 1350 }, og: { w: 1200, h: 630 } }
-
-// Dev has no VITE_SITE_URL, so QR codes fall back to the public origin.
-export const ORIGIN = SITE || 'https://isbdbannedhere.site'
-
-export function topSource(item: Item) {
-  const all = item.events.flatMap((e) => e.sources)
-  return all.find((s) => s.tier === 'official') ?? all[0]
-}
 
 export const mono = (px: number): React.CSSProperties => ({ font: `700 ${px}px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace`, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#fff', margin: 0 })
 export const sans = (px: number, lh = 1.12): React.CSSProperties => ({ font: `800 ${px}px/${lh} system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif`, color: '#fff', margin: 0 })
@@ -190,11 +180,13 @@ export function CardFrame({ url, lang, green, children }: { url: string; lang: L
 /** Width of the content box inside CardFrame. */
 export const FRAME_INNER = formatSize.post.w - 140
 
+export type ListEntry = { href: string; name: string; nameBn?: string; status: Status }
+
 /** The personal "I checked my list" card. Rendered on the phone, never uploaded. */
-export function ListCard({ list }: { list: Item[] }) {
+export function ListCard({ list }: { list: ListEntry[] }) {
   const lang = useLang()
   const t = dict[lang]
-  const bad = list.filter((i) => ['shut', 'disputed', 'unclear', 'restricted'].includes(i.state.status))
+  const bad = list.filter((i) => ['shut', 'disputed', 'unclear', 'restricted'].includes(i.status))
   const label = (s: Status) => (lang === 'bn' ? statusLabel.bn[s] : s === 'none' ? 'no reports' : headline.en[s].replace('.', '').toLowerCase())
   return (
     <div className="rc" lang={lang} style={{ width: 1080, height: 1920, padding: 90, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#fff' }}>
@@ -206,8 +198,8 @@ export function ListCard({ list }: { list: Item[] }) {
             const name = lang === 'bn' && i.nameBn ? i.nameBn : i.name
             return (
               <div key={i.href} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, padding: '20px 0', borderBottom: '3px solid rgba(10,10,10,.3)' }}>
-                <span className={i.state.status === 'shut' ? 'strike' : ''} style={{ ...sans(fitSize(name, 640, 64, { face: 'sans', min: 40 }), 1.05), maxWidth: 640 }}>{name}</span>
-                <span className="mk" style={{ fontSize: 44, color: '#fff', whiteSpace: 'nowrap' }}>{label(i.state.status)}</span>
+                <span className={i.status === 'shut' ? 'strike' : ''} style={{ ...sans(fitSize(name, 640, 64, { face: 'sans', min: 40 }), 1.05), maxWidth: 640 }}>{name}</span>
+                <span className="mk" style={{ fontSize: 44, color: '#fff', whiteSpace: 'nowrap' }}>{label(i.status)}</span>
               </div>
             )
           })}

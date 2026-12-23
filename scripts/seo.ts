@@ -291,7 +291,7 @@ function homeCard(lang: Lang): Card {
 
 const banned = new Set(countriesNow.map((c) => c.code))
 // Too small for the 1:110m outlines: drawn as dots (lon, lat).
-const dotsAt: Partial<Record<string, [number, number]>> = { BH: [50.55, 26.07], MV: [73.22, 3.2], SG: [103.82, 1.35], MT: [14.4, 35.9], QA: [51.18, 25.35] }
+const dotsAt: Partial<Record<string, [number, number]>> = { BH: [50.55, 26.07], MV: [73.22, 3.2], SG: [103.82, 1.35], MT: [14.4, 35.9], QA: [51.18, 25.35], MU: [57.55, -20.35] }
 const paths: Record<string, string> = world.paths
 
 /** The map as SVG (viewBox 0 0 1000 440, equirectangular, 83°N to 57°S as in scripts/world.json). */

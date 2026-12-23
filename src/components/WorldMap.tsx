@@ -5,7 +5,7 @@ import { langParam } from '../lib/lang.ts'
 import world from '../lib/world.json'
 
 // Isolated from Viz.tsx so non-home pages (category, entry, hub) never download world.json.
-const dotsAt: Partial<Record<string, [number, number]>> = { BH: [50.55, 26.07], MV: [73.22, 3.2], SG: [103.82, 1.35], MT: [14.4, 35.9], QA: [51.18, 25.35] }
+const dotsAt: Partial<Record<string, [number, number]>> = { BH: [50.55, 26.07], MV: [73.22, 3.2], SG: [103.82, 1.35], MT: [14.4, 35.9], QA: [51.18, 25.35], MU: [57.55, -20.35] }
 const paths: Record<string, string> = world.paths
 const at = ([lon, lat]: [number, number]) => ({ cx: (((lon + 180) / 360) * 1000).toFixed(1), cy: (((83 - lat) / 140) * 440).toFixed(1) })
 

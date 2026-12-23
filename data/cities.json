@@ -1261,7 +1261,8 @@
     ],
     "country": "SG",
     "city": "Singapore",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "bangkok",
@@ -1275,7 +1276,8 @@
     ],
     "country": "TH",
     "city": "Bangkok",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "benghazi",
@@ -2451,5 +2453,62 @@
     "city": "Doha",
     "checked": "2026-12-23",
     "events": []
+  },
+  {
+    "id": "port-louis",
+    "category": "city",
+    "name": "Port Louis",
+    "nameBn": "পোর্ট লুইস",
+    "aliases": [
+      "পোর্ট লুইস"
+    ],
+    "country": "MU",
+    "city": "Port Louis",
+    "checked": "2026-12-23",
+    "events": [
+      {
+        "date": "2022",
+        "action": "paused",
+        "rows": [
+          "work"
+        ],
+        "summary": "Mauritius's labour market remained largely closed to new recruitment of Bangladeshi workers for nearly four years.",
+        "summaryBn": "প্রায় চার বছর ধরে মরিশাসের শ্রমবাজার বাংলাদেশি কর্মীদের নতুন নিয়োগের জন্য কার্যত বন্ধ ছিল।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/economy/mauritius-set-reopen-loabour-market-bangladeshis-after-four-year-hiatus-1457466",
+            "publisher": "The Business Standard",
+            "title": "Mauritius set to reopen labour market for Bangladeshis after four-year hiatus",
+            "date": "2026-06-08",
+            "tier": "press"
+          }
+        ]
+      },
+      {
+        "date": "2026-06-08",
+        "action": "restricted",
+        "rows": [
+          "work"
+        ],
+        "summary": "At the 114th International Labour Conference in Geneva, Bangladesh and Mauritius agreed at policy level to fast-track a bilateral MoU to reopen recruitment—starting with textile, garment and skilled sectors—pending signing of the agreement.",
+        "summaryBn": "জেনেভায় ১১৪তম আন্তর্জাতিক শ্রম সম্মেলনে বাংলাদেশ ও মরিশাস টেক্সটাইল, গার্মেন্টস ও দক্ষ খাতে নিয়োগ ফের চালু করতে দ্বিপাক্ষিক সমঝোতা স্মারক (MoU) দ্রুত সইয়ে নীতিগত একমত হয়েছে; চুক্তি সই হওয়া পর্যন্ত সাধারণ নিয়োগ সীমিত।",
+        "sources": [
+          {
+            "url": "https://www.tbsnews.net/economy/mauritius-set-reopen-loabour-market-bangladeshis-after-four-year-hiatus-1457466",
+            "publisher": "The Business Standard",
+            "title": "Mauritius set to reopen labour market for Bangladeshis after four-year hiatus",
+            "date": "2026-06-08",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.bssnews.net/news-flash/393674",
+            "publisher": "Bangladesh Sangbad Sangstha (BSS)",
+            "title": "Bangladesh's labour market in Mauritius set to reopen soon",
+            "date": "2026-06-08",
+            "tier": "press"
+          }
+        ]
+      }
+    ]
   }
 ]

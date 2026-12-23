@@ -124,7 +124,7 @@
       "facebook": "wise",
       "instagram": "wiseaccount"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -163,7 +163,7 @@
       "পায়োনিয়ার"
     ],
     "domain": "payoneer.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -181,7 +181,7 @@
       "facebook": "revolut",
       "instagram": "revolut"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2024-07-20",
@@ -220,7 +220,8 @@
       "স্ক্রিল ওয়ালেট"
     ],
     "domain": "skrill.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "paddle",
@@ -232,7 +233,7 @@
       "প্যাডেল"
     ],
     "domain": "paddle.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -245,7 +246,7 @@
       "লেমনস্কুইজি"
     ],
     "domain": "lemonsqueezy.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -257,7 +258,7 @@
       "গামরোড পেআউট"
     ],
     "domain": "gumroad.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -363,7 +364,7 @@
       "facebook": "AmazonPay",
       "instagram": "amazonpay"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -405,7 +406,8 @@
       "বাইনান্স"
     ],
     "domain": "binance.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "airwallex",
@@ -420,7 +422,7 @@
       "x": "airwallex",
       "facebook": "airwallex"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -460,7 +462,7 @@
       "oDesk"
     ],
     "domain": "upwork.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -473,7 +475,8 @@
       "ফাইভার ফ্রিল্যান্সিং"
     ],
     "domain": "fiverr.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "toptal",
@@ -482,7 +485,8 @@
     "nameBn": "টপটাল",
     "aliases": [],
     "domain": "toptal.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "deel",
@@ -494,7 +498,7 @@
       "ডিল পেরোল"
     ],
     "domain": "deel.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -507,7 +511,7 @@
       "Remote EOR"
     ],
     "domain": "remote.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -520,7 +524,7 @@
       "ফ্রিল্যান্সার"
     ],
     "domain": "freelancer.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -535,7 +539,7 @@
       "চ্যাট জিপিটি"
     ],
     "domain": "openai.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -550,7 +554,7 @@
       "ক্লড এআই"
     ],
     "domain": "anthropic.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -565,7 +569,7 @@
       "বার্ড"
     ],
     "domain": "gemini.google.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -577,7 +581,8 @@
       "মিডজার্নি এআই"
     ],
     "domain": "midjourney.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "github-copilot",
@@ -589,7 +594,7 @@
       "কোপাইলট"
     ],
     "domain": "github.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -606,7 +611,7 @@
       "x": "github",
       "instagram": "github"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -648,7 +653,7 @@
       "এডব্লিউএস"
     ],
     "domain": "aws.amazon.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -661,7 +666,8 @@
       "Google Cloud Platform"
     ],
     "domain": "cloud.google.com",
-    "events": []
+    "events": [],
+    "checked": "2026-12-23"
   },
   {
     "id": "azure",
@@ -678,7 +684,7 @@
       "x": "azure",
       "instagram": "microsoftazure"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2014-08",
@@ -709,7 +715,7 @@
       "ভারসেল"
     ],
     "domain": "vercel.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -721,7 +727,7 @@
       "ক্লাউডফ্লেয়ার"
     ],
     "domain": "cloudflare.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -734,7 +740,7 @@
       "ডিজিটাল ওশান"
     ],
     "domain": "digitalocean.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -759,7 +765,7 @@
       "নেটফ্লিক্স বাংলাদেশ"
     ],
     "domain": "netflix.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -777,7 +783,7 @@
       "facebook": "Spotify",
       "instagram": "spotify"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2021-02",
@@ -810,7 +816,7 @@
       "ইউটিউব মিউজিক"
     ],
     "domain": "youtube.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -830,7 +836,7 @@
       "facebook": "playstation",
       "instagram": "playstation"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -875,7 +881,7 @@
       "facebook": "xbox",
       "instagram": "xbox"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -914,7 +920,7 @@
       "স্টিম গেম"
     ],
     "domain": "store.steampowered.com",
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": []
   },
   {
@@ -1033,7 +1039,7 @@
       "facebook": "shopify",
       "instagram": "shopify"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",
@@ -1074,7 +1080,7 @@
     "handles": {
       "x": "starlink"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2025-07-18",
@@ -1101,6 +1107,32 @@
             "tier": "press"
           }
         ]
+      },
+      {
+        "date": "2026-10-07",
+        "action": "reopened",
+        "rows": [
+          "signup",
+          "pay"
+        ],
+        "summary": "Banglalink (VEON) launched South Asia's first Direct-to-Device Starlink Mobile satellite-to-mobile service in Bangladesh, letting standard 4G phones connect outside mobile network coverage.",
+        "summaryBn": "বাংলালিংক (ভিওন) বাংলাদেশে দক্ষিণ এশিয়ার প্রথম ডিরেক্ট-টু-ডিভাইস স্টারলিংক মোবাইল স্যাটেলাইট সেবা চালু করেছে, যাতে সাধারণ ৪জি ফোনেই মোবাইল নেটওয়ার্কের বাইরে সংযোগ পাওয়া যায়।",
+        "sources": [
+          {
+            "url": "https://en.prothomalo.com/corporate/lo2p7oey39",
+            "publisher": "Prothom Alo",
+            "title": "Banglalink launches Starlink-powered satellite-to-mobile service",
+            "date": "2026-10-07",
+            "tier": "press"
+          },
+          {
+            "url": "https://www.veon.com/newsroom/press-releases/veon-brings-starlinks-satellite-to-mobile-service-to-south-asia-with-banglalink-launch",
+            "publisher": "VEON",
+            "title": "VEON Brings Starlink's Satellite-to-Mobile Service to South Asia with Banglalink launch",
+            "date": "2026-10-09",
+            "tier": "official"
+          }
+        ]
       }
     ]
   },
@@ -1119,7 +1151,7 @@
       "facebook": "Etsy",
       "instagram": "etsy"
     },
-    "checked": "2026-10-13",
+    "checked": "2026-12-23",
     "events": [
       {
         "date": "2026-10-13",

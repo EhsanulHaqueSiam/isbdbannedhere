@@ -13,7 +13,7 @@
       "ইউএই"
     ],
     "country": "AE",
-    "checked": "2026-12-23",
+    "checked": "2026-12-31",
     "officials": [
       {
         "name": "Embassy of the UAE in Dhaka",
@@ -62,6 +62,13 @@
             "publisher": "The Daily Star",
             "title": "Labour migration hits a wall with several key markets shut",
             "date": "2026-03-30",
+            "tier": "press"
+          },
+          {
+            "url": "https://bangladeshmonitor.com.bd/bn/uae-emirates-has-stopped-visas-for-bangladeshis",
+            "publisher": "The Bangladesh Monitor",
+            "title": "বাংলাদেশীদের ভিসা বন্ধ করল আরব আমিরাত",
+            "date": "2024-07-24",
             "tier": "press"
           }
         ]
